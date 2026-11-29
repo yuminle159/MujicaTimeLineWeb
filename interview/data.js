@@ -76,7 +76,7 @@ var interviewData = [
     hash_id: "vg0aUAR0CnH",
     sections: [{"id": "section-01", "title": "「KiLLKiSS」"}, {"id": "section-02", "title": "「Georgette Me, Georgette You」"}, {"id": "section-03", "title": "「Imprisoned XII」"}, {"id": "section-04", "title": "「Crucifix X」"}, {"id": "section-05", "title": "「八芒星ダンス」"}, {"id": "section-06", "title": "「顔」"}, {"id": "section-07", "title": "「天球(そら)のMúsica」"}, {"id": "section-08", "title": "结语"}],
     related: [{"id": "1UhshAZcpdF", "reason": "共同受访者：Diggy-MO'"}, {"id": "NyLKFVW5J3x", "reason": "共同受访者：Diggy-MO'"}, {"id": "lIscTomQZxA", "reason": "共同受访者：Diggy-MO'"}],
-    previous_id: "qDzrFr9bmoq",
+    previous_id: "1IJVJGuLV6l",
     next_id: "D8V8YJOLbPX",
     article_path: "articles/vg0aUAR0CnH.js"
   },
@@ -257,7 +257,7 @@ var interviewData = [
     if_translated: "no",
     hash_id: "D8V8YJOLbPX",
     sections: [{"id": "section-01", "title": "有笑声的「It's MyGO!!!!!」现场，与气氛沉重的「Ave Mujica」现场"}, {"id": "section-02", "title": "「人間になりたいうたII」「春日影」的演唱中所倾注的讲究"}, {"id": "section-03", "title": "散布点缀在「Ave Mujica」中身为初音的心境"}, {"id": "section-04", "title": "彼此对对方乐队的印象是“好厉害！”“蒸蒸日上”"}, {"id": "section-05", "title": "“真的很多” 「BanG Dream!」主唱的辛苦之处"}, {"id": "section-06", "title": "希望办成一场让人感叹“也曾有过这样的事啊”、并能勾起故事回忆的合同Live"}],
-    related: [{"id": "DhvrDXRrWlS", "reason": "共同受访者：佐佐木李子"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子"}, {"id": "8OooM0J1zZR", "reason": "共同受访者：佐佐木李子"}],
+    related: [{"id": "DhvrDXRrWlS", "reason": "共同受访者：佐佐木李子"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子"}],
     previous_id: "vg0aUAR0CnH",
     next_id: "DhvrDXRrWlS",
     article_path: "articles/D8V8YJOLbPX.js"
@@ -270,7 +270,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "DhvrDXRrWlS",
     sections: [{"id": "section-01", "title": "朗读剧中埋下的TV动画『Ave Mujica』的伏笔"}, {"id": "section-02", "title": "正因为是“能直言不讳交换意见”的团队，才孕育出 Ave Mujica 的现场演出"}, {"id": "section-03", "title": "「KiLLKiSS」中所倾注的 Diggy-MO’ 的执着"}, {"id": "section-04", "title": "迷你专辑『ELEMENTS』诞生秘话"}, {"id": "section-05", "title": "谈谈TV动画『BanG Dream! Ave Mujica』第10话以后的乐曲"}, {"id": "section-06", "title": "分歧路口，前途漫漫"}, {"id": "section-07", "title": "佐佐木李子 × 松本拓辉眼中的Ave Mujica的未来"}],
-    related: [{"id": "D8V8YJOLbPX", "reason": "共同受访者：佐佐木李子"}, {"id": "NyLKFVW5J3x", "reason": "共同受访者：佐佐木李子"}, {"id": "Aci7jBwVNAv", "reason": "共同受访者：松本拓辉"}],
+    related: [{"id": "D8V8YJOLbPX", "reason": "共同受访者：佐佐木李子"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子"}, {"id": "NyLKFVW5J3x", "reason": "共同受访者：佐佐木李子"}],
     previous_id: "D8V8YJOLbPX",
     next_id: "w3TAg0dpUjX",
     article_path: "articles/DhvrDXRrWlS.js"
@@ -311,7 +311,7 @@ var interviewData = [
     sections: [{"id": "section-01", "title": "TV动画「BanG Dream! Ave Mujica」所交织出的、宛如悬疑作品般的人际关系"}, {"id": "section-02", "title": "高尾奏音的阅读方式与推荐书目"}],
     related: [{"id": "jMMYWoo7SyP", "reason": "共同受访者：高尾奏音"}, {"id": "EGHiOMHcXyX", "reason": "共同受访者：高尾奏音"}, {"id": "IkCzVTtVY2g", "reason": "共同受访者：高尾奏音"}],
     previous_id: "tLoc6uej4kx",
-    next_id: "vg0aUAR0CnH",
+    next_id: "1IJVJGuLV6l",
     article_path: "articles/qDzrFr9bmoq.js"
   },
   {
@@ -400,7 +400,7 @@ var interviewData = [
     if_translated: "no",
     hash_id: "w3TAg0dpUjX",
     sections: [{"id": "section-01", "title": "「最初听到‘成为神’时，我满脑子都是疑问」（高尾）"}, {"id": "section-02", "title": "「这首歌的BPM可是200啊」（冈田）"}, {"id": "section-03", "title": "「我们会呈现音乐节版本的Mujica！」（米泽）"}],
-    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：冈田梦以、米泽茜"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：冈田梦以、米泽茜"}, {"id": "B0F4USdjUL8", "reason": "共同受访者：冈田梦以、米泽茜"}],
+    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：冈田梦以、米泽茜"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：冈田梦以、米泽茜"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：冈田梦以、米泽茜"}],
     previous_id: "DhvrDXRrWlS",
     next_id: "hloIGz0UBX8",
     article_path: "articles/w3TAg0dpUjX.js"
@@ -413,7 +413,7 @@ var interviewData = [
     if_translated: "no",
     hash_id: "2KtTbpuZnmj",
     sections: [{"id": "section-01", "title": "奇迹般的成员相聚而成的乐队＝Ave Mujica"}, {"id": "section-02", "title": "「‘S/’ The Way」给人的印象是劈开道路，不断前行"}, {"id": "section-03", "title": "「这不是歌，而是灵魂的呐喊」――Ave Mujica的新境界「Sophie」"}, {"id": "section-04", "title": "6th LIVE是“不做好觉悟就无法观看、无法聆听”的演出"}],
-    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、米泽茜"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、米泽茜"}, {"id": "8OooM0J1zZR", "reason": "共同受访者：佐佐木李子"}],
+    related: [{"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子、米泽茜"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、米泽茜"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、米泽茜"}],
     previous_id: "MYRb5diekKM",
     next_id: "NyLKFVW5J3x",
     article_path: "articles/2KtTbpuZnmj.js"
@@ -426,7 +426,7 @@ var interviewData = [
     if_translated: "no",
     hash_id: "VsrmlhE1P27",
     sections: [{"id": "section-01", "title": "寄宿于每一首歌曲中的记忆与爱"}, {"id": "section-02", "title": "新曲「The Whole Blue World」中“共同坠落的美”"}, {"id": "section-03", "title": "走向不可预测的“Exitus”前方"}, {"id": "section-04", "title": "因「Imprisoned XII」而重新浮现的历程"}],
-    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子"}],
+    related: [{"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}],
     previous_id: "hHvY1EWykhY",
     next_id: "EkCbuH7sivr",
     article_path: "articles/VsrmlhE1P27.js"
@@ -452,7 +452,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "YVI5sCAKAiJ",
     sections: [{"id": "section-01", "title": "CAST INTERVIEW 冈田梦以 x 米泽茜"}, {"id": "section-02", "title": "STAFF INTERVIEW 监督 柿本广大"}, {"id": "section-03", "title": "CAST INTERVIEW 高尾奏音"}, {"id": "section-04", "title": "CAST INTERVIEW 佐佐木李子"}, {"id": "section-05", "title": "CAST INTERVIEW 渡濑结月"}],
-    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "w3TAg0dpUjX", "reason": "共同受访者：冈田梦以、米泽茜"}, {"id": "B0F4USdjUL8", "reason": "共同受访者：冈田梦以、渡濑结月"}],
+    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "w3TAg0dpUjX", "reason": "共同受访者：冈田梦以、米泽茜"}],
     previous_id: "b3R0inuR9IR",
     next_id: "55LIbD9ToJD",
     article_path: "articles/YVI5sCAKAiJ.js"
@@ -491,7 +491,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "RVUjb3gBhhx",
     sections: [{"id": "section-01", "title": "Cast Interview 高尾奏音 x 渡濑结月"}, {"id": "section-02", "title": "Cast Interview 佐佐木李子"}, {"id": "section-03", "title": "Cast Interview 冈田梦以"}, {"id": "section-04", "title": "Cast Interview 米泽茜"}, {"id": "section-05", "title": "Cast Interview 佐佐木李子 x 冈田梦以 「作为 Ave Mujica 的觉悟」"}, {"id": "section-06", "title": "Special Comment 监督 & 音响监督 柿本广大"}],
-    related: [{"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "B0F4USdjUL8", "reason": "共同受访者：冈田梦以、渡濑结月"}, {"id": "w3TAg0dpUjX", "reason": "共同受访者：冈田梦以、米泽茜"}],
+    related: [{"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "B0F4USdjUL8", "reason": "共同受访者：冈田梦以、渡濑结月"}],
     previous_id: "55LIbD9ToJD",
     next_id: "M0XtVDMJWxX",
     article_path: "articles/RVUjb3gBhhx.js"
@@ -547,5 +547,18 @@ var interviewData = [
     previous_id: "0ZQv1f6v1zW",
     next_id: "wlMKzDwspiJ",
     article_path: "articles/IkCzVTtVY2g.js"
+  },
+  {
+    poster: "../images/0310アニメージュ4月号.webp",
+    date: "2025-03-10 00:00:00",
+    interviewee: "冈田梦以、米泽茜、佐佐木李子",
+    title: "Animage 2025年4月号「大幕再度升起」冈田梦以、米泽茜、佐佐木李子访谈",
+    if_translated: "no",
+    hash_id: "1IJVJGuLV6l",
+    sections: [{"id": "section-01", "title": "大幕再度升起"}, {"id": "section-02", "title": "当压抑的感情流露出来时"}, {"id": "section-03", "title": "与喵梦之间命中注定的巧合"}, {"id": "section-04", "title": "Ave Mujica 是初华活下去的意义"}],
+    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子、米泽茜"}],
+    previous_id: "qDzrFr9bmoq",
+    next_id: "vg0aUAR0CnH",
+    article_path: "articles/1IJVJGuLV6l.js"
   }
 ];
