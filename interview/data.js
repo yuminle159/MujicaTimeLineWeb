@@ -254,10 +254,10 @@ var interviewData = [
     date: "2025-03-28 00:00:00",
     interviewee: "羊宫妃那 x 佐佐木李子",
     title: "natalie 羊宫妃那 x 佐佐木李子对谈 历经跌宕起伏的故事后，如今两人心中所想",
-    if_translated: "no",
+    if_translated: "yes",
     hash_id: "D8V8YJOLbPX",
-    sections: [{"id": "section-01", "title": "有笑声的「It's MyGO!!!!!」现场，与气氛沉重的「Ave Mujica」现场"}, {"id": "section-02", "title": "「人間になりたいうたII」「春日影」的演唱中所倾注的讲究"}, {"id": "section-03", "title": "散布点缀在「Ave Mujica」中身为初音的心境"}, {"id": "section-04", "title": "彼此对对方乐队的印象是“好厉害！”“蒸蒸日上”"}, {"id": "section-05", "title": "“真的很多” 「BanG Dream!」主唱的辛苦之处"}, {"id": "section-06", "title": "希望办成一场让人感叹“也曾有过这样的事啊”、并能勾起故事回忆的合同Live"}],
-    related: [{"id": "DhvrDXRrWlS", "reason": "共同受访者：佐佐木李子"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子"}],
+    sections: [{"id": "section-01", "title": "充满笑声的「It's MyGO!!!!!」配音现场，与气氛沉重的「Ave Mujica」配音现场"}, {"id": "section-02", "title": "「人間になりたいうたII」「春日影」演唱背后的用心与细节"}, {"id": "section-03", "title": "「Ave Mujica」处处蕴藏着作为初音的感情"}, {"id": "section-04", "title": "谈及彼此的乐队：“太厉害了！”“上升气流”"}, {"id": "section-05", "title": "“真的有很多” 担任「BanG Dream!」主唱的难处"}, {"id": "section-06", "title": "希望带来一场让人感叹“原来还发生过这样的事啊”、唤起故事回忆的合同Live"}],
+    related: [{"id": "DhvrDXRrWlS", "reason": "共同受访者：佐佐木李子"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子"}, {"id": "8OooM0J1zZR", "reason": "共同受访者：佐佐木李子"}],
     previous_id: "vg0aUAR0CnH",
     next_id: "DhvrDXRrWlS",
     article_path: "articles/D8V8YJOLbPX.js"
@@ -549,7 +549,7 @@ var interviewData = [
     article_path: "articles/IkCzVTtVY2g.js"
   },
   {
-    poster: "../images/0310アニメージュ4月号.webp",
+    poster: "../images/galleryless/202504Animage访谈-01.webp",
     date: "2025-03-10 00:00:00",
     interviewee: "冈田梦以、米泽茜、佐佐木李子",
     title: "Animage 2025年4月号「大幕再度升起」冈田梦以、米泽茜、佐佐木李子访谈",
