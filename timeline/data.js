@@ -3682,7 +3682,16 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音个人节目 かのんカフェ 奏音咖啡厅一周年纪念生放送 嘉宾佐佐木李子",
     tag: "business_others",
-    media: []
+    media: [
+      { type: "image", src: "../images/kanon-cafe-20261124-01.webp" },
+      { type: "image", src: "../images/kanon-cafe-20261124-02.webp" },
+      { type: "image", src: "../images/kanon-cafe-20261124-03.webp" },
+      { type: "image", src: "../images/kanon-cafe-20261124-04.webp" },
+      { type: "image", src: "../images/kanon-cafe-20261124-05.webp", caption: "节目官方合照" },
+      { type: "link", url: "https://x.com/Kanon_Takao/status/2125220677607460942", title: "高尾奏音 X链接" },
+      { type: "link", url: "https://x.com/sasakirico/status/2125219680914948444", title: "佐佐木李子 X链接" },
+      { type: "link", url: "https://x.com/kanon_cafe/status/2125234002336571715", title: "节目官方 X链接" }
+    ]
   },
   {
     hash_id: "q5Bbusxm6FB",
@@ -5023,6 +5032,43 @@ var timelineData = [
     tag: "private",
     media: [
       { type: "link", url: "https://x.com/sasakirico/status/1734214984350249465", title: "佐佐木李子 X链接" }
+    ]
+  },
+  {
+    hash_id: "TvZXVgoJFLx",
+    date: "2026/12/6",
+    title: "渡濑结月 出演 出演韩国 AGF 2026 「BanG Dream! Our Notes」特别舞台",
+    category: "organization",
+    description: "",
+    tag: "offline",
+    media: []
+  },
+  {
+    hash_id: "pl8Lhs0z9Of",
+    date: "2026/11/30",
+    title: "メガミマガジン 2027年1月号 发售",
+    category: "organization",
+    description: "随刊附电影《BanG Dream! Ave Mujica prima aurora》八幡海铃与祐天寺若麦的新绘大海报。",
+    tag: "book",
+    media: [
+      { type: "image", src: "../images/1130メガミマガジン1月号海报.webp" },
+      { type: "image", src: "../images/1130メガミマガジン1月号.webp" },
+      { type: "link", url: "https://x.com/bang_dream_info/status/2127358614235189267", title: "出处：BanG Dream! 官推" },
+      { type: "link", url: "https://x.com/MegamiMAGAZINE/status/2126247156185219136", title: "出处：メガミマガジン 编辑部" }
+    ]
+  },
+  {
+    hash_id: "8SnXOChPP4W",
+    date: "2024/10/15",
+    title: "交通工具上总是坐在一起事件的开始",
+    category: "personal",
+    description: "佐佐木李子：#AveMujica_Veritas\n3rd LIVE也留下了许许多多的回忆。\n排练时碰巧穿了同款不同色私服的めいしゃん！\n在高速公路休息区一起举着软冰淇淋干杯的茜、ゆづむん！\n在巴士上招呼我“来坐我旁边呀——！”的のんたん！\n有些光芒，正因为在一起才能寻见。🌠\n谢谢你们！！\n#AveMujica",
+    tag: "private",
+    media: [
+      { type: "image", src: "../images/20241015-01.webp" },
+      { type: "image", src: "../images/20241015-02.webp" },
+      { type: "image", src: "../images/20241015-03.webp" },
+      { type: "link", url: "https://x.com/sasakirico/status/1846147063878504769", title: "佐佐木李子 X链接" }
     ]
   },
   {
