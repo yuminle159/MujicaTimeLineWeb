@@ -5072,6 +5072,19 @@ var timelineData = [
     ]
   },
   {
+    hash_id: "DblEGLWbrYl",
+    date: "2027/3/25",
+    title: "「Weiβ Schwarz Online」发售",
+    category: "organization",
+    description: "包含Ave Mujica的卡牌",
+    tag: "game",
+    media: [
+      { type: "image", src: "../images/galleryless/wsonlinecover.webp" },
+      { type: "link", url: "https://store.steampowered.com/app/3101840/%E9%BB%91%E7%99%BD%E5%8F%8C%E7%BF%BC_Wei%C3%9F_Schwarz_Online/", title: "Steam页面" },
+      { type: "link", url: "https://x.com/wstcg", title: "WS TCG官方推特" }
+    ]
+  },
+  {
     hash_id: "Fw4d2gH0TMY",
     date: "2024/7/13 ~ 2024/7/14",
     title: "Ave Mujica 出演 Bilibili Macro Link 2024",
