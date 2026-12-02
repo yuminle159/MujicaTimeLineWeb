@@ -105,7 +105,7 @@
       const cleanUrl = new URL(location.href);
       cleanUrl.searchParams.delete('release');
       history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
-      if (release) openRelease(release.id, false);
+      if (release) openRelease(release.id);
     }
     const sharedRelease = location.hash.startsWith('#discography=') ? decodeURIComponent(location.hash.slice(13)) : '';
     if (!directReleaseId && sharedRelease) { const release = discographyData.find(item => item.hash_id === sharedRelease); if (release) openRelease(release.id); }
