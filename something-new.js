@@ -1,6 +1,24 @@
 // 首页 Something New 数据（自动生成，请勿手动修改）
 window.SOMETHING_NEW = [
   {
+    "type": "live",
+    "ref": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY1",
+    "update_date": "2026/12/2",
+    "title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY1",
+    "subtitle": "2026/6/19 · SGC HALL ARIAKE",
+    "image": "images/exitus kv.webp",
+    "href": "live/index.html?live=Ave%20Mujica%20LIVE%20TOUR%202026%E3%80%8CExitus%E3%80%8D-FINAL-%20DAY1"
+  },
+  {
+    "type": "live",
+    "ref": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY2",
+    "update_date": "2026/12/2",
+    "title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY2",
+    "subtitle": "2026/6/20 · SGC HALL ARIAKE",
+    "image": "images/exitus kv.webp",
+    "href": "live/index.html?live=Ave%20Mujica%20LIVE%20TOUR%202026%E3%80%8CExitus%E3%80%8D-FINAL-%20DAY2"
+  },
+  {
     "type": "interview",
     "ref": "natalie 羊宫妃那 x 佐佐木李子对谈 历经跌宕起伏的故事后，如今两人心中所想",
     "update_date": "2026/12/1",

@@ -428,7 +428,7 @@ var interviewData = [
     sections: [{"id": "section-01", "title": "寄宿于每一首歌曲中的记忆与爱"}, {"id": "section-02", "title": "新曲「The Whole Blue World」中“共同坠落的美”"}, {"id": "section-03", "title": "走向不可预测的“Exitus”前方"}, {"id": "section-04", "title": "因「Imprisoned XII」而重新浮现的历程"}],
     related: [{"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}],
     previous_id: "hHvY1EWykhY",
-    next_id: "EkCbuH7sivr",
+    next_id: "U6fGBmDcYBr",
     article_path: "articles/VsrmlhE1P27.js"
   },
   {
@@ -518,7 +518,7 @@ var interviewData = [
     hash_id: "EkCbuH7sivr",
     sections: [],
     related: [{"id": "gUsOq9umi6w", "reason": "同为全员访谈"}, {"id": "yvFZ0YTSvaC", "reason": "同为全员访谈"}, {"id": "HfJYreVxg8X", "reason": "同为全员访谈"}],
-    previous_id: "VsrmlhE1P27",
+    previous_id: "U6fGBmDcYBr",
     next_id: "f5ckErYJPuS",
     article_path: "articles/EkCbuH7sivr.js"
   },
@@ -560,5 +560,18 @@ var interviewData = [
     previous_id: "qDzrFr9bmoq",
     next_id: "vg0aUAR0CnH",
     article_path: "articles/1IJVJGuLV6l.js"
+  },
+  {
+    poster: "../images/202607ssmetalstage访谈节选-01.webp",
+    date: "2026-07-03 00:00:00",
+    interviewee: "KOBAMETAL x 清水直树",
+    title: "202607 KOBAMETAL×清水植树 BABYMETAL & SUMMER SONIC对谈节选",
+    if_translated: "no",
+    hash_id: "U6fGBmDcYBr",
+    sections: [{"id": "section-01", "title": "SONIC “METAL” STAGE 的策划初衷"}, {"id": "section-02", "title": "为下一代架一座桥"}],
+    related: [{"id": "EkCbuH7sivr", "reason": "相近主题"}],
+    previous_id: "VsrmlhE1P27",
+    next_id: "EkCbuH7sivr",
+    article_path: "articles/U6fGBmDcYBr.js"
   }
 ];
