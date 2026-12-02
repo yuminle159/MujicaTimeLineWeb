@@ -373,7 +373,7 @@
     cleanUrl.searchParams.delete("song");
     history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
     if (directIdx >= 0) {
-      openModal(directIdx, false);
+      openModal(directIdx);
     }
   }
 

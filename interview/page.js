@@ -139,7 +139,7 @@
     const cleanUrl = new URL(window.location.href);
     cleanUrl.searchParams.delete("interview");
     history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
-    if (directIndex >= 0) InterviewOverlay.open(directIndex, { manageHash: false });
+    if (directIndex >= 0) InterviewOverlay.open(directIndex);
   }
 
   if (!directInterviewTitle && window.location.hash) {

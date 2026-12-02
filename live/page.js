@@ -300,7 +300,7 @@
     cleanUrl.searchParams.delete("live");
     history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
     if (directIdx >= 0) {
-      openDrawer(directIdx, false);
+      openDrawer(directIdx);
     }
   }
 
