@@ -555,7 +555,7 @@ var interviewData = [
     title: "Animage 2025年4月号「大幕再度升起」冈田梦以、米泽茜、佐佐木李子访谈",
     if_translated: "no",
     hash_id: "1IJVJGuLV6l",
-    sections: [{"id": "section-01", "title": "大幕再度升起"}, {"id": "section-02", "title": "当压抑的感情流露出来时"}, {"id": "section-03", "title": "与喵梦之间命中注定的巧合"}, {"id": "section-04", "title": "Ave Mujica 是初华活下去的意义"}],
+    sections: [{"id": "section-01", "title": "当压抑的感情流露出来时"}, {"id": "section-02", "title": "与喵梦之间命中注定的巧合"}, {"id": "section-03", "title": "Ave Mujica 是初华活下去的意义"}, {"id": "section-04", "title": "大幕再度升起"}],
     related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子、米泽茜"}],
     previous_id: "qDzrFr9bmoq",
     next_id: "vg0aUAR0CnH",
