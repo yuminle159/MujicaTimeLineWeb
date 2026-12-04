@@ -5085,6 +5085,27 @@ var timelineData = [
     ]
   },
   {
+    hash_id: "r14IT2gYj2t",
+    date: "2025/11/9",
+    title: "佐佐木李子 出演 「クックマ アニソン部！」",
+    category: "organization",
+    description: "【Ave Mujica】佐々木李子とドロリスの共通点！憑依型シンガーの裏側に迫る【足立梨花×やしきん】\n\n「クックマ アニソン部！」是由日本连锁超市クックマート出资制作的动画音乐类网络综艺节目，通过访谈、音乐解析及现场演唱等形式，介绍动画歌曲及其幕后创作故事。由艺人足立梨花与动画音乐创作者やしきん等担任主持，历届嘉宾包括铃木木乃美、ZAQ、茅原实里、福山芳树、奥井雅美、TRUE、AKINO等知名动画歌手及声优。\n\n11/9 的本期节目为佐佐木李子出演的两期节目中的下篇，主要介绍佐佐木李子作为Ave Mujica的Doloris所演绎的音乐。上一期为11/7发布的【分析】佐々木李子の歌唱力が覚醒!? 「Palette Days」を徹底解剖！【足立梨花×やしきん】，主要介绍佐佐木李子的个人Solo",
+    tag: "program",
+    media: [
+      { type: "image", src: "../images/20251109-油管节目cover.webp" },
+      { type: "link", url: "https://www.youtube.com/watch?v=y9SvtEoluIk", title: "Youtube链接" }
+    ]
+  },
+  {
+    hash_id: "fNu3yeXcB32",
+    date: "2026/12/10",
+    title: "渡濑结月 出演 「バンドリ！TVLIVE 2026」＃344",
+    category: "organization",
+    description: "",
+    tag: "program",
+    media: []
+  },
+  {
     hash_id: "Fw4d2gH0TMY",
     date: "2024/7/13 ~ 2024/7/14",
     title: "Ave Mujica 出演 Bilibili Macro Link 2024",

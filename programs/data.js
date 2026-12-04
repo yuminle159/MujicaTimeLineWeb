@@ -1,6 +1,43 @@
 // 由 generate_all.py 自动生成，请在 data.xlsx 的 programs 表维护。
 window.programsData = [
   {
+    "program_id": "bdtv-0344",
+    "program": "バンドリ！TV LIVE",
+    "episode": "#344",
+    "date": "2026-12-10",
+    "time": "22:00",
+    "timezone": "+09:00",
+    "title": "バンドリ！TV LIVE 2026 #344",
+    "video_url": "https://www.youtube.com/watch?v=aiQrEDQJQy4",
+    "cover": "../images/programs/bdtv-0344-aiQrEDQJQy4.webp",
+    "notes": "",
+    "performers": [
+      {
+        "name": "渡濑结月",
+        "order": 41,
+        "bands": [
+          "Ave Mujica"
+        ],
+        "color": "#881144",
+        "aliases": [
+          "渡瀬結月"
+        ]
+      },
+      {
+        "name": "凉泉樱花",
+        "order": 56,
+        "bands": [
+          "一家Dumb Rock!"
+        ],
+        "color": "#FFAA33",
+        "aliases": [
+          "涼泉桜花"
+        ]
+      }
+    ],
+    "clips": []
+  },
+  {
     "program_id": "bdtv-0343",
     "program": "バンドリ！TV LIVE",
     "episode": "#343",

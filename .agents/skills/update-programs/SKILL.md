@@ -1,11 +1,11 @@
 ---
 name: update-programs
-description: 更新唯鸡百科 data.xlsx 的 programs 单表节目档案：检索官方直播节目、新增期目、补全及更正日期时间和出演者、维护乐队归属与别名、同步官方完整节目、字幕组切片和封面。用户要求更新 program/programs、节目档案或生放送资料时使用；保留已有切片，不接入 Upcoming。
+description: 更新唯鸡百科 data.xlsx 的 programs 单表节目档案：检索官方直播节目、新增期目、补全及更正日期时间和出演者、维护乐队归属与别名、同步官方完整节目、字幕组切片和封面，并将有 Ave Mujica 成员出演的新预告同步至 timeline。用户要求更新 program/programs、节目档案或生放送资料时使用；保留已有切片，不接入 Upcoming。
 ---
 
 # 节目档案更新
 
-每次调用完成一次资料更新。默认项目为 `D:/yumin/web/MujicaTimeLineWeb`；若用户指定另一份项目，使用指定位置。目标是 `_data/data.xlsx` 中的 `programs` 单表，图片在 `images/programs/`。调用本 skill 已授权在该范围内完成有依据的更新；这不是定时任务或部署指令。
+每次调用完成一次资料更新。默认项目为 `D:/yumin/web/MujicaTimeLineWeb`；若用户指定另一份项目，使用指定位置。目标是 `_data/data.xlsx` 中的 `programs` 表及相关预告的 `timeline` 行，图片在 `images/programs/`。调用本 skill 已授权在该范围内完成有依据的更新；这不是定时任务或部署指令。
 
 ## 必须保留的约定
 
@@ -63,7 +63,9 @@ description: 更新唯鸡百科 data.xlsx 的 programs 单表节目档案：检�
    python "SKILL/scripts/season_clips.py" --project "PROJECT" --apply --report "PROJECT/_reports/programs-clips-update.json"
    ```
 
-7. **核对切片和结果**：
+7. **同步节目预告到时间轴**。对本轮新增或更新的预告，按官方播出日期、出演名单和 N:Q 字典确认 Ave Mujica 成员。若有成员出演，在同一工作簿的 `timeline` 填写 date（播出日）、title、category（`organization`）、tag（`program`）。标题沿用同系列格式，如「渡濑结月 出演 「バンドリ！TVLIVE 2026」＃344」，多人按原例用 ` & ` 连接，只列出演的 Mujica 成员。预告的描述、图片、来源链接等其余字段留空。按节目系列、期数或特番标题核对已有记录，改期或名单变动时更新原条，保留已有返图和来源。保存后用 generate_all.generate_timeline 生成 timeline/data.js，核对日期、标题和标签。
+
+8. **核对切片和结果**：
 
    ```powershell
    python "SKILL/scripts/programs_tool.py" verify --project "PROJECT" --snapshot "PROJECT/_reports/programs-before.json" --output "PROJECT/_reports/programs-verify.json"
