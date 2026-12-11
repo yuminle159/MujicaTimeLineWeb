@@ -3,391 +3,6 @@
 
 var discographyData = [
   {
-    "id": "kaminonawo",
-    "hash_id": "hw3tumC2Quq",
-    "title": "神之血",
-    "title_jp": "神の名を",
-    "release_date": "2026/10/21",
-    "type": "MINI ALBUM",
-    "formats": [
-      "CD",
-      "BLU-RAY"
-    ],
-    "label": "Bushiroad Music",
-    "description": "收录电影「BanG Dream! Ave Mujica prima aurora」插入歌的迷你专辑",
-    "cover": "../images/神名通常.webp",
-    "search_keywords": "神名 电影",
-    "chart": {
-      "first_day_rank": "#8",
-      "first_week_sales": "13835",
-      "first_week_rank": "#11",
-      "total_sales": "13835",
-      "source": "ORICON WEEKLY ALBUM RANKING"
-    },
-    "contents": [],
-    "bonus_contents": [
-      {
-        "bonus_id": "先着活动&店铺限定特典CD",
-        "disc_name": "Doloris ver.",
-        "track_no": "01",
-        "song_name": "Ave Mujica(Exitus ver.)",
-        "note": ""
-      },
-      {
-        "bonus_id": "先着活动&店铺限定特典CD",
-        "disc_name": "Mortis ver.",
-        "track_no": "01",
-        "song_name": "素晴らしき世界 でも どこにもない場所(Exitus ver.)",
-        "note": ""
-      },
-      {
-        "bonus_id": "先着活动&店铺限定特典CD",
-        "disc_name": "Timoris ver.",
-        "track_no": "01",
-        "song_name": "神さま、バカ(Exitus ver.)",
-        "note": ""
-      },
-      {
-        "bonus_id": "先着活动&店铺限定特典CD",
-        "disc_name": "Amoris ver.",
-        "track_no": "01",
-        "song_name": "Choir 'S' Choir(Exitus ver.)",
-        "note": ""
-      },
-      {
-        "bonus_id": "先着活动&店铺限定特典CD",
-        "disc_name": "Oblivionis ver.",
-        "track_no": "01",
-        "song_name": "Georgette Me, Georgette You(Exitus ver.)",
-        "note": ""
-      }
-    ],
-    "editions": [
-      {
-        "name": "5,000枚限定生産特装盤",
-        "type": "特装盘",
-        "catalog_no": "BRMM-11071",
-        "price": "18700",
-        "cover": "../images/神名5000限.webp",
-        "cover_gallery": [],
-        "format": "CD + Blu-ray + Goods",
-        "distribution": "Bushroad Online Shop / 会场限定",
-        "limited": "5,000枚限定",
-        "bonus": [
-          "特制立牌5枚",
-          "特制BOX",
-          "2027春Oml最速先行抽选券",
-          "角色卡片",
-          "先着购入活动特典CD",
-          "店铺限定特典Goods"
-        ],
-        "features": {
-          "cd": true,
-          "bluray": true,
-          "box": true,
-          "goods": true
-        },
-        "contents": [
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "01",
-            "song_name": "神の名を",
-            "content_title": "",
-            "duration": "05:01:00",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "02",
-            "song_name": "A Song Of Romance Pt.2",
-            "content_title": "",
-            "duration": "03:35:00",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "03",
-            "song_name": "BADDY BADDY",
-            "content_title": "",
-            "duration": "04:32:00",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "04",
-            "song_name": "A Song Of Romance",
-            "content_title": "",
-            "duration": "04:06:00",
-            "note": ""
-          },
-          {
-            "disc_no": "02",
-            "disc_type": "BLU-RAY",
-            "track_no": "01",
-            "song_name": "",
-            "content_title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY1",
-            "duration": "",
-            "note": ""
-          },
-          {
-            "disc_no": "02",
-            "disc_type": "BLU-RAY",
-            "track_no": "02",
-            "song_name": "",
-            "content_title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY2",
-            "duration": "",
-            "note": ""
-          }
-        ]
-      },
-      {
-        "name": "Blu-ray付生産限定盤",
-        "type": "限定盘",
-        "catalog_no": "BRMM-11072",
-        "price": "8800",
-        "cover": "../images/神名限定.webp",
-        "cover_gallery": [
-          "../images/神名限定.webp",
-          "../images/神名限定cover.webp"
-        ],
-        "format": "CD + Blu-ray",
-        "distribution": "一般流通",
-        "limited": "无",
-        "bonus": [
-          "特制纸套包装",
-          "2027春Oml最速先行抽选券",
-          "角色卡片",
-          "店铺限定特典CD",
-          "店铺限定特典Goods"
-        ],
-        "features": {
-          "cd": true,
-          "bluray": true,
-          "box": false,
-          "goods": false
-        },
-        "contents": [
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "01",
-            "song_name": "神の名を",
-            "content_title": "",
-            "duration": "05:01:00",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "02",
-            "song_name": "A Song Of Romance Pt.2",
-            "content_title": "",
-            "duration": "03:35:00",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "03",
-            "song_name": "BADDY BADDY",
-            "content_title": "",
-            "duration": "04:32:00",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "04",
-            "song_name": "A Song Of Romance",
-            "content_title": "",
-            "duration": "04:06:00",
-            "note": ""
-          },
-          {
-            "disc_no": "02",
-            "disc_type": "BLU-RAY",
-            "track_no": "01",
-            "song_name": "",
-            "content_title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY2",
-            "duration": "",
-            "note": ""
-          }
-        ]
-      },
-      {
-        "name": "通常盤",
-        "type": "通常盘",
-        "catalog_no": "BRMM-11073",
-        "price": "2200",
-        "cover": "../images/神名通常.webp",
-        "cover_gallery": [],
-        "format": "CD",
-        "distribution": "一般流通",
-        "limited": "无",
-        "bonus": [
-          "2027春Oml最速先行抽选券",
-          "角色卡片",
-          "店铺限定特典CD",
-          "店铺限定特典Goods"
-        ],
-        "features": {
-          "cd": true,
-          "bluray": false,
-          "box": false,
-          "goods": false
-        },
-        "contents": [
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "01",
-            "song_name": "神の名を",
-            "content_title": "",
-            "duration": "05:01:00",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "02",
-            "song_name": "A Song Of Romance Pt.2",
-            "content_title": "",
-            "duration": "03:35:00",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "03",
-            "song_name": "BADDY BADDY",
-            "content_title": "",
-            "duration": "04:32:00",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "CD",
-            "track_no": "04",
-            "song_name": "A Song Of Romance",
-            "content_title": "",
-            "duration": "04:06:00",
-            "note": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "横k鸡狗2bd",
-    "hash_id": "ytwmh2wAI72",
-    "title": "MyGO!!!!!×Ave Mujica Two Men Live「“moment / memory”」Blu-ray",
-    "title_jp": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」",
-    "release_date": "2026/9/30",
-    "type": "Blu-ray",
-    "formats": [
-      "BLU-RAY"
-    ],
-    "label": "Bushiroad Music",
-    "description": "收录2026年3月1日在Kアリーナ横浜举办的MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」的映像",
-    "cover": "../images/横k鸡狗2bd通常.webp",
-    "search_keywords": "横k 鸡狗2 bd",
-    "chart": {
-      "first_day_rank": "#9",
-      "first_week_sales": "1604",
-      "first_week_rank": "#19",
-      "total_sales": "1604",
-      "source": "ORICON WEEKLY ALBUM RANKING"
-    },
-    "contents": [],
-    "bonus_contents": [],
-    "editions": [
-      {
-        "name": "5,000枚限定生産特装版",
-        "type": "特装盘",
-        "catalog_no": "BRMM-11079",
-        "price": "19800",
-        "cover": "../images/横k鸡狗2bd5000限.webp",
-        "cover_gallery": [],
-        "format": "Blu-ray + Goods",
-        "distribution": "Bushroad Online Shop",
-        "limited": "5,000枚限定",
-        "bonus": [
-          "LIVE写真册",
-          "特制装饰用帆布画板 2款套装（附序列编号）",
-          "特制BOX",
-          "封面贴纸 1张（特装版 ver.全1种）",
-          "替换封面 1张（特装版 ver.全1种）",
-          "Special Goods抽选券",
-          "店铺限定特典Goods"
-        ],
-        "features": {
-          "cd": false,
-          "bluray": true,
-          "box": true,
-          "goods": true
-        },
-        "contents": [
-          {
-            "disc_no": "01",
-            "disc_type": "BLU-RAY",
-            "track_no": "01",
-            "song_name": "",
-            "content_title": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」",
-            "duration": "",
-            "note": ""
-          },
-          {
-            "disc_no": "01",
-            "disc_type": "BLU-RAY",
-            "track_no": "02",
-            "song_name": "",
-            "content_title": "Back Stage Comment映像",
-            "duration": "",
-            "note": ""
-          }
-        ]
-      },
-      {
-        "name": "通常版",
-        "type": "通常盘",
-        "catalog_no": "BRMM-11080",
-        "price": "8800",
-        "cover": "../images/横k鸡狗2bd通常.webp",
-        "cover_gallery": [],
-        "format": "Blu-ray",
-        "distribution": "一般流通",
-        "limited": "无",
-        "bonus": [
-          "封面贴纸 1张（特装版 ver.全1种）",
-          "替换封面 1张（特装版 ver.全1种）",
-          "Special Goods抽选券",
-          "店铺限定特典Goods"
-        ],
-        "features": {
-          "cd": false,
-          "bluray": true,
-          "box": false,
-          "goods": false
-        },
-        "contents": [
-          {
-            "disc_no": "01",
-            "disc_type": "BLU-RAY",
-            "track_no": "01",
-            "song_name": "",
-            "content_title": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」",
-            "duration": "",
-            "note": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "骰子",
     "hash_id": "aWs0JytKsuE",
     "title": "骰子已被掷下",
@@ -3339,6 +2954,391 @@ var discographyData = [
     ]
   },
   {
+    "id": "横k鸡狗2bd",
+    "hash_id": "ytwmh2wAI72",
+    "title": "MyGO!!!!!×Ave Mujica Two Men Live「“moment / memory”」Blu-ray",
+    "title_jp": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」",
+    "release_date": "2026/9/30",
+    "type": "Blu-ray",
+    "formats": [
+      "BLU-RAY"
+    ],
+    "label": "Bushiroad Music",
+    "description": "收录2026年3月1日在Kアリーナ横浜举办的MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」的映像",
+    "cover": "../images/横k鸡狗2bd通常.webp",
+    "search_keywords": "横k 鸡狗2 bd",
+    "chart": {
+      "first_day_rank": "#9",
+      "first_week_sales": "1604",
+      "first_week_rank": "#19",
+      "total_sales": "1604",
+      "source": "ORICON WEEKLY ALBUM RANKING"
+    },
+    "contents": [],
+    "bonus_contents": [],
+    "editions": [
+      {
+        "name": "5,000枚限定生産特装版",
+        "type": "特装盘",
+        "catalog_no": "BRMM-11079",
+        "price": "19800",
+        "cover": "../images/横k鸡狗2bd5000限.webp",
+        "cover_gallery": [],
+        "format": "Blu-ray + Goods",
+        "distribution": "Bushroad Online Shop",
+        "limited": "5,000枚限定",
+        "bonus": [
+          "LIVE写真册",
+          "特制装饰用帆布画板 2款套装（附序列编号）",
+          "特制BOX",
+          "封面贴纸 1张（特装版 ver.全1种）",
+          "替换封面 1张（特装版 ver.全1种）",
+          "Special Goods抽选券",
+          "店铺限定特典Goods"
+        ],
+        "features": {
+          "cd": false,
+          "bluray": true,
+          "box": true,
+          "goods": true
+        },
+        "contents": [
+          {
+            "disc_no": "01",
+            "disc_type": "BLU-RAY",
+            "track_no": "01",
+            "song_name": "",
+            "content_title": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」",
+            "duration": "",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "BLU-RAY",
+            "track_no": "02",
+            "song_name": "",
+            "content_title": "Back Stage Comment映像",
+            "duration": "",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "通常版",
+        "type": "通常盘",
+        "catalog_no": "BRMM-11080",
+        "price": "8800",
+        "cover": "../images/横k鸡狗2bd通常.webp",
+        "cover_gallery": [],
+        "format": "Blu-ray",
+        "distribution": "一般流通",
+        "limited": "无",
+        "bonus": [
+          "封面贴纸 1张（特装版 ver.全1种）",
+          "替换封面 1张（特装版 ver.全1种）",
+          "Special Goods抽选券",
+          "店铺限定特典Goods"
+        ],
+        "features": {
+          "cd": false,
+          "bluray": true,
+          "box": false,
+          "goods": false
+        },
+        "contents": [
+          {
+            "disc_no": "01",
+            "disc_type": "BLU-RAY",
+            "track_no": "01",
+            "song_name": "",
+            "content_title": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」",
+            "duration": "",
+            "note": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kaminonawo",
+    "hash_id": "hw3tumC2Quq",
+    "title": "神之血",
+    "title_jp": "神の名を",
+    "release_date": "2026/10/21",
+    "type": "MINI ALBUM",
+    "formats": [
+      "CD",
+      "BLU-RAY"
+    ],
+    "label": "Bushiroad Music",
+    "description": "收录电影「BanG Dream! Ave Mujica prima aurora」插入歌的迷你专辑",
+    "cover": "../images/神名通常.webp",
+    "search_keywords": "神名 电影",
+    "chart": {
+      "first_day_rank": "#8",
+      "first_week_sales": "13835",
+      "first_week_rank": "#11",
+      "total_sales": "19146",
+      "source": "ORICON WEEKLY ALBUM RANKING"
+    },
+    "contents": [],
+    "bonus_contents": [
+      {
+        "bonus_id": "先着活动&店铺限定特典CD",
+        "disc_name": "Doloris ver.",
+        "track_no": "01",
+        "song_name": "Ave Mujica(Exitus ver.)",
+        "note": ""
+      },
+      {
+        "bonus_id": "先着活动&店铺限定特典CD",
+        "disc_name": "Mortis ver.",
+        "track_no": "01",
+        "song_name": "素晴らしき世界 でも どこにもない場所(Exitus ver.)",
+        "note": ""
+      },
+      {
+        "bonus_id": "先着活动&店铺限定特典CD",
+        "disc_name": "Timoris ver.",
+        "track_no": "01",
+        "song_name": "神さま、バカ(Exitus ver.)",
+        "note": ""
+      },
+      {
+        "bonus_id": "先着活动&店铺限定特典CD",
+        "disc_name": "Amoris ver.",
+        "track_no": "01",
+        "song_name": "Choir 'S' Choir(Exitus ver.)",
+        "note": ""
+      },
+      {
+        "bonus_id": "先着活动&店铺限定特典CD",
+        "disc_name": "Oblivionis ver.",
+        "track_no": "01",
+        "song_name": "Georgette Me, Georgette You(Exitus ver.)",
+        "note": ""
+      }
+    ],
+    "editions": [
+      {
+        "name": "5,000枚限定生産特装盤",
+        "type": "特装盘",
+        "catalog_no": "BRMM-11071",
+        "price": "18700",
+        "cover": "../images/神名5000限.webp",
+        "cover_gallery": [],
+        "format": "CD + Blu-ray + Goods",
+        "distribution": "Bushroad Online Shop / 会场限定",
+        "limited": "5,000枚限定",
+        "bonus": [
+          "特制立牌5枚",
+          "特制BOX",
+          "2027春Oml最速先行抽选券",
+          "角色卡片",
+          "先着购入活动特典CD",
+          "店铺限定特典Goods"
+        ],
+        "features": {
+          "cd": true,
+          "bluray": true,
+          "box": true,
+          "goods": true
+        },
+        "contents": [
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "01",
+            "song_name": "神の名を",
+            "content_title": "",
+            "duration": "05:01:00",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "02",
+            "song_name": "A Song Of Romance Pt.2",
+            "content_title": "",
+            "duration": "03:35:00",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "03",
+            "song_name": "BADDY BADDY",
+            "content_title": "",
+            "duration": "04:32:00",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "04",
+            "song_name": "A Song Of Romance",
+            "content_title": "",
+            "duration": "04:06:00",
+            "note": ""
+          },
+          {
+            "disc_no": "02",
+            "disc_type": "BLU-RAY",
+            "track_no": "01",
+            "song_name": "",
+            "content_title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY1",
+            "duration": "",
+            "note": ""
+          },
+          {
+            "disc_no": "02",
+            "disc_type": "BLU-RAY",
+            "track_no": "02",
+            "song_name": "",
+            "content_title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY2",
+            "duration": "",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Blu-ray付生産限定盤",
+        "type": "限定盘",
+        "catalog_no": "BRMM-11072",
+        "price": "8800",
+        "cover": "../images/神名限定.webp",
+        "cover_gallery": [
+          "../images/神名限定.webp",
+          "../images/神名限定cover.webp"
+        ],
+        "format": "CD + Blu-ray",
+        "distribution": "一般流通",
+        "limited": "无",
+        "bonus": [
+          "特制纸套包装",
+          "2027春Oml最速先行抽选券",
+          "角色卡片",
+          "店铺限定特典CD",
+          "店铺限定特典Goods"
+        ],
+        "features": {
+          "cd": true,
+          "bluray": true,
+          "box": false,
+          "goods": false
+        },
+        "contents": [
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "01",
+            "song_name": "神の名を",
+            "content_title": "",
+            "duration": "05:01:00",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "02",
+            "song_name": "A Song Of Romance Pt.2",
+            "content_title": "",
+            "duration": "03:35:00",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "03",
+            "song_name": "BADDY BADDY",
+            "content_title": "",
+            "duration": "04:32:00",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "04",
+            "song_name": "A Song Of Romance",
+            "content_title": "",
+            "duration": "04:06:00",
+            "note": ""
+          },
+          {
+            "disc_no": "02",
+            "disc_type": "BLU-RAY",
+            "track_no": "01",
+            "song_name": "",
+            "content_title": "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY2",
+            "duration": "",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "通常盤",
+        "type": "通常盘",
+        "catalog_no": "BRMM-11073",
+        "price": "2200",
+        "cover": "../images/神名通常.webp",
+        "cover_gallery": [],
+        "format": "CD",
+        "distribution": "一般流通",
+        "limited": "无",
+        "bonus": [
+          "2027春Oml最速先行抽选券",
+          "角色卡片",
+          "店铺限定特典CD",
+          "店铺限定特典Goods"
+        ],
+        "features": {
+          "cd": true,
+          "bluray": false,
+          "box": false,
+          "goods": false
+        },
+        "contents": [
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "01",
+            "song_name": "神の名を",
+            "content_title": "",
+            "duration": "05:01:00",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "02",
+            "song_name": "A Song Of Romance Pt.2",
+            "content_title": "",
+            "duration": "03:35:00",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "03",
+            "song_name": "BADDY BADDY",
+            "content_title": "",
+            "duration": "04:32:00",
+            "note": ""
+          },
+          {
+            "disc_no": "01",
+            "disc_type": "CD",
+            "track_no": "04",
+            "song_name": "A Song Of Romance",
+            "content_title": "",
+            "duration": "04:06:00",
+            "note": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "十周年bd",
     "hash_id": "kfVEilzghhw",
     "title": "BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」Blu-ray",
@@ -3354,7 +3354,7 @@ var discographyData = [
     "cover": "../images/十周年bdcover.webp",
     "search_keywords": "10周年",
     "chart": {
-      "first_day_rank": "",
+      "first_day_rank": "#2",
       "first_week_sales": "",
       "first_week_rank": "",
       "total_sales": "",
@@ -4530,66 +4530,6 @@ var discographyData = [
     ]
   },
   {
-    "id": "台北鸡狗2bd",
-    "hash_id": "e14CA4T8Qdb",
-    "title": "MyGO!!!!!×Ave Mujica Two Man Live「“moment / memory”」台北追加公演 Blu-ray",
-    "title_jp": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」台北追加公演 Blu-ray",
-    "release_date": "2027/1/27",
-    "type": "Blu-ray",
-    "formats": [
-      "BLU-RAY"
-    ],
-    "label": "Bushiroad Music",
-    "description": "收录了2026年4月11日在台北・大佳河濱公園举办的BanG Dream! Special LIVE in TAIPEI DAY1 : MyGO!!!!!×Ave Mujica「“moment / memory”」的映像",
-    "cover": "../images/台鸡狗2cover.webp",
-    "search_keywords": "鸡狗2 台北 bd",
-    "chart": {
-      "first_day_rank": "",
-      "first_week_sales": "",
-      "first_week_rank": "",
-      "total_sales": "",
-      "source": ""
-    },
-    "contents": [],
-    "bonus_contents": [],
-    "editions": [
-      {
-        "name": "通常盤",
-        "type": "通常盘",
-        "catalog_no": "BRMM-11100",
-        "price": "11000",
-        "cover": "../images/台鸡狗2cover.webp",
-        "cover_gallery": [],
-        "format": "Blu-ray",
-        "distribution": "一般流通",
-        "limited": "无",
-        "bonus": [
-          "LIVE写真册（全48p）",
-          "特制三面包覆封套盒",
-          "早期预约特典：“moment / memory” 台北追加公演特制A3透明海报",
-          "店铺限定特典Goods"
-        ],
-        "features": {
-          "cd": false,
-          "bluray": true,
-          "box": false,
-          "goods": false
-        },
-        "contents": [
-          {
-            "disc_no": "01",
-            "disc_type": "BLU-RAY",
-            "track_no": "01",
-            "song_name": "",
-            "content_title": "BanG Dream! Special LIVE in TAIPEI DAY1 : MyGO!!!!!×Ave Mujica「\"moment / memory\"」",
-            "duration": "",
-            "note": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "电影bd",
     "hash_id": "rkDz36O6etV",
     "title": "电影「BanG Dream! Ave Mujica prima aurora」Blu-ray",
@@ -4779,6 +4719,66 @@ var discographyData = [
             "track_no": "13",
             "song_name": "崩れ出す日常",
             "content_title": "",
+            "duration": "",
+            "note": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "台北鸡狗2bd",
+    "hash_id": "e14CA4T8Qdb",
+    "title": "MyGO!!!!!×Ave Mujica Two Man Live「“moment / memory”」台北追加公演 Blu-ray",
+    "title_jp": "MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」台北追加公演 Blu-ray",
+    "release_date": "2027/1/27",
+    "type": "Blu-ray",
+    "formats": [
+      "BLU-RAY"
+    ],
+    "label": "Bushiroad Music",
+    "description": "收录了2026年4月11日在台北・大佳河濱公園举办的BanG Dream! Special LIVE in TAIPEI DAY1 : MyGO!!!!!×Ave Mujica「“moment / memory”」的映像",
+    "cover": "../images/台鸡狗2cover.webp",
+    "search_keywords": "鸡狗2 台北 bd",
+    "chart": {
+      "first_day_rank": "",
+      "first_week_sales": "",
+      "first_week_rank": "",
+      "total_sales": "",
+      "source": ""
+    },
+    "contents": [],
+    "bonus_contents": [],
+    "editions": [
+      {
+        "name": "通常盤",
+        "type": "通常盘",
+        "catalog_no": "BRMM-11100",
+        "price": "11000",
+        "cover": "../images/台鸡狗2cover.webp",
+        "cover_gallery": [],
+        "format": "Blu-ray",
+        "distribution": "一般流通",
+        "limited": "无",
+        "bonus": [
+          "LIVE写真册（全48p）",
+          "特制三面包覆封套盒",
+          "早期预约特典：“moment / memory” 台北追加公演特制A3透明海报",
+          "店铺限定特典Goods"
+        ],
+        "features": {
+          "cd": false,
+          "bluray": true,
+          "box": false,
+          "goods": false
+        },
+        "contents": [
+          {
+            "disc_no": "01",
+            "disc_type": "BLU-RAY",
+            "track_no": "01",
+            "song_name": "",
+            "content_title": "BanG Dream! Special LIVE in TAIPEI DAY1 : MyGO!!!!!×Ave Mujica「\"moment / memory\"」",
             "duration": "",
             "note": ""
           }

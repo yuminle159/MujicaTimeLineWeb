@@ -5110,6 +5110,238 @@ var timelineData = [
     ]
   },
   {
+    hash_id: "dhksxYvLL67",
+    date: "2025/11/12",
+    title: "「わかれ道の、その先へ」 Blu-ray 发售",
+    category: "organization",
+    description: "收录2025年4月26日·27日在Kアリーナ横浜举办的MyGO!!!!!×Ave Mujica 合同Live「わかれ道の、その先へ」的映像",
+    tag: "album",
+    media: [
+      { type: "image", src: "../images/横k鸡狗1bd完全版.webp", caption: "封面" }
+    ]
+  },
+  {
+    hash_id: "JMqyEObs2iz",
+    date: "2026/5/27",
+    title: "「分歧路口，前途漫漫」上海追加公演 Blu-ray 发售",
+    category: "organization",
+    description: "收录2025年10月11日·12日在梅赛德斯-奔驰文化中心 （Mercedes-Benz Arena）举办的MyGO!!!!!×Ave Mujica 合同Live「分歧路口，前途漫漫」上海追加公演的映像",
+    tag: "album",
+    media: [
+      { type: "image", src: "../images/梅奔鸡狗1bdbox.webp", caption: "封面" }
+    ]
+  },
+  {
+    hash_id: "BcTbIsmcF9N",
+    date: "2026/9/30",
+    title: "「moment / memory」 Blu-ray 发售",
+    category: "organization",
+    description: "收录2026年3月1日在Kアリーナ横浜举办的MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」的映像",
+    tag: "album",
+    media: [
+      { type: "image", src: "../images/横k鸡狗2bd通常.webp", caption: "封面" }
+    ]
+  },
+  {
+    hash_id: "kdzXggGNqjq",
+    date: "2026/12/9",
+    title: "BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」 Blu-ray 发售",
+    category: "organization",
+    description: "收录了2026年2月28日在Kアリーナ横浜举办的『BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」』的映像",
+    tag: "album",
+    media: [
+      { type: "image", src: "../images/十周年bdcover.webp", caption: "封面" }
+    ]
+  },
+  {
+    hash_id: "0DnFPDO5lgz",
+    date: "2026/12/23",
+    title: "电影「BanG Dream! Ave Mujica prima aurora」 Blu-ray 发售",
+    category: "organization",
+    description: "收录了电影『BanG Dream! Ave Mujica prima aurora』，除本篇外，还收录了Ave Mujica观影礼仪讲座、特别舞台问候声优谈话节目（Blu-ray ver.）",
+    tag: "album",
+    media: [
+      { type: "image", src: "../images/电影bdcover.webp", caption: "封面" }
+    ]
+  },
+  {
+    hash_id: "UmkLux7Jz3H",
+    date: "2027/1/27",
+    title: "「moment / memory」台北追加公演 Blu-ray 发售",
+    category: "organization",
+    description: "收录了2026年4月11日在台北・大佳河濱公園举办的BanG Dream! Special LIVE in TAIPEI DAY1 : MyGO!!!!!×Ave Mujica「“moment / memory”」的映像",
+    tag: "album",
+    media: [
+      { type: "image", src: "../images/台鸡狗2cover.webp", caption: "封面" }
+    ]
+  },
+  {
+    hash_id: "Gqkhh0aWdPm",
+    date: "2027/3/10",
+    title: "「Exitus」台北追加公演 Blu-ray 发售",
+    category: "organization",
+    description: "收录了2026年8月8日·9日在台北・國立體育大學綜合體育館（林口體育館）举办的Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演的映像",
+    tag: "album",
+    media: [
+      { type: "image", src: "../images/台北鸡巡bdcover.webp", caption: "封面" }
+    ]
+  },
+  {
+    hash_id: "8UJ3VpRRnOH",
+    date: "2026/12/10",
+    title: "『小祥家的晚餐』第2话①公开",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "iHns4FX9wul",
+    date: "2026/12/24",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "guFNSu0jrJi",
+    date: "2027/1/14",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "fQjLdVwkBUy",
+    date: "2027/1/28",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "qV7UX9QAQUz",
+    date: "2027/2/11",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "I9ofKZblIoF",
+    date: "2027/2/25",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "zhguiTdLlbv",
+    date: "2027/3/11",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "QXacgQbFASp",
+    date: "2027/3/25",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "MkNsM4VCwpN",
+    date: "2027/4/8",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "3aHzpDXAI3u",
+    date: "2027/4/22",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "0DDmtfI8xgH",
+    date: "2027/5/13",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "U6oNRmTkWrn",
+    date: "2027/5/27",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "FXIzu3zs21z",
+    date: "2027/6/10",
+    title: "『小祥家的晚餐』连载预定更新",
+    category: "organization",
+    description: "",
+    tag: "book",
+    media: [
+      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+    ]
+  },
+  {
+    hash_id: "0G5nnylIqA6",
+    date: "2027/1/1",
+    title: "MyGO!!!!!＆Ave Mujica 新作アニメ直前 バンドリ！お正月特番！",
+    category: "organization",
+    description: "旁白：羊宫妃那 & 佐佐木李子\n播出时间：2027 年 1 月 1 日 19:00 至 1 月 2 日 07:00（日本时间，TOKYO MX）\n\n① 电影「BanG Dream! Ave Mujica prima aurora」第二幕，地上波首播\n② TV 动画「BanG Dream! It's MyGO!!!!!」全 13 话\n③ TV 动画「BanG Dream! Ave Mujica」全 13 话",
+    tag: "program",
+    media: [
+      { type: "image", src: "../images/mygo-avemujica-newyear-2027.webp", caption: "节目官宣图" },
+      { type: "link", url: "https://x.com/bang_dream_info/status/2131017324404896013", title: "官推节目公告" }
+    ]
+  },
+  {
     hash_id: "Fw4d2gH0TMY",
     date: "2024/7/13 ~ 2024/7/14",
     title: "Ave Mujica 出演 Bilibili Macro Link 2024",
