@@ -581,7 +581,8 @@ var songsData = [
       { date: "2026/8/16", venue: "ZOZOマリンスタジアム＆幕張メッセ", name: "SUMMER SONIC 2026 TOKYO", has_video: true, video_url: "https://www.acfun.cn/v/ac47931603_8" },
       { date: "2026/10/24", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY1", has_video: false, video_url: "" },
       { date: "2026/10/25", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY2", has_video: true, video_url: "" },
-      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" }
+      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" },
+      { date: "2026/12/4", venue: "Zepp Osaka Bayside", name: "EVANESCENCE 2026 JAPAN D3", has_video: false, video_url: "" }
     ]
   },
   {
@@ -675,7 +676,8 @@ var songsData = [
       { date: "2025/7/27", venue: "LaLa arena TOKYO-BAY", name: "Ave Mujica 5th LIVE「Nova Historia」DAY2", has_video: true, video_url: "https://www.acfun.cn/v/ac47930965_6" },
       { date: "2026/6/20", venue: "SGC HALL ARIAKE", name: "Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY2", has_video: true, video_url: "https://www.acfun.cn/v/ac47930965_7" },
       { date: "2026/8/8", venue: "國立體育大學綜合體育館（林口體育館）", name: "Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 DAY1", has_video: false, video_url: "" },
-      { date: "2026/10/25", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY2", has_video: true, video_url: "" }
+      { date: "2026/10/25", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY2", has_video: true, video_url: "" },
+      { date: "2026/12/2", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D2", has_video: false, video_url: "" }
     ]
   },
   {
@@ -823,7 +825,9 @@ var songsData = [
       { date: "2026/10/24", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY1", has_video: false, video_url: "" },
       { date: "2026/10/25", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY2", has_video: true, video_url: "" },
       { date: "2026/11/28", venue: "Studio", name: "ベストアーティスト 2026", has_video: true, video_url: "https://www.bilibili.com/video/BV1Bd1uzREd5" },
-      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" }
+      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" },
+      { date: "2026/12/2", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D2", has_video: false, video_url: "" },
+      { date: "2026/12/4", venue: "Zepp Osaka Bayside", name: "EVANESCENCE 2026 JAPAN D3", has_video: false, video_url: "" }
     ]
   },
   {
@@ -864,7 +868,8 @@ var songsData = [
       { date: "2026/8/16", venue: "ZOZOマリンスタジアム＆幕張メッセ", name: "SUMMER SONIC 2026 TOKYO", has_video: true, video_url: "https://www.acfun.cn/v/ac47924476_8" },
       { date: "2026/10/24", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY1", has_video: false, video_url: "" },
       { date: "2026/10/25", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY2", has_video: true, video_url: "" },
-      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" }
+      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" },
+      { date: "2026/12/4", venue: "Zepp Osaka Bayside", name: "EVANESCENCE 2026 JAPAN D3", has_video: false, video_url: "" }
     ]
   },
   {
@@ -1375,7 +1380,9 @@ var songsData = [
     live_history: [
       { date: "2026/10/24", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY1", has_video: false, video_url: "" },
       { date: "2026/10/25", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY2", has_video: true, video_url: "" },
-      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" }
+      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" },
+      { date: "2026/12/2", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D2", has_video: false, video_url: "" },
+      { date: "2026/12/4", venue: "Zepp Osaka Bayside", name: "EVANESCENCE 2026 JAPAN D3", has_video: false, video_url: "" }
     ]
   },
   {
@@ -1439,7 +1446,9 @@ var songsData = [
     live_history: [
       { date: "2026/10/24", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY1", has_video: false, video_url: "" },
       { date: "2026/10/25", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY2", has_video: true, video_url: "" },
-      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" }
+      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" },
+      { date: "2026/12/2", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D2", has_video: false, video_url: "" },
+      { date: "2026/12/4", venue: "Zepp Osaka Bayside", name: "EVANESCENCE 2026 JAPAN D3", has_video: false, video_url: "" }
     ]
   },
   {
@@ -1515,7 +1524,8 @@ var songsData = [
     live_history: [
       { date: "2026/10/24", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY1", has_video: false, video_url: "" },
       { date: "2026/10/25", venue: "京王アリーナ TOKYO", name: "Ave Mujica 7th LIVE「Virtus」DAY2", has_video: true, video_url: "" },
-      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" }
+      { date: "2026/12/1", venue: "SGC HALL ARIAKE", name: "EVANESCENCE 2026 JAPAN D1", has_video: false, video_url: "" },
+      { date: "2026/12/4", venue: "Zepp Osaka Bayside", name: "EVANESCENCE 2026 JAPAN D3", has_video: false, video_url: "" }
     ]
   },
   {

@@ -1,6 +1,50 @@
 // 由 generate_all.py 自动生成，请在 data.xlsx 的 programs 表维护。
 window.programsData = [
   {
+    "program_id": "bdtv-0345",
+    "program": "バンドリ！TV LIVE",
+    "episode": "#345",
+    "date": "2026-12-17",
+    "time": "22:00",
+    "timezone": "+09:00",
+    "title": "バンドリ！TV LIVE 2026 #345",
+    "video_url": "https://www.youtube.com/watch?v=Id8TvjAxKRo",
+    "cover": "../images/programs/bdtv-0345-Id8TvjAxKRo.webp",
+    "notes": "",
+    "performers": [
+      {
+        "name": "吉田有里",
+        "order": 22,
+        "bands": [
+          "Hello, Happy World!"
+        ],
+        "color": "#FFDD00",
+        "aliases": []
+      },
+      {
+        "name": "丰田萌绘",
+        "order": 23,
+        "bands": [
+          "Hello, Happy World!"
+        ],
+        "color": "#FFDD00",
+        "aliases": [
+          "豊田萌絵"
+        ]
+      },
+      {
+        "name": "立石凛",
+        "order": 37,
+        "bands": [
+          "MyGO!!!!!"
+        ],
+        "color": "#3388BB",
+        "aliases": []
+      }
+    ],
+    "clips": []
+  },
+  {
     "program_id": "bdtv-0344",
     "program": "バンドリ！TV LIVE",
     "episode": "#344",
@@ -33,6 +77,15 @@ window.programsData = [
         "aliases": [
           "涼泉桜花"
         ]
+      },
+      {
+        "name": "菱川花菜",
+        "order": 58,
+        "bands": [
+          "一家Dumb Rock!"
+        ],
+        "color": "#FFAA33",
+        "aliases": []
       }
     ],
     "clips": []
