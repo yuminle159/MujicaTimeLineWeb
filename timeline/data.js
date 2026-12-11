@@ -3717,8 +3717,8 @@ var timelineData = [
     ]
   },
   {
-    hash_id: "CrOIMd8nhMg",
-    date: "2026/12/25",
+    hash_id: "UXAS7kWVT0r",
+    date: "2027/3/31",
     title: "「Ave Mujica マーダーミステリー 五人のソワレ」发售",
     category: "organization",
     description: "「Ave Mujica 谋杀之谜 五人夜宴」",
@@ -5101,9 +5101,13 @@ var timelineData = [
     date: "2026/12/10",
     title: "渡濑结月 出演 「バンドリ！TVLIVE 2026」＃344",
     category: "organization",
-    description: "",
+    description: "与 凉泉樱花 & 菱川花菜 共同出演",
     tag: "program",
-    media: []
+    media: [
+      { type: "image", src: "../images/邦tv344-01.webp" },
+      { type: "image", src: "../images/邦tv344-02.webp", caption: "官推现场合照" },
+      { type: "link", url: "https://x.com/Watase_Yuzuki/status/2131037253409571085", title: "渡濑结月 X链接" }
+    ]
   },
   {
     hash_id: "Fw4d2gH0TMY",

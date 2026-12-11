@@ -4808,5 +4808,72 @@ var discographyData = [
     "contents": [],
     "bonus_contents": [],
     "editions": []
+  },
+  {
+    "id": "台北鸡巡bd",
+    "hash_id": "3Xlwdf1MEM6",
+    "title": "Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 Blu-ray",
+    "title_jp": "Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 Blu-ray",
+    "release_date": "2027/3/10",
+    "type": "Blu-ray",
+    "formats": [
+      "BLU-RAY"
+    ],
+    "label": "Bushiroad Music",
+    "description": "收录了2026年8月8日·9日在台北・國立體育大學綜合體育館（林口體育館）举办的Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演的映像",
+    "cover": "../images/台北鸡巡bdcover.webp",
+    "search_keywords": "巡演 台北 bd",
+    "chart": {
+      "first_day_rank": "",
+      "first_week_sales": "",
+      "first_week_rank": "",
+      "total_sales": "",
+      "source": ""
+    },
+    "contents": [],
+    "bonus_contents": [],
+    "editions": [
+      {
+        "name": "通常盤",
+        "type": "通常盘",
+        "catalog_no": "BRMM-11142",
+        "price": "11000",
+        "cover": "../images/台北鸡巡bdcover.webp",
+        "cover_gallery": [],
+        "format": "Blu-ray",
+        "distribution": "一般流通",
+        "limited": "无",
+        "bonus": [
+          "特制三面包覆封套盒",
+          "店铺限定特典Goods"
+        ],
+        "features": {
+          "cd": false,
+          "bluray": true,
+          "box": false,
+          "goods": false
+        },
+        "contents": [
+          {
+            "disc_no": "01",
+            "disc_type": "BLU-RAY",
+            "track_no": "01",
+            "song_name": "",
+            "content_title": "Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 DAY1",
+            "duration": "",
+            "note": ""
+          },
+          {
+            "disc_no": "02",
+            "disc_type": "BLU-RAY",
+            "track_no": "01",
+            "song_name": "",
+            "content_title": "Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 DAY2",
+            "duration": "",
+            "note": ""
+          }
+        ]
+      }
+    ]
   }
 ];
