@@ -345,6 +345,21 @@
     if (lightboxGroup) updateLightboxHud();
   });
 
+  const photoSourceNames = new Map([
+    ["x.com", "X"],
+    ["twitter.com", "X"],
+    ["instagram.com", "INSTAGRAM"],
+    ["summersonic.com", "SUMMER SONIC"],
+    ["times.abema.tv", "ABEMA TIMES"],
+    ["ototoy.jp", "OTOTOY"],
+    ["spice.eplus.jp", "SPICE"],
+    ["lisani.jp", "リスアニ！"],
+    ["animatetimes.com", "アニメイトタイムズ"],
+    ["rollingstonejapan.com", "Rolling Stone Japan"],
+    ["prtimes.jp", "PR TIMES"],
+    ["natalie.mu", "ナタリー"]
+  ]);
+
   function updateLightboxHud() {
     setPhotoText(lightbox.querySelector(".shared-live-hud-title"), lightboxCredits[lightboxIndex] || "");
     setPhotoText(lightbox.querySelector(".shared-live-hud-desc"), lightboxCreditTexts[lightboxIndex] || "");
@@ -353,6 +368,8 @@
     const label = (lightboxSourceLabels[lightboxIndex] || "").trim().toLowerCase();
     if (label === "yes" && lightboxSourceUrls[lightboxIndex]) {
       source.href = lightboxSourceUrls[lightboxIndex];
+      const host = source.hostname.replace(/^(www|mobile)\./, "");
+      source.textContent = "↗ " + (photoSourceNames.get(host) || host || "SOURCE");
       source.style.display = "flex";
     } else source.style.display = "none";
   }
