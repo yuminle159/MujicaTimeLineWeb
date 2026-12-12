@@ -3680,7 +3680,7 @@ var timelineData = [
     date: "2026/11/24",
     title: "高尾奏音のハーモニーカフェ Guest：佐佐木李子",
     category: "personal",
-    description: "高尾奏音个人节目 かのんカフェ 奏音咖啡厅一周年纪念生放送 嘉宾佐佐木李子",
+    description: "高尾奏音个人节目 かのんカフェ 奏音咖啡厅一周年纪念生放送 嘉宾佐佐木李子\n高尾奏音：#かのんカフェ 感谢大家的收看☺️✨\n能够了解到りこ桑对音乐的看法，真的特别开心❣️\n果然，能和你一起做音乐真的好幸福啊〜🍀\n用Still Water（！？）干杯真是太棒了！🥂\nのんりこ卡拉OK回的播出也请大家期待哦〜🩷🩵🌬️\n\n佐佐木李子：『高尾奏音的Harmony Café』#かのんカフェ 感谢大家的收看！！\n和のん、早川桑以及 #高尾山のんのん村 的各位一起度过了一段治愈的时光☕️❣️\n还用Still Water…⁉︎干杯了！\n再次祝贺节目迎来一周年！",
     tag: "business_others",
     media: [
       { type: "image", src: "../images/kanon-cafe-20261124-01.webp" },
@@ -5340,6 +5340,26 @@ var timelineData = [
       { type: "image", src: "../images/mygo-avemujica-newyear-2027.webp", caption: "节目官宣图" },
       { type: "link", url: "https://x.com/bang_dream_info/status/2131017324404896013", title: "官推节目公告" }
     ]
+  },
+  {
+    hash_id: "XaBa6scD4ZY",
+    date: "2026/12/19",
+    title: "冈田梦以 出演 「A&G TRIBAL RADIO エジソン」",
+    category: "organization",
+    description: "播出时间：2026 年 12 月 19 日 21:00–23:00（日本时间，文化放送）\n\n节目专题：「ANISAMA FUKUOKA 2027」及 TV 动画「BanG Dream! MyGO!!!!! // Ave Mujica」\nAve Mujica 出演成员：冈田梦以（饰 Timoris／八幡海铃）",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://x.com/bang_dream_info/status/2131743603278156204", title: "官推节目公告" }
+    ]
+  },
+  {
+    hash_id: "fxVfCr1JED6",
+    date: "2026/12/13",
+    title: "高尾奏音のハーモニーカフェ Guest：佐佐木李子 卡拉OK回",
+    category: "personal",
+    description: "",
+    tag: "business_others",
+    media: []
   },
   {
     hash_id: "Fw4d2gH0TMY",

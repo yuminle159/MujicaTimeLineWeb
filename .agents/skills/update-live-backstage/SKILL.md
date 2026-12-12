@@ -9,7 +9,12 @@ description: 为唯鸡百科 Live 详情的 backstage 收集 X 和 Instagram 演
 
 按日本时间查开演前一天至终演后第七天，含首尾。记录实际截止日和未覆盖部分。查成员、乐队、企划、节目及主办方的 X 和 Instagram 原帖，再查相关摄影师和媒体。核对真实发帖日期、正文、背景、服装及乐屋名牌。从开演前一天起逐日检查预告、当日出演提醒、时间表、演后感谢与后续补图，同时查无标签帖。成员本人直接预告本场演出时可收配图，并用译文交代语境；宣传访谈、杂志等其他内容的帖子排除。官推逐帖看图，仅有海报、KV、时间表、歌单封面等公告素材时跳过；含本场实拍则收相关现场、后台或场馆照片，即使正文是售票、开场或回看提醒。
 
-X 复用本机 twikit；Instagram 可用 Instaloader，从本机已授权的会话读取。此机手工导出的文件在 %LOCALAPPDATA%/xdata_instagram/instagram-cookies.txt，逐行名称=值，仅在内存中导入 Instagram 会话。禁止将凭据写入仓库、报告或日志。遇登录挑战或限流记明范围，按服务提示恢复。检索成员和主办方的 Instagram 主页时注意置顶旧帖，逐帖核对轮播数量、图序与配文。照片、视频及封面分别识别。
+每次执行时分别检查 X 和 Instagram 的本机环境。以下路径是可选的 Windows 配置，按文件存在情况和模块导入结果选择。缺少某个专用环境时，沿用该平台在本机已有的脚本、虚拟环境或能导入对应包的 Python。两平台可以使用不同解释器。不要覆盖已有配置或在电脑间同步会话。
+
+- X 使用 twikit。若 `F:\临时\x抓取` 中有 `.venv\Scripts\python.exe`、`x_session.py`、`x_check.py`，且本机有 `%LOCALAPPDATA%\xdata_twikit\session.dpapi`，在该目录用上述解释器运行。用 `from x_session import client` 和 `from x_check import prepare`，在同一个异步函数中依次执行 `c = client()`、`await prepare(c)`，再查询帖子，最后在 `finally` 中执行 `await c.http.aclose()`。可用 `x_check.py` 检查账号查询。该环境对 twikit 2.3.3 的 `withheld_in_countries` 缺失做了本地兼容处理，重装后需复查。其他环境沿用本机 twikit 的初始化及授权方式，不依赖上述辅助脚本。
+- Instagram 使用 Instaloader。优先检查 `F:\临时\ins抓取\.venv\Scripts\python.exe`。若存在本机手工导出的 `%LOCALAPPDATA%\xdata_instagram\instagram-cookies.txt`，按 UTF-8 读取，每行按首个等号拆分名称和值，仅在内存中导入会话。检查 `sessionid`、`csrftoken`、`ds_user_id` 非空，用 `test_login()` 验证。没有该文件时沿用本机已有的授权会话。
+
+禁止将凭据写入仓库、报告或日志。遇登录挑战或限流记明范围，按服务提示恢复。检索成员和主办方的 Instagram 主页时注意置顶旧帖，逐帖核对轮播数量、图序与配文。照片、视频及封面分别识别。
 
 Instaloader 4.16.1 的 `Profile.from_username()` 会通过匿名主页解析用户名，已登录时也可能被重定向到登录页。优先从工作簿中已核实属于该成员的 Instagram 原帖取得 shortcode，用 `Post.from_shortcode(context, shortcode).owner_profile` 取得作者，对照下表核验 username 后再调用 `profile.get_posts()`。佐佐木李子可用原帖 `DVTfw-Hgei0`。种子帖只用于识别账号，收录仍按目标公演的实际发帖日期、正文和图序判断。诊断时分别记录会话验证、账号解析、分页、轮播读取结果；匿名会话也含空的 sessionid 字段，判断是否发送会话须检查非空值，日志仅保留布尔值。
 
