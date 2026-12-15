@@ -1,39 +1,21 @@
 // 首页 Something New 数据（自动生成，请勿手动修改）
 window.SOMETHING_NEW = [
   {
-    "type": "discography",
-    "ref": "台北鸡巡bd",
-    "update_date": "2026/12/11",
-    "title": "Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 Blu-ray",
-    "subtitle": "Blu-ray · 2027/3/10",
-    "image": "images/台北鸡巡bdcover.webp",
-    "href": "discography/index.html?release=%E5%8F%B0%E5%8C%97%E9%B8%A1%E5%B7%A1bd"
+    "type": "interview",
+    "ref": "2025年7月 Animate 佐佐木李子 x 高尾奏音访谈",
+    "update_date": "2026/12/15",
+    "title": "2025年7月 Animate 佐佐木李子 x 高尾奏音访谈",
+    "subtitle": "佐佐木李子 x 高尾奏音 · 2025/7/28",
+    "image": "images/250728弄李访谈-01.webp",
+    "href": "interview/index.html?interview=2025%E5%B9%B47%E6%9C%88%20Animate%20%E4%BD%90%E4%BD%90%E6%9C%A8%E6%9D%8E%E5%AD%90%20x%20%E9%AB%98%E5%B0%BE%E5%A5%8F%E9%9F%B3%E8%AE%BF%E8%B0%88"
   },
   {
-    "type": "live",
-    "ref": "EVANESCENCE 2026 JAPAN D1",
-    "update_date": "2026/12/11",
-    "title": "EVANESCENCE 2026 JAPAN D1",
-    "subtitle": "2026/12/1 · SGC HALL ARIAKE",
-    "image": "images/evanescence kv.webp",
-    "href": "live/index.html?live=EVANESCENCE%202026%20JAPAN%20D1"
-  },
-  {
-    "type": "live",
-    "ref": "EVANESCENCE 2026 JAPAN D2",
-    "update_date": "2026/12/11",
-    "title": "EVANESCENCE 2026 JAPAN D2",
-    "subtitle": "2026/12/2 · SGC HALL ARIAKE",
-    "image": "images/evanescence kv.webp",
-    "href": "live/index.html?live=EVANESCENCE%202026%20JAPAN%20D2"
-  },
-  {
-    "type": "live",
-    "ref": "EVANESCENCE 2026 JAPAN D3",
-    "update_date": "2026/12/11",
-    "title": "EVANESCENCE 2026 JAPAN D3",
-    "subtitle": "2026/12/4 · Zepp Osaka Bayside",
-    "image": "images/evanescence kv.webp",
-    "href": "live/index.html?live=EVANESCENCE%202026%20JAPAN%20D3"
+    "type": "interview",
+    "ref": "202607 KOBAMETAL×清水植树 BABYMETAL & SUMMER SONIC对谈节选",
+    "update_date": "2026/12/15",
+    "title": "202607 KOBAMETAL×清水植树 BABYMETAL & SUMMER SONIC对谈节选",
+    "subtitle": "KOBAMETAL x 清水直树 · 2026/7/3",
+    "image": "images/202607ssmetalstage访谈节选-01.webp",
+    "href": "interview/index.html?interview=202607%20KOBAMETAL%C3%97%E6%B8%85%E6%B0%B4%E6%A4%8D%E6%A0%91%20BABYMETAL%20%26%20SUMMER%20SONIC%E5%AF%B9%E8%B0%88%E8%8A%82%E9%80%89"
   }
 ];
