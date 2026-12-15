@@ -1,0 +1,151 @@
+{"time": "2026-12-15T15:34:28+08:00", "stage": "init", "version": "4.16.1", "target": "sasakirico_official"}
+{"time": "2026-12-15T15:34:31+08:00", "stage": "session_check", "http": 302, "route": "page", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:34:31+08:00", "stage": "session_check", "authenticated": false}
+{"time": "2026-12-15T15:34:31+08:00", "stage": "session_check", "error": "RuntimeError"}
+{"time": "2026-12-15T15:40:34+08:00", "stage": "init", "version": "4.16.1", "target": "sasakirico_official"}
+{"time": "2026-12-15T15:40:36+08:00", "stage": "session_check", "http": 302, "route": "page", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:40:36+08:00", "stage": "session_check", "authenticated": false}
+{"time": "2026-12-15T15:40:36+08:00", "stage": "session_check", "error": "RuntimeError"}
+{"time": "2026-12-15T15:53:48+08:00", "stage": "init", "version": "4.16.1", "target": "sasakirico_official"}
+{"time": "2026-12-15T15:53:52+08:00", "stage": "session_check", "http": 200, "route": "page", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:53:57+08:00", "stage": "session_check", "authenticated": false}
+{"time": "2026-12-15T15:53:57+08:00", "stage": "session_check", "error": "RuntimeError"}
+{"time": "2026-12-15T15:54:30+08:00", "stage": "init", "version": "4.16.1", "target": "sasakirico_official"}
+{"time": "2026-12-15T15:54:30+08:00", "stage": "init", "fields": true, "id_valid": true}
+{"time": "2026-12-15T15:54:32+08:00", "stage": "session_check", "http": 200, "route": "page", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:54:35+08:00", "stage": "session_check", "net": "ConnectionError"}
+{"time": "2026-12-15T15:54:35+08:00", "stage": "session_check", "reason": ["connection"]}
+{"time": "2026-12-15T15:54:35+08:00", "stage": "session_check", "authenticated": false}
+{"time": "2026-12-15T15:54:35+08:00", "stage": "session_check", "error": "RuntimeError"}
+{"time": "2026-12-15T15:57:48+08:00", "stage": "init", "version": "4.16.1", "target": "sasakirico_official"}
+{"time": "2026-12-15T15:57:48+08:00", "stage": "init", "fields": true, "id_valid": true}
+{"time": "2026-12-15T15:57:55+08:00", "stage": "session_check", "http": 200, "route": "page", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:00+08:00", "stage": "session_check", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:00+08:00", "stage": "session_check", "authenticated": true}
+{"time": "2026-12-15T15:58:02+08:00", "stage": "sasakirico_official", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:02+08:00", "stage": "sasakirico_official", "owner": "sasakirico_official"}
+{"time": "2026-12-15T15:58:04+08:00", "stage": "sasakirico_official", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:07+08:00", "stage": "sasakirico_official", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:07+08:00", "stage": "sasakirico_official", "page": 0, "day": "2026-11-22"}
+{"time": "2026-12-15T15:58:09+08:00", "stage": "sasakirico_official", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:10+08:00", "stage": "sasakirico_official", "page": 12, "day": "2026-02-28"}
+{"time": "2026-12-15T15:58:11+08:00", "stage": "sasakirico_official", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:12+08:00", "stage": "sasakirico_official", "page": 24, "day": "2025-11-12"}
+{"time": "2026-12-15T15:58:15+08:00", "stage": "sasakirico_official", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:15+08:00", "stage": "sasakirico_official", "page": 36, "day": "2025-05-14"}
+{"time": "2026-12-15T15:58:18+08:00", "stage": "sasakirico_official", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:18+08:00", "stage": "sasakirico_official", "page": 48, "day": "2025-02-01"}
+{"time": "2026-12-15T15:58:23+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:24+08:00", "stage": "takao_kanon", "owner": "takao_kanon"}
+{"time": "2026-12-15T15:58:25+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:30+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:31+08:00", "stage": "takao_kanon", "page": 0, "day": "2026-10-28"}
+{"time": "2026-12-15T15:58:33+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:34+08:00", "stage": "takao_kanon", "page": 12, "day": "2026-11-05"}
+{"time": "2026-12-15T15:58:39+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:39+08:00", "stage": "takao_kanon", "page": 24, "day": "2026-09-19"}
+{"time": "2026-12-15T15:58:41+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:42+08:00", "stage": "takao_kanon", "page": 36, "day": "2026-08-20"}
+{"time": "2026-12-15T15:58:43+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:44+08:00", "stage": "takao_kanon", "page": 48, "day": "2026-07-24"}
+{"time": "2026-12-15T15:58:45+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:46+08:00", "stage": "takao_kanon", "page": 60, "day": "2026-07-01"}
+{"time": "2026-12-15T15:58:48+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:49+08:00", "stage": "takao_kanon", "page": 72, "day": "2026-06-05"}
+{"time": "2026-12-15T15:58:50+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:51+08:00", "stage": "takao_kanon", "page": 84, "day": "2026-05-03"}
+{"time": "2026-12-15T15:58:53+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:58:53+08:00", "stage": "takao_kanon", "page": 96, "day": "2026-04-03"}
+{"time": "2026-12-15T15:59:00+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:00+08:00", "stage": "takao_kanon", "page": 108, "day": "2026-03-06"}
+{"time": "2026-12-15T15:59:02+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:02+08:00", "stage": "takao_kanon", "page": 120, "day": "2026-02-05"}
+{"time": "2026-12-15T15:59:06+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:06+08:00", "stage": "takao_kanon", "page": 132, "day": "2026-01-04"}
+{"time": "2026-12-15T15:59:10+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:10+08:00", "stage": "takao_kanon", "page": 144, "day": "2025-12-13"}
+{"time": "2026-12-15T15:59:14+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:14+08:00", "stage": "takao_kanon", "page": 156, "day": "2025-11-18"}
+{"time": "2026-12-15T15:59:17+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:17+08:00", "stage": "takao_kanon", "page": 168, "day": "2025-10-26"}
+{"time": "2026-12-15T15:59:20+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:20+08:00", "stage": "takao_kanon", "page": 180, "day": "2025-09-23"}
+{"time": "2026-12-15T15:59:24+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:24+08:00", "stage": "takao_kanon", "page": 192, "day": "2025-09-01"}
+{"time": "2026-12-15T15:59:30+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:30+08:00", "stage": "takao_kanon", "page": 204, "day": "2025-08-10"}
+{"time": "2026-12-15T15:59:32+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:33+08:00", "stage": "takao_kanon", "page": 216, "day": "2025-06-26"}
+{"time": "2026-12-15T15:59:36+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:36+08:00", "stage": "takao_kanon", "page": 228, "day": "2025-05-30"}
+{"time": "2026-12-15T15:59:41+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:42+08:00", "stage": "takao_kanon", "page": 240, "day": "2025-05-06"}
+{"time": "2026-12-15T15:59:51+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:51+08:00", "stage": "takao_kanon", "page": 252, "day": "2025-04-17"}
+{"time": "2026-12-15T15:59:53+08:00", "stage": "takao_kanon", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:53+08:00", "stage": "takao_kanon", "page": 264, "day": "2025-04-04"}
+{"time": "2026-12-15T15:59:55+08:00", "stage": "watase_yuzuki", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T15:59:55+08:00", "stage": "watase_yuzuki", "owner": "watase_yuzuki"}
+{"time": "2026-12-15T15:59:57+08:00", "stage": "watase_yuzuki", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:01+08:00", "stage": "watase_yuzuki", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:02+08:00", "stage": "watase_yuzuki", "page": 0, "day": "2024-08-05"}
+{"time": "2026-12-15T16:00:04+08:00", "stage": "watase_yuzuki", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:04+08:00", "stage": "watase_yuzuki", "page": 12, "day": "2025-11-08"}
+{"time": "2026-12-15T16:00:06+08:00", "stage": "watase_yuzuki", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:06+08:00", "stage": "watase_yuzuki", "page": 24, "day": "2025-06-21"}
+{"time": "2026-12-15T16:00:09+08:00", "stage": "mei_okada0519", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:09+08:00", "stage": "mei_okada0519", "owner": "mei_okada0519"}
+{"time": "2026-12-15T16:00:12+08:00", "stage": "mei_okada0519", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:14+08:00", "stage": "mei_okada0519", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:14+08:00", "stage": "mei_okada0519", "page": 0, "day": "2025-12-16"}
+{"time": "2026-12-15T16:00:20+08:00", "stage": "mei_okada0519", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:21+08:00", "stage": "mei_okada0519", "page": 12, "day": "2026-03-08"}
+{"time": "2026-12-15T16:00:23+08:00", "stage": "mei_okada0519", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:24+08:00", "stage": "mei_okada0519", "page": 24, "day": "2025-06-22"}
+{"time": "2026-12-15T16:00:28+08:00", "stage": "akaneyonezawa.banu", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:28+08:00", "stage": "akaneyonezawa.banu", "owner": "akaneyonezawa.banu"}
+{"time": "2026-12-15T16:00:31+08:00", "stage": "akaneyonezawa.banu", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:33+08:00", "stage": "akaneyonezawa.banu", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:33+08:00", "stage": "akaneyonezawa.banu", "page": 0, "day": "2026-12-13"}
+{"time": "2026-12-15T16:00:36+08:00", "stage": "akaneyonezawa.banu", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:36+08:00", "stage": "akaneyonezawa.banu", "page": 12, "day": "2026-03-21"}
+{"time": "2026-12-15T16:00:40+08:00", "stage": "akaneyonezawa.banu", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:40+08:00", "stage": "akaneyonezawa.banu", "page": 24, "day": "2025-10-15"}
+{"time": "2026-12-15T16:00:42+08:00", "stage": "akaneyonezawa.banu", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:42+08:00", "stage": "akaneyonezawa.banu", "page": 36, "day": "2025-04-22"}
+{"time": "2026-12-15T16:00:46+08:00", "stage": "akaneyonezawa.banu", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:46+08:00", "stage": "akaneyonezawa.banu", "page": 48, "day": "2025-01-15"}
+{"time": "2026-12-15T16:00:46+08:00", "stage": "akaneyonezawa.banu", "code": "DDtNGhVTa2I", "day": "2024-12-18", "count": 2}
+{"time": "2026-12-15T16:00:46+08:00", "stage": "akaneyonezawa.banu", "code": "DDmvDpozXEr", "day": "2024-12-16", "count": 2}
+{"time": "2026-12-15T16:00:54+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:00:54+08:00", "stage": "bang_dream_official_", "owner": "bang_dream_official_"}
+{"time": "2026-12-15T16:00:56+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:00+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:01+08:00", "stage": "bang_dream_official_", "page": 0, "day": "2026-12-03"}
+{"time": "2026-12-15T16:01:02+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:03+08:00", "stage": "bang_dream_official_", "page": 12, "day": "2026-05-14"}
+{"time": "2026-12-15T16:01:05+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:06+08:00", "stage": "bang_dream_official_", "page": 24, "day": "2026-04-04"}
+{"time": "2026-12-15T16:01:09+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:09+08:00", "stage": "bang_dream_official_", "page": 36, "day": "2026-02-15"}
+{"time": "2026-12-15T16:01:13+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:13+08:00", "stage": "bang_dream_official_", "page": 48, "day": "2025-12-31"}
+{"time": "2026-12-15T16:01:20+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:20+08:00", "stage": "bang_dream_official_", "page": 60, "day": "2025-11-29"}
+{"time": "2026-12-15T16:01:23+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:24+08:00", "stage": "bang_dream_official_", "page": 72, "day": "2025-10-15"}
+{"time": "2026-12-15T16:01:29+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:29+08:00", "stage": "bang_dream_official_", "page": 84, "day": "2025-08-21"}
+{"time": "2026-12-15T16:01:31+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:31+08:00", "stage": "bang_dream_official_", "page": 96, "day": "2025-07-03"}
+{"time": "2026-12-15T16:01:36+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:37+08:00", "stage": "bang_dream_official_", "page": 108, "day": "2025-05-03"}
+{"time": "2026-12-15T16:01:39+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:39+08:00", "stage": "bang_dream_official_", "page": 120, "day": "2025-03-20"}
+{"time": "2026-12-15T16:01:43+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:43+08:00", "stage": "bang_dream_official_", "page": 132, "day": "2025-02-25"}
+{"time": "2026-12-15T16:01:45+08:00", "stage": "bang_dream_official_", "http": 200, "route": "graphql", "redirect": null, "reason": null, "session_cookie_sent": true}
+{"time": "2026-12-15T16:01:46+08:00", "stage": "bang_dream_official_", "page": 144, "day": "2025-01-13"}
+{"time": "2026-12-15T16:01:46+08:00", "stage": "bang_dream_official_", "code": "DD0i1GBBqWm", "day": "2024-12-21", "count": 3}
+{"time": "2026-12-15T16:01:46+08:00", "stage": "bang_dream_official_", "code": "DDwrxpuhXIX", "day": "2024-12-19", "count": 7}
+{"time": "2026-12-15T16:01:46+08:00", "stage": "bang_dream_official_", "code": "DDrAUEKBxP4", "day": "2024-12-17", "count": 10}
