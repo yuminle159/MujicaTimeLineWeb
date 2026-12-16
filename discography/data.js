@@ -3355,10 +3355,10 @@ var discographyData = [
     "search_keywords": "10周年",
     "chart": {
       "first_day_rank": "#2",
-      "first_week_sales": "",
-      "first_week_rank": "",
-      "total_sales": "",
-      "source": ""
+      "first_week_sales": "5589",
+      "first_week_rank": "#3",
+      "total_sales": "5589",
+      "source": "ORICON WEEKLY ALBUM RANKING"
     },
     "contents": [],
     "bonus_contents": [],
