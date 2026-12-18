@@ -1,6 +1,129 @@
 // 由 generate_all.py 自动生成，请在 data.xlsx 的 programs 表维护。
 window.programsData = [
   {
+    "program_id": "program-20261226-6a5bb701",
+    "program": "~BanG Dream! Our Notes~ だんらんTV！",
+    "episode": "",
+    "date": "2026-12-26",
+    "time": "20:00",
+    "timezone": "+09:00",
+    "title": "第2回",
+    "video_url": "https://www.youtube.com/watch?v=6TjIh-Ldc58",
+    "cover": "../images/programs/program-20261226-6a5bb701-6TjIh-Ldc58.webp",
+    "notes": "",
+    "performers": [
+      {
+        "name": "橘芽衣",
+        "order": 55,
+        "bands": [
+          "一家Dumb Rock!"
+        ],
+        "color": "#FFAA33",
+        "aliases": [
+          "橘めい"
+        ]
+      },
+      {
+        "name": "远野光",
+        "order": 59,
+        "bands": [
+          "一家Dumb Rock!"
+        ],
+        "color": "#FFAA33",
+        "aliases": [
+          "遠野ひかる"
+        ]
+      },
+      {
+        "name": "立石凛",
+        "order": 37,
+        "bands": [
+          "MyGO!!!!!"
+        ],
+        "color": "#3388BB",
+        "aliases": []
+      },
+      {
+        "name": "渡濑结月",
+        "order": 41,
+        "bands": [
+          "Ave Mujica"
+        ],
+        "color": "#881144",
+        "aliases": [
+          "渡瀬結月"
+        ]
+      },
+      {
+        "name": "峰月律",
+        "order": 47,
+        "bands": [
+          "夢限大みゅーたいぷ"
+        ],
+        "color": "#FF7788",
+        "aliases": []
+      },
+      {
+        "name": "药师寺李有",
+        "order": 50,
+        "bands": [
+          "millsage"
+        ],
+        "color": "#AA22EE",
+        "aliases": [
+          "薬師寺李有"
+        ]
+      },
+      {
+        "name": "凉泉樱花",
+        "order": 56,
+        "bands": [
+          "一家Dumb Rock!"
+        ],
+        "color": "#FFAA33",
+        "aliases": [
+          "涼泉桜花"
+        ]
+      }
+    ],
+    "clips": []
+  },
+  {
+    "program_id": "bdtv-0346",
+    "program": "バンドリ！TV LIVE",
+    "episode": "#346",
+    "date": "2026-12-24",
+    "time": "22:00",
+    "timezone": "+09:00",
+    "title": "バンドリ！TV LIVE 2026 #346",
+    "video_url": "https://www.youtube.com/watch?v=4yEmSgVLNyA",
+    "cover": "../images/programs/bdtv-0346-4yEmSgVLNyA.webp",
+    "notes": "",
+    "performers": [
+      {
+        "name": "大冢纱英",
+        "order": 1,
+        "bands": [
+          "Poppin'Party"
+        ],
+        "color": "#FF3377",
+        "aliases": [
+          "大塚紗英"
+        ]
+      },
+      {
+        "name": "秦佐和子",
+        "order": 14,
+        "bands": [
+          "Pastel✽Palettes"
+        ],
+        "color": "#33DDAA",
+        "aliases": []
+      }
+    ],
+    "clips": []
+  },
+  {
     "program_id": "bdtv-0345",
     "program": "バンドリ！TV LIVE",
     "episode": "#345",
@@ -177,9 +300,9 @@ window.programsData = [
     "time": "22:00",
     "timezone": "+09:00",
     "title": "バンドリ！TV LIVE 2026 #341",
-    "video_url": "https://www.youtube.com/watch?v=_6APItv0T-g",
-    "cover": "../images/programs/bdtv-0341-_6APItv0T-g.webp",
-    "notes": "",
+    "video_url": "https://www.youtube.com/watch?v=9ekIBN22a6c",
+    "cover": "../images/programs/bdtv-0341-9ekIBN22a6c.webp",
+    "notes": "11月19日直播画面出现异常，官方已重新上传回放。",
     "performers": [
       {
         "name": "西尾夕香",

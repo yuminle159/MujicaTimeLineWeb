@@ -5357,8 +5357,22 @@ var timelineData = [
     date: "2026/12/13",
     title: "高尾奏音のハーモニーカフェ Guest：佐佐木李子 卡拉OK回",
     category: "personal",
-    description: "",
+    description: "佐佐木李子：#かのんカフェ 会员限定的歌唱环节视频公开啦☕️🎶\n高尾奏音×佐佐木李子一起合唱了ゆいかおり的「Ring Ring rainbow」，还应のん的点歌请求，演唱了藤井风的「きらり」！！\n请大家一定要好好欣赏哦！",
     tag: "business_others",
+    media: [
+      { type: "image", src: "../images/kanon-cafe-20261213-01.webp", caption: "节目官方合照" },
+      { type: "image", src: "../images/kanon-cafe-20261213-02.webp", caption: "节目官方合照" },
+      { type: "link", url: "https://x.com/kanon_cafe/status/2131403730990125159", title: "节目官方 X链接①" },
+      { type: "link", url: "https://x.com/kanon_cafe/status/2132128115388461313", title: "节目官方 X链接②" }
+    ]
+  },
+  {
+    hash_id: "FE6ib5K2v8d",
+    date: "2026/12/26",
+    title: "渡濑结月 出演 「~BanG Dream! Our Notes~ だんらんTV！」第2回",
+    category: "organization",
+    description: "",
+    tag: "program",
     media: []
   },
   {

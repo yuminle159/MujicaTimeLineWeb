@@ -1550,5 +1550,26 @@ var songsData = [
       { text: "YOASOBI『BEASTARS』第2期 OP", source: "", from: "Remark", date: "" }
     ],
     live_history: []
+  },
+  {
+    name: "Vertigo",
+    name_jp: "Vertigo",
+    hash_id: "iMBAe0PzTYV",
+    album: "TV动画「BanG Dream! MyGO!!!!! // Ave Mujica」OP Movie 公开(TV Size)",
+    album_year: "2026",
+    release_date: "2026/12/18",
+    cover: "../images/vertigocover.webp",
+    type: "Original",
+    lyricist: "Diggy-MO'",
+    composer: "Diggy-MO'",
+    arranger: "Diggy-MO'",
+    first_stage: "Coming Soon…",
+    mv_url: "",
+    lyrics_jp: "",
+    lyrics_cn: "",
+    search_keywords: "op，鸡狗，动画，眩晕",
+    appearances: ["Vertigo"],
+    comments: [],
+    live_history: []
   }
 ];
