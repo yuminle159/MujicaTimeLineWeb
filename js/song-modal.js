@@ -8,6 +8,15 @@
   let commentGroups = [];
   let currentOptions = {};
 
+  function bindingHTML() {
+    const corner = '<svg viewBox="0 0 68 68" fill="none" stroke="currentColor">' +
+      '<path fill="currentColor" stroke="none" d="M0 0H68L57 4H32L26 7H7V26L4 32V57L0 68Z"/>' +
+      '<path d="M2 54V2H54" stroke="#171513" stroke-width=".8"/>' +
+      '</svg>';
+    return '<div class="shared-song-binding" aria-hidden="true">' + corner.repeat(4) +
+      '<span class="shared-song-spine"></span></div>';
+  }
+
   function escapeHTML(value) {
     const node = document.createElement("div");
     node.textContent = value == null ? "" : String(value);
@@ -29,9 +38,12 @@
     overlay.className = "shared-song-modal-overlay";
     overlay.setAttribute("aria-hidden", "true");
     overlay.innerHTML = '<article class="shared-song-modal" role="dialog" aria-modal="true" aria-labelledby="sharedSongModalTitle">' +
+      bindingHTML() +
       '<button class="shared-song-modal-close" type="button" aria-label="关闭">&times;</button>' +
       '<div class="shared-song-modal-left"></div>' +
       '<div class="shared-song-modal-right"></div>' +
+      '<button type="button" class="shared-song-turn" data-turn="-1"><span></span></button>' +
+      '<button type="button" class="shared-song-turn" data-turn="1"><span></span></button>' +
       '</article>';
     document.body.appendChild(overlay);
     left = overlay.querySelector(".shared-song-modal-left");
@@ -108,6 +120,8 @@
   }
 
   function handleModalClick(event) {
+    const turn = event.target.closest("[data-turn]");
+    if (turn) return turnPage(Number(turn.dataset.turn));
     const metaToggle = event.target.closest("[data-song-meta-toggle]");
     if (metaToggle) {
       const meta = overlay.querySelector(".shared-song-meta");
@@ -160,7 +174,11 @@
           : '<span class="shared-song-cd">' + content + '</span>';
       }).join("") + '</div>'
       : "";
-    left.innerHTML = (song.cover ? '<img class="shared-song-cover" src="' + escapeHTML(song.cover) + '" alt="' + escapeHTML(song.name_jp || song.name) + '">' : '<div class="shared-song-cover shared-song-cover-unknown"><i></i><strong>' + escapeHTML(song.name_jp || song.name) + '</strong><small>UNKNOWN</small></div>') +
+    overlay.dataset.record = song.type === "Original" ? "original" : song.type === "Cover" ? "cover" : "other";
+    const artwork = song.cover
+      ? '<img class="shared-song-cover" src="' + escapeHTML(song.cover) + '" alt="' + escapeHTML(song.name_jp || song.name).replace(/"/g, "&quot;") + '">'
+      : '<div class="shared-song-cover shared-song-cover-unknown"><i></i><strong>' + escapeHTML(song.name_jp || song.name) + '</strong><small>封面待公开</small></div>';
+    left.innerHTML = '<div class="shared-song-sleeve"><div class="shared-song-face">' + artwork + '</div></div>' +
       '<div class="shared-song-title" id="sharedSongModalTitle">' + escapeHTML(song.name_jp || song.name) + '</div>' + cnTitle +
       (song.type ? '<span class="shared-song-type">' + escapeHTML(song.type) + '</span>' : "") +
       '<button class="shared-song-meta-toggle" type="button" data-song-meta-toggle aria-expanded="false" aria-controls="sharedSongMeta">展开详细信息</button>' +
@@ -279,7 +297,42 @@
     input.remove();
   }
 
-  function open(indexOrSong, options) {
+  function pageOrder(settings) {
+    return settings.pageOrder || settings.songs || global.songsData || [];
+  }
+
+  function updatePageCorners(song, settings) {
+    const order = pageOrder(settings);
+    const index = order.indexOf(song);
+    overlay.querySelectorAll("[data-turn]").forEach(button => {
+      const step = Number(button.dataset.turn);
+      const next = index >= 0 && order[index + step];
+      button.hidden = !next;
+      if (!next) return;
+      const label = (step < 0 ? "上一首 · " : "下一首 · ") + (next.name_jp || next.name);
+      button.querySelector("span").textContent = label;
+      button.setAttribute("aria-label", label);
+    });
+  }
+
+  function turnPage(step) {
+    const order = pageOrder(currentOptions);
+    const index = order.indexOf(currentSong);
+    if (index < 0 || !order[index + step]) return;
+    const focused = document.activeElement;
+    open(order[index + step], currentOptions, true);
+    if (focused?.hidden || !focused?.isConnected) overlay.querySelector(".shared-song-modal-close").focus({ preventScroll: true });
+    if (global.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const dialog = left.parentElement;
+    const leaf = document.createElement("div");
+    leaf.className = "shared-song-leaf";
+    leaf.dataset.direction = step;
+    leaf.setAttribute("aria-hidden", "true");
+    dialog.append(leaf);
+    leaf.addEventListener("animationend", () => leaf.remove(), { once: true });
+  }
+
+  function open(indexOrSong, options, turning = false) {
     ensureMarkup();
     const settings = options || {};
     const data = settings.songs || window.songsData || [];
@@ -291,7 +344,10 @@
     function activate() {
       currentOptions = settings;
       currentSong = song;
+      overlay.querySelector(".shared-song-leaf")?.remove();
       renderLeft(song);
+      updatePageCorners(song, settings);
+      left.scrollTop = 0;
       const hasLiveHistory = !!(song.live_history && song.live_history.length);
       right.classList.remove("lyrics-focus-mode", "live-focus-mode");
       resetFocusModeHeight();
@@ -322,14 +378,14 @@
         },
         getElement: function () { return overlay; },
         onRemove: function () {
-          if (currentSong === song) {
+          if (currentSong === song && currentOptions === settings) {
             currentSong = null;
             commentGroups = [];
             currentOptions = {};
           }
           if (typeof settings.afterClose === "function") settings.afterClose();
         }
-      });
+      }, { replaceTop: turning });
     }
 
     activate();
@@ -398,6 +454,14 @@
   }
 
   document.addEventListener("keydown", function (event) {
+    if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && currentSong &&
+        overlay.classList.contains("open") && !overlay.inert && !event.defaultPrevented &&
+        !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+        !event.target.closest?.("input,textarea,select,[contenteditable=true],[role=slider]")) {
+      event.preventDefault();
+      if (!event.repeat) turnPage(event.key === "ArrowLeft" ? -1 : 1);
+      return;
+    }
     if (event.key === "Escape" && overlay && overlay.classList.contains("open")) {
       if (global.OverlayManager && !global.OverlayManager.isTop("song", currentSong && (currentSong.hash_id || currentSong.name_jp || currentSong.name))) return;
       if (!global.OverlayManager && ((global.InterviewOverlay && global.InterviewOverlay.isOpen()) || (global.LiveDrawer && global.LiveDrawer.isAuxiliaryOpen()))) return;

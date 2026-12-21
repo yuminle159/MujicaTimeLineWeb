@@ -5376,6 +5376,19 @@ var timelineData = [
     media: []
   },
   {
+    hash_id: "fRXVT5rkRZF",
+    date: "2023/12/24",
+    title: "佐佐木李子染成金发 高尾奏音互动",
+    category: "personal",
+    description: "佐佐木李子：New hair color Rico🤍💛\n怎么样呢。。？\n回复|高尾奏音：诶！！！好喜欢…。。。💛🤍\n回复|佐佐木李子：圣诞快乐喜欢你🎄❣️\n译注：メリークリスマ好き = メリークリスマス（圣诞快乐）+好き（喜欢）き也是树的意思所以还有个圣诞树的emoji，也可理解成：圣诞快乐树",
+    tag: "private",
+    media: [
+      { type: "image", src: "../images/20231224-1.webp" },
+      { type: "image", src: "../images/20231224-2.webp" },
+      { type: "link", url: "https://x.com/sasakirico/status/1739114526136848401", title: "佐佐木李子 X链接" }
+    ]
+  },
+  {
     hash_id: "Fw4d2gH0TMY",
     date: "2024/7/13 ~ 2024/7/14",
     title: "Ave Mujica 出演 Bilibili Macro Link 2024",

@@ -52,10 +52,67 @@ function renderMarkdown(html, options) {
     const jp = parts[0] || "";
     const cn = parts.slice(1).join("[translation]") || "";
     if (cn.trim()) {
-      return '<div class="mc-columns"><div class="mc-col mc-col-jp">' + jp + '</div><div class="mc-col mc-col-cn">' + cn + '</div></div>';
+      return renderMcColumns(jp, cn);
     }
     return jp;
   }
 
   return html;
+}
+
+// 先按手动空行分段，再逐行配对，避免一段缺译影响后续段落。
+function renderMcColumns(jp, cn) {
+  function splitLines(source) {
+    const root = document.createElement("template");
+    root.innerHTML = source;
+    const content = root.content;
+    // 预渲染的段落和标题也构成行边界。保留标题本身及行内样式。
+    content.querySelectorAll("p,h1,h2,h3,h4,h5,h6").forEach(block => {
+      block.before(document.createElement("br"));
+      block.after(document.createElement("br"));
+    });
+    const groups = [[]];
+    const range = document.createRange();
+    range.selectNodeContents(content);
+    function saveLine() {
+      const fragment = range.cloneContents();
+      if (fragment.textContent.trim() || fragment.querySelector("img,hr")) {
+        groups[groups.length - 1].push(fragment);
+      }
+    }
+    content.querySelectorAll("br,.manual-br").forEach(separator => {
+      range.setEndBefore(separator);
+      saveLine();
+      if (separator.classList.contains("manual-br")) groups.push([]);
+      range.setStartAfter(separator);
+    });
+    range.setEnd(content, content.childNodes.length);
+    saveLine();
+    return groups;
+  }
+
+  const left = splitLines(jp);
+  const right = splitLines(cn);
+  const grid = document.createElement("div");
+  grid.className = "mc-columns";
+  function addCell(lang, line) {
+    const cell = document.createElement("div");
+    cell.className = "mc-col mc-col-" + lang;
+    if (line) cell.append(line);
+    grid.append(cell);
+  }
+  for (let i = 0; i < Math.max(left.length, right.length); i++) {
+    if (i) {
+      const space = document.createElement("div");
+      space.className = "manual-br";
+      grid.append(space);
+    }
+    const a = left[i] || [];
+    const b = right[i] || [];
+    for (let j = 0; j < Math.max(a.length, b.length); j++) {
+      addCell("jp", a[j]);
+      addCell("cn", b[j]);
+    }
+  }
+  return grid.outerHTML;
 }

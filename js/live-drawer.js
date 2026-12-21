@@ -11,7 +11,7 @@
   let currentLive = null;
   let currentOptions = {};
   let renderedLive = null;
-  let mcContent = "";
+  let theatre = null;
   let photoGroups = [];
   const preparedPhotoTexts = new Map();
   const photoTextState = new WeakMap();
@@ -91,7 +91,7 @@
       handleDrawerClick(event);
     });
     mcModal.addEventListener("click", function (event) {
-      if (event.target === mcModal || event.target.closest(".shared-live-mc-modal-close")) closeMc();
+      if (event.target === mcModal || event.target.closest(".shared-live-mc-modal-close")) dismissMc();
     });
     lightbox.addEventListener("click", function (event) {
       const move = event.target.closest("[data-live-lightbox-move]");
@@ -238,7 +238,7 @@
     const mc = event.target.closest("[data-live-mc-index]");
     if (mc) {
       const track = currentLive && currentLive.setlist && currentLive.setlist[Number(mc.dataset.liveMcIndex)];
-      if (track) openMc(track.mc_content);
+      if (track) openMc(track);
       return;
     }
     const photo = event.target.closest("[data-live-photo-group]");
@@ -258,20 +258,149 @@
     });
   }
 
-  function openMc(content) {
-    if (!content) return;
-    mcContent = content;
-    mcBody.innerHTML = typeof global.renderMarkdown === "function" ? global.renderMarkdown(mcContent, { mode: "mc" }) : escapeHTML(mcContent).replace(/\n/g, "<br>");
+  const cast = {28: "瑠奈", 29: "莉伽", 1: "Doloris", 2: "Mortis", 3: "Timoris", 4: "Amoris", 5: "Oblivionis"};
+  const actNumber = i => "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ"[i] || String(i + 1);
+  const isScene = track => track.mc_content && track.mc_file?.replaceAll("\\", "/").startsWith("mc/小剧场/");
+
+  function renderMc(track) {
+    mcBody.innerHTML = global.renderMarkdown
+      ? global.renderMarkdown(track.mc_content, { mode: "mc" })
+      : escapeHTML(track.mc_content).replace(/\n/g, "<br>");
+  }
+
+  function setupTheatre(track) {
+    const scenes = currentLive.setlist.filter(isScene);
+    const dialog = mcBody.parentElement;
+    const header = document.createElement("header");
+    const nav = document.createElement("nav");
+    theatre = { scenes, header, nav, index: -1, previous: document.activeElement };
+    mcModal.classList.add("mc-theatre");
+    dialog.setAttribute("aria-labelledby", "mc-act-title");
+    header.className = "mc-playbill";
+    header.innerHTML = '<div class="mc-production"></div>' +
+      '<h2 id="mc-act-title" aria-live="polite"></h2>' +
+      '<div class="mc-cast" aria-label="出场角色"></div>' +
+      '<div class="mc-languages" role="group" aria-label="阅读语言">' +
+      '<button data-lang="jp">日文</button><button data-lang="both">双语</button><button data-lang="cn">中文</button></div>';
+    header.querySelector(".mc-production").textContent = currentLive.name;
+    header.onclick = e => {
+      const lang = e.target.dataset.lang;
+      if (lang) setReadingMode(lang);
+    };
+    nav.className = "mc-acts";
+    nav.setAttribute("aria-label", "切换幕间");
+    nav.innerHTML = '<button data-step="-1" aria-label="上一幕">‹ <span>上一幕</span></button><div>' +
+      scenes.map((_, i) => '<button data-act="' + i + '" aria-label="第' + (i + 1) + '幕">' + actNumber(i) + '</button>').join("") +
+      '</div><button data-step="1" aria-label="下一幕"><span>下一幕</span> ›</button>';
+    nav.onclick = e => {
+      const btn = e.target.closest("button");
+      if (btn) showAct(btn.dataset.step ? theatre.index + Number(btn.dataset.step) : Number(btn.dataset.act));
+    };
+    mcBody.before(header);
+    mcBody.after(nav);
+    mcBody.tabIndex = 0;
+    nav.hidden = scenes.length < 2;
+    showAct(scenes.indexOf(track));
+    setReadingMode("both");
+  }
+
+  function setReadingMode(lang) {
+    // 切换语言后，保持当前台词在阅读区中的位置。
+    const top = mcBody.getBoundingClientRect().top;
+    const cells = [...mcBody.querySelectorAll(".mc-col")];
+    const index = mcBody.scrollTop ? cells.findIndex(cell => cell.getBoundingClientRect().bottom > top) : -1;
+    const offset = index < 0 ? 0 : cells[index].getBoundingClientRect().top - top;
+    mcModal.dataset.reading = lang;
+    theatre.header.querySelectorAll("[data-lang]").forEach(btn =>
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
+    if (index >= 0) {
+      const anchor = cells[index - index % 2 + (lang === "cn" ? 1 : 0)];
+      if (anchor) mcBody.scrollTop += anchor.getBoundingClientRect().top - top - offset;
+    }
+  }
+
+  function showAct(index) {
+    const { scenes, header, nav } = theatre;
+    if (!scenes[index] || theatre.index === index) return;
+    const first = theatre.index === -1;
+    theatre.index = index;
+    renderMc(scenes[index]);
+    const grid = mcBody.querySelector(".mc-columns");
+    const title = mcBody.querySelector("h1")?.textContent.trim();
+    header.querySelector("h2").textContent = title && !/^幕[间間]\s*\d+$/.test(title)
+      ? title : "幕間 " + actNumber(index);
+    header.querySelector(".mc-languages").hidden = !grid;
+    if (grid) {
+      grid.querySelectorAll(".mc-col").forEach(cell => {
+        cell.lang = cell.classList.contains("mc-col-jp") ? "ja" : "zh-CN";
+        if (cell.querySelector("h1")) { cell.remove(); return; }
+        if (/^[♪（(]/.test(cell.textContent.trim())) cell.classList.add("mc-direction");
+      });
+    } else {
+      mcBody.querySelector("h1")?.remove();
+    }
+    const legend = header.querySelector(".mc-cast");
+    legend.replaceChildren();
+    for (const id of [28, 29, 1, 2, 3, 4, 5]) {
+      const lines = mcBody.querySelectorAll(".mc-c" + id);
+      if (!lines.length) continue;
+      const label = document.createElement("span");
+      label.className = "mc-c" + id;
+      label.textContent = cast[id];
+      label.tabIndex = 0;
+      const highlight = active => {
+        mcBody.querySelectorAll(".mc-speaking").forEach(line => line.classList.remove("mc-speaking"));
+        mcBody.classList.toggle("mc-highlighting", active);
+        if (active) lines.forEach(line => line.classList.add("mc-speaking"));
+      };
+      label.onmouseenter = label.onfocus = () => highlight(true);
+      label.onmouseleave = label.onblur = () => highlight(false);
+      legend.append(label);
+    }
+    mcBody.classList.remove("mc-highlighting");
+    nav.querySelectorAll("[data-act]").forEach((btn, i) => btn.setAttribute("aria-current", String(i === index)));
+    nav.firstElementChild.disabled = index === 0;
+    nav.lastElementChild.disabled = index === scenes.length - 1;
+    mcBody.scrollTop = 0;
+    if (!first && !global.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      mcBody.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+    }
+  }
+
+  function openMc(track) {
+    if (!track.mc_content) return;
+    if (isScene(track)) setupTheatre(track);
+    else renderMc(track);
     mcModal.classList.add("shared-live-active");
     mcModal.setAttribute("aria-hidden", "false");
+    if (theatre) mcBody.focus({ preventScroll: true });
     document.body.style.overflow = "hidden";
+  }
+
+  function dismissMc() {
+    if (!theatre || global.matchMedia("(prefers-reduced-motion: reduce)").matches) return closeMc();
+    if (theatre.exit) return;
+    mcModal.classList.add("mc-closing");
+    theatre.exit = mcModal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240 });
+    theatre.exit.onfinish = closeMc;
   }
 
   function closeMc() {
     if (!mcModal || !mcModal.classList.contains("shared-live-active")) return;
     mcModal.classList.remove("shared-live-active");
+    if (theatre) {
+      theatre.exit?.cancel();
+      theatre.header.remove();
+      theatre.nav.remove();
+      mcBody.removeAttribute("tabindex");
+      mcBody.parentElement.removeAttribute("aria-labelledby");
+      mcBody.classList.remove("mc-highlighting");
+      mcModal.classList.remove("mc-theatre", "mc-closing");
+      delete mcModal.dataset.reading;
+      theatre.previous?.focus({ preventScroll: true });
+      theatre = null;
+    }
     mcModal.setAttribute("aria-hidden", "true");
-    mcContent = "";
     restoreBodyScroll();
   }
 
@@ -457,7 +586,7 @@
       if (hit && /^mc-\d+$/.test(hit.part)) {
         const track = live.setlist[Number(hit.part.slice(3))];
         if (track?.mc_content) {
-          openMc(track.mc_content);
+          openMc(track);
           global.SearchPassage.reveal([mcBody], hit.needle);
         }
       }
@@ -552,6 +681,22 @@
   }
 
   document.addEventListener("keydown", function (event) {
+    if (theatre && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        showAct(theatre.index + (event.key === "ArrowLeft" ? -1 : 1));
+        return;
+      }
+      if (event.key === "Tab") {
+        const items = [...mcModal.querySelectorAll("button:enabled,[tabindex='0']")].filter(el => el.offsetWidth);
+        const end = items[items.length - 1];
+        if (document.activeElement === (event.shiftKey ? items[0] : end)) {
+          event.preventDefault();
+          (event.shiftKey ? end : items[0]).focus();
+        }
+      }
+    }
     if (event.key !== "Escape" || !overlay) {
       if (lightbox && lightbox.classList.contains("shared-live-active")) {
         if (event.key === "ArrowLeft") moveLightbox(-1);
@@ -561,7 +706,7 @@
     }
     if (global.OverlayManager && !global.OverlayManager.isTop("live", currentLive && (currentLive.hash_id || currentLive.name))) return;
     if (!global.OverlayManager && global.InterviewOverlay && global.InterviewOverlay.isOpen()) return;
-    if (mcModal.classList.contains("shared-live-active")) { event.preventDefault(); event.stopImmediatePropagation(); closeMc(); return; }
+    if (mcModal.classList.contains("shared-live-active")) { event.preventDefault(); event.stopImmediatePropagation(); dismissMc(); return; }
     if (!global.OverlayManager && global.SongModal && global.SongModal.isOpen()) return;
     if (lightbox.classList.contains("shared-live-active")) { event.preventDefault(); event.stopImmediatePropagation(); closeLightbox(); return; }
     if (overlay.classList.contains("shared-live-active")) { event.preventDefault(); event.stopImmediatePropagation(); close(); }

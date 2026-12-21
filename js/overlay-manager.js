@@ -64,11 +64,19 @@
     return removed;
   }
 
-  function open(entry) {
+  function open(entry, options) {
     if (!entry || !entry.type || entry.id == null || typeof entry.activate !== "function" ||
         typeof entry.deactivate !== "function" || typeof entry.getElement !== "function") return false;
 
     entry.id = String(entry.id);
+    // 同一个灯箱内部翻页，保留父层和原先的关闭行为。
+    if (options?.replaceTop && isTop(entry.type)) {
+      stack[stack.length - 1] = entry;
+      if (stack.length === 1 && ownsRootHash) replaceUrl(entry.hash);
+      entry.activate();
+      syncLayers();
+      return true;
+    }
     const requestedKey = keyOf(entry);
     const existingIndex = stack.findIndex(function (item) { return keyOf(item) === requestedKey; });
 
