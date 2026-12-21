@@ -2,6 +2,7 @@
   let sortAsc = true;  // 默认：时间正序（旧→新）
   let searchQuery = "";
   let activeType = null;  // null | "Original" | "Cover"
+  let galleryOrder = [];
   const NEW_RELEASE_WINDOW_DAYS = 14;
   let newReleaseRotationTimer;
   let newReleaseTransitionTimer;
@@ -164,6 +165,7 @@
 
   function renderGallery() {
     gallery.innerHTML = "";
+    galleryOrder = [];
     let totalVisible = 0;
     const years = groupByYear();
 
@@ -175,6 +177,7 @@
         return sortAsc ? da - db : db - da;
       });
       if (filtered.length === 0) return;
+      galleryOrder.push(...filtered);
       totalVisible += filtered.length;
 
       const section = document.createElement("div");
@@ -274,6 +277,7 @@
   window.openModal = function(index, updateHash = true) {
     const opened = SongModal.open(index, {
       songs: songsData,
+      pageOrder: galleryOrder,
       discography: WijipediaData.get("discography") || [],
       lives: WijipediaData.get("live") || [],
       updateHash
