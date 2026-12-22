@@ -51,7 +51,10 @@
     overlay.className = "shared-live-drawer-overlay";
     overlay.setAttribute("aria-hidden", "true");
     overlay.innerHTML = '<aside class="shared-live-drawer" role="dialog" aria-modal="true" aria-labelledby="sharedLiveDrawerTitle">' +
-      '<button class="shared-live-close-btn" type="button" aria-label="关闭">&times;</button>' +
+      '<div class="live-archive-bar"><span><b>Ave Mujica</b> Live Archive</span>' +
+      '<div class="live-pager"><button type="button" data-live-step="-1" aria-label="上一场">‹</button>' +
+      '<output></output><button type="button" data-live-step="1" aria-label="下一场">›</button></div>' +
+      '<button class="shared-live-close-btn" type="button" aria-label="关闭">&times;</button></div>' +
       '<div class="shared-live-drawer-body"></div>' +
       '</aside>';
 
@@ -175,13 +178,78 @@
     preparedPhotoTexts.clear();
     prepareBackstageText();
     if (!photoGroups.length) return "";
-    return '<div class="shared-live-col-gallery" id="sharedLiveBackstagePanel" data-live-panel="backstage" role="tabpanel" aria-labelledby="sharedLiveBackstageTab"><h3 class="shared-live-section-title">Backstage</h3><div class="shared-live-photo-grid">' +
+    return '<div class="shared-live-col-gallery" id="sharedLiveBackstagePanel" data-live-panel="backstage" role="tabpanel" aria-labelledby="sharedLiveBackstageTab"><h3 class="shared-live-section-title">Backstage <small>' + live.backstage.length + ' PHOTOS</small></h3><div class="shared-live-photo-grid">' +
       photoGroups.map(function (group, groupIndex) {
         const firstPhoto = group.photos[0];
-        const multiBadge = group.photos.length > 1 ? '<span class="shared-live-multi-badge">+' + (group.photos.length - 1) + '</span>' : "";
-        return '<div class="shared-live-photo-card"><button type="button" data-live-photo-group="' + groupIndex + '"><img src="' + escapeHTML(firstPhoto.photo) + '" alt="' + escapeHTML(group.credit || "") + '" loading="lazy"></button>' +
-          (group.credit ? '<span class="shared-live-credit-tag">' + escapeHTML(group.credit) + '</span>' : '') + multiBadge + '</div>';
+        const credit = escapeHTML(group.credit || "").replace(/"/g, "&quot;");
+        const count = group.photos.length;
+        const total = count > 1 ? '<span class="shared-live-photo-count"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="2" width="12" height="12" rx="2"/><path d="M2 6v10a2 2 0 0 0 2 2h10"/></svg>' + count + '</span>' : '';
+        const caption = credit || total ? '<span class="shared-live-photo-caption" aria-hidden="true"><span>' + credit + '</span>' + total + '</span>' : '';
+        return '<div class="shared-live-photo-card"><button type="button" data-live-photo-group="' + groupIndex + '"><img src="' + escapeHTML(firstPhoto.photo) + '" alt="' + (credit || "Backstage") + '，共' + count + '张" loading="lazy">' + caption + '</button></div>';
       }).join("") + '</div></div>';
+  }
+
+  function archiveOrder() {
+    const list = currentOptions.pageOrder;
+    if (list?.includes(currentLive)) return list;
+    return currentOptions.lives || global.livesData || [];
+  }
+
+  function updatePager() {
+    const order = archiveOrder();
+    const index = order.indexOf(currentLive);
+    const pager = overlay.querySelector(".live-pager");
+    pager.hidden = index < 0 || order.length < 2;
+    pager.querySelector("output").textContent = String(index + 1).padStart(2, "0") + " / " + order.length;
+    pager.querySelectorAll("button").forEach(btn => {
+      const target = order[index + Number(btn.dataset.liveStep)];
+      btn.disabled = !target;
+      btn.title = target ? [stripTime(target.date), target.name].filter(Boolean).join(" · ") : "";
+    });
+  }
+
+  function changeLive(step) {
+    const order = archiveOrder();
+    const index = order.indexOf(currentLive);
+    if (index < 0 || !order[index + step]) return;
+    dismissHighlightBubble();
+    open(order[index + step], currentOptions, true);
+    if (!global.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      drawerBody.animate([{ opacity: .32 }, { opacity: 1 }], { duration: 230 });
+    }
+  }
+
+  function archiveDate(value) {
+    const date = stripTime(value);
+    const match = /^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/.exec(date);
+    if (!match) return escapeHTML(date);
+    const [, y, m, d] = match;
+    const day = new Date(Date.UTC(+y, m - 1, +d)).getUTCDay();
+    return [y, m.padStart(2, "0"), d.padStart(2, "0")].join(".") +
+      '<span>' + ["SUN","MON","TUE","WED","THU","FRI","SAT"][day] + '</span>';
+  }
+
+  function archiveDetails(live) {
+    const title = /^(.+?)\s*(「[^」]+」)(.*)$/.exec(live.name);
+    const name = title ? '<small>' + escapeHTML(title[1]) + '</small>' + escapeHTML(title[2]) +
+      (title[3] ? '<span>' + escapeHTML(title[3]) + '</span>' : '') : escapeHTML(live.name);
+    const icon = path => '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
+    const music = icon('<path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/>');
+    const pin = icon('<path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.5"/>');
+    const venue = pin + escapeHTML(live.venue);
+    const hasScenes = (live.setlist || []).some(isScene);
+    const curtains = icon('<path d="M2 4h20M3 5v15h5l-2-7q5-3 5-9M21 5v15h-5l2-7q-5-3-5-9M3 13h3m12 0h3M6 5l-1 6M18 5l1 6"/>');
+    return '<div class="shared-live-hero-info"><div class="shared-live-hero-date">' + archiveDate(live.date) + '</div>' +
+      '<h1 class="shared-live-hero-title" id="sharedLiveDrawerTitle">' + name + '</h1>' +
+      (live.description ? '<div class="shared-live-hero-desc">' + escapeHTML(live.description) + '</div>' : '') +
+      '<div class="shared-live-hero-meta-row">' +
+      (live.tag ? '<span>' + music + escapeHTML(live.tag) + '</span>' : '') +
+      (live.venue ? (currentOptions.openVenue ? '<button type="button" data-live-venue title="在场馆图鉴中查看">' + venue + '</button>' : '<span>' + venue + '</span>') : '') +
+      '</div><div class="shared-live-hero-action-row">' +
+      (live.video_url ? '<a class="shared-live-btn-play" href="' + escapeHTML(live.video_url).replace(/"/g, "&quot;") + '" target="_blank" rel="noopener">' +
+        icon('<path d="M6 4v16l13-8z"/>') + 'WATCH ARCHIVE</a>' : '<span class="shared-live-btn-unrecorded">UNRECORDED</span>') +
+      (hasScenes ? '<button type="button" class="live-ticket" data-live-theatre>' + curtains + 'INTERLUDE</button>' : '') +
+      '</div></div>';
   }
 
   function render(live, liveIndex) {
@@ -192,18 +260,16 @@
       : '';
     drawerBody.innerHTML = '<div class="shared-live-drawer-hero">' +
       (live.kv ? '<button class="shared-live-hero-poster-button" type="button" data-live-hero-image><img class="shared-live-hero-poster" src="' + escapeHTML(live.kv) + '" alt="' + escapeHTML(live.name) + '"></button>' : (live.poster ? '<img class="shared-live-hero-poster" src="' + escapeHTML(live.poster) + '" alt="' + escapeHTML(live.name) + '">' : '<div class="shared-live-hero-poster shared-live-hero-unknown"><i></i><strong>' + escapeHTML(live.name) + '</strong><small>UNKNOWN</small></div>')) +
-      '<div class="shared-live-hero-info"><div class="shared-live-hero-date">' + stripTime(escapeHTML(live.date)) + '</div>' +
-        '<h1 class="shared-live-hero-title" id="sharedLiveDrawerTitle">' + escapeHTML(live.name) + '</h1>' +
-        '<div class="shared-live-hero-meta-row">' + (live.tag ? '&#127925; <span class="shared-live-hero-tag">' + escapeHTML(live.tag) + '</span>' : '') + (live.venue ? ' &#128205; ' + escapeHTML(live.venue) : '') + '</div>' +
-        '<div class="shared-live-hero-action-row">' +
-          (live.video_url ? '<a href="' + escapeHTML(live.video_url) + '" class="shared-live-btn-play" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>WATCH ARCHIVE</a>' : '<span class="shared-live-btn-unrecorded"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>UNRECORDED</span>') +
-          (live.description ? '<span class="shared-live-hero-desc">' + escapeHTML(live.description) + '</span>' : '') +
-        '</div></div></div>' +
+      archiveDetails(live) + '</div>' +
       '<div class="shared-live-drawer-content' + (mobileTabs ? ' shared-live-has-tabs' : '') + '">' + mobileTabs + setlist + backstage + '</div>';
     renderedLive = live;
   }
 
   function handleDrawerClick(event) {
+    const pager = event.target.closest("[data-live-step]");
+    if (pager) return changeLive(Number(pager.dataset.liveStep));
+    if (event.target.closest("[data-live-theatre]")) return openMc(currentLive.setlist.find(isScene));
+    if (event.target.closest("[data-live-venue]")) return currentOptions.openVenue(currentLive);
     const pureModeButton = event.target.closest("[data-live-pure-mode]");
     if (pureModeButton) {
       pureMode = !pureMode;
@@ -226,7 +292,7 @@
       });
       const tabs = overlay.querySelector(".shared-live-mobile-tabs");
       if (tabs && global.matchMedia && global.matchMedia("(max-width: 768px)").matches) {
-        drawerBody.scrollTop = tabs.offsetTop;
+        drawerBody.scrollTop += tabs.getBoundingClientRect().top - drawerBody.getBoundingClientRect().top;
       }
       return;
     }
@@ -339,10 +405,18 @@
     } else {
       mcBody.querySelector("h1")?.remove();
     }
+    // Only theatre dialogue uses the speaker colours as light behind white text.
+    mcBody.querySelectorAll('span[class^="mc-c"]').forEach(line => {
+      if (line.dataset.colors) {
+        line.dataset.glowText = line.textContent;
+      } else {
+        line.style.setProperty("--speaker-glow", "var(--" + line.classList[0] + ", var(--mc-fallback))");
+      }
+    });
     const legend = header.querySelector(".mc-cast");
     legend.replaceChildren();
     for (const id of [28, 29, 1, 2, 3, 4, 5]) {
-      const lines = mcBody.querySelectorAll(".mc-c" + id);
+      const lines = mcBody.querySelectorAll('.mc-c' + id + ', [data-colors~="c' + id + '"]');
       if (!lines.length) continue;
       const label = document.createElement("span");
       label.className = "mc-c" + id;
@@ -565,7 +639,7 @@
     dismissHighlightBubble();
   }
 
-  function open(indexOrLive, options) {
+  function open(indexOrLive, options, switching = false) {
     ensureMarkup();
     const settings = options || {};
     const lives = settings.lives || global.livesData || [];
@@ -576,9 +650,12 @@
     let savedScrollTop = 0;
 
     function activate() {
+      const contextChanged = currentOptions !== settings;
       currentOptions = settings;
       currentLive = live;
-      if (renderedLive !== live) render(live, liveIndex);
+      overlay.querySelector(".shared-live-drawer").dataset.liveTag = live.tag || "";
+      updatePager();
+      if (contextChanged || renderedLive !== live) render(live, liveIndex);
       drawerBody.scrollTop = savedScrollTop;
       overlay.classList.add("shared-live-active");
       overlay.setAttribute("aria-hidden", "false");
@@ -624,13 +701,13 @@
           dismissHighlightBubble();
         },
         onRemove: function () {
-          if (currentLive === live) {
+          if (currentLive === live && currentOptions === settings) {
             currentLive = null;
             currentOptions = {};
           }
           if (typeof settings.afterClose === "function") settings.afterClose();
         }
-      });
+      }, { replaceTop: switching });
     }
 
     activate();
@@ -701,6 +778,13 @@
       if (lightbox && lightbox.classList.contains("shared-live-active")) {
         if (event.key === "ArrowLeft") moveLightbox(-1);
         if (event.key === "ArrowRight") moveLightbox(1);
+      } else if (currentLive && overlay?.classList.contains("shared-live-active") && !overlay.inert &&
+          !mcModal.classList.contains("shared-live-active") && !event.defaultPrevented &&
+          !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey &&
+          !event.target.closest?.("input,textarea,select,[contenteditable=true]") &&
+          (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+        event.preventDefault();
+        if (!event.repeat) changeLive(event.key === "ArrowLeft" ? -1 : 1);
       }
       return;
     }

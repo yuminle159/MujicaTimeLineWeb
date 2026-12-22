@@ -1,3 +1,5 @@
+@import url("markdown-colors.css");
+
 .shared-interview-overlay,
 .shared-interview-overlay *,
 .shared-interview-overlay *::before,
@@ -138,7 +140,8 @@
 
 .shared-interview-section-popover[hidden] { display: none; }
 
-.shared-interview-original-btn.hidden-original {
+.shared-interview-original-btn { color-scheme: dark; }
+.shared-interview-original-btn:has(option:checked:not([value="both"])) {
   border-color: rgba(204, 41, 41, 0.4);
   background: rgba(204, 41, 41, 0.08);
   color: var(--interview-primary);
@@ -396,37 +399,21 @@
   line-height: 2.55;
 }
 
-.shared-interview-body.hide-original .md-original { display: none; }
+.shared-interview-body.hide-original .md-original,
+.shared-interview-body.original-only .interview-translation { display: none; }
 
-.shared-interview-overlay .mc-c1 { color: #BB9955; }
-.shared-interview-overlay .mc-c2 { color: #779977; }
-.shared-interview-overlay .mc-c3 { color: #335566; }
-.shared-interview-overlay .mc-c4 { color: #AA4477; }
-.shared-interview-overlay .mc-c5 { color: #7799CC; }
-.shared-interview-overlay .mc-c6 { color: #3388BB; }
-.shared-interview-overlay .mc-c7 { color: #881144; }
-.shared-interview-overlay .mc-c8 { color: #FF7788; }
-.shared-interview-overlay .mc-c9 { color: #FFEE55; }
-.shared-interview-overlay .mc-c10 { color: #9977CC; }
-.shared-interview-overlay .mc-c11 { color: #77BBDD; }
-.shared-interview-overlay .mc-c12 { color: #cc2929; }
-.shared-interview-overlay .mc-c13 { color: #3344AA; }
-.shared-interview-overlay .mc-c14 { color: #77DD77; }
-.shared-interview-overlay .mc-c15 { color: #7777AA; }
-.shared-interview-overlay .mc-c16 { color: #FFDD88; }
-.shared-interview-overlay .mc-c17 { color: #FF8899; }
-.shared-interview-overlay .mc-c18 { color: #FF3377; }
-.shared-interview-overlay .mc-c19 { color: #33AAFF; }
-.shared-interview-overlay .mc-c20 { color: #33CCCC; }
-.shared-interview-overlay .mc-c21 { color: #FF5522; }
-.shared-interview-overlay .mc-c22 { color: #0077DD; }
-.shared-interview-overlay .mc-c23 { color: #AA66DD; }
-.shared-interview-overlay .mc-c24 { color: #881188; }
-.shared-interview-overlay .mc-c25 { color: #DD0088; }
-.shared-interview-overlay .mc-c26 { color: #CC0000; }
-.shared-interview-overlay .mc-c27 { color: #EEBB44; }
-.shared-interview-overlay .mc-c28 { color: #B9AEC9; }
-.shared-interview-overlay .mc-c29 { color: #BBA08B; }
+.shared-interview-body.original-only .md-original {
+  color: inherit;
+  font-size: inherit;
+  line-height: 2.25;
+  margin: 0 0 1.25em;
+  border: 0;
+  padding: 0;
+}
+.shared-interview-body.original-only .md-content h2[id] {
+  margin: 2em 0 1em;
+  padding: 0;
+}
 
 .shared-interview-related {
   margin-top: 72px;

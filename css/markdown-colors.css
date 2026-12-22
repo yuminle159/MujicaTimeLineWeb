@@ -1,0 +1,74 @@
+/* MC 与 Interview 共用的文字颜色。 */
+:is(.shared-live-mc-modal, .shared-interview-overlay) {
+  --mc-fallback: #bfbfbf;
+  --mc-c1: #BB9955;
+  --mc-c2: #779977;
+  --mc-c3: #335566;
+  --mc-c4: #AA4477;
+  --mc-c5: #7799CC;
+  --mc-c6: #3388BB;
+  --mc-c7: #881144;
+  --mc-c8: #FF7788;
+  --mc-c9: #FFEE55;
+  --mc-c10: #9977CC;
+  --mc-c11: #77BBDD;
+  --mc-c12: #cc2929;
+  --mc-c13: #3344AA;
+  --mc-c14: #77DD77;
+  --mc-c15: #7777AA;
+  --mc-c16: #FFDD88;
+  --mc-c17: #FF8899;
+  --mc-c18: #FF3377;
+  --mc-c19: #33AAFF;
+  --mc-c20: #33CCCC;
+  --mc-c21: #FF5522;
+  --mc-c22: #0077DD;
+  --mc-c23: #AA66DD;
+  --mc-c24: #881188;
+  --mc-c25: #DD0088;
+  --mc-c26: #CC0000;
+  --mc-c27: #EEBB44;
+  --mc-c28: #B9AEC9;
+  --mc-c29: #BBA08B;
+}
+
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c1 { color: var(--mc-c1); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c2 { color: var(--mc-c2); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c3 { color: var(--mc-c3); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c4 { color: var(--mc-c4); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c5 { color: var(--mc-c5); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c6 { color: var(--mc-c6); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c7 { color: var(--mc-c7); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c8 { color: var(--mc-c8); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c9 { color: var(--mc-c9); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c10 { color: var(--mc-c10); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c11 { color: var(--mc-c11); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c12 { color: var(--mc-c12); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c13 { color: var(--mc-c13); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c14 { color: var(--mc-c14); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c15 { color: var(--mc-c15); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c16 { color: var(--mc-c16); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c17 { color: var(--mc-c17); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c18 { color: var(--mc-c18); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c19 { color: var(--mc-c19); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c20 { color: var(--mc-c20); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c21 { color: var(--mc-c21); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c22 { color: var(--mc-c22); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c23 { color: var(--mc-c23); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c24 { color: var(--mc-c24); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c25 { color: var(--mc-c25); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c26 { color: var(--mc-c26); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c27 { color: var(--mc-c27); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c28 { color: var(--mc-c28); }
+:is(.shared-live-mc-modal, .shared-interview-overlay) .mc-c29 { color: var(--mc-c29); }
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media (forced-colors: none) {
+    .mc-color-gradient {
+      background-image: linear-gradient(90deg, var(--mc-stops));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}

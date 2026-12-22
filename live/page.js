@@ -219,9 +219,11 @@
   }
 
   // ===== 渲染画廊 =====
+  let galleryOrder = [];
   function renderGallery() {
     gallery.innerHTML = "";
     let filtered = livesData.filter(hasCompleteLiveCard);
+    galleryOrder = [];
     if (activeLiveTag) {
       filtered = filtered.filter(l => l.tag === activeLiveTag);
     }
@@ -246,6 +248,7 @@
       return liveSortReverse ? -cmp : cmp;
     });
 
+    galleryOrder = filtered;
     filtered.forEach((live, i) => {
       // 使用原始索引以便打开抽屉
       const origIdx = livesData.indexOf(live);
@@ -271,6 +274,8 @@
   window.openDrawer = function(index, updateHash = true) {
     const opened = LiveDrawer.open(index, {
       lives: livesData,
+      pageOrder: galleryOrder,
+      openVenue: showLiveVenue,
       songs: WijipediaData.get("songs") || [],
       discography: WijipediaData.get("discography") || [],
       updateHash
@@ -479,7 +484,16 @@
   }
 
   // ===== 打开 / 关闭 =====
-  function openStats() {
+  function showLiveVenue(live) {
+    LiveDrawer.close();
+    document.querySelector('#statsTabs [data-view="venues"]').click();
+    if (statsScope !== "all" && statsScope !== statsScopeOf(live)) {
+      document.querySelector('#statsScopes [data-scope="all"]').click();
+    }
+    openStats(live);
+  }
+
+  function openStats(venueLive) {
     const overlay = document.getElementById("statsOverlay");
     const body = document.getElementById("statsBody");
     OverlayManager.open({
@@ -493,6 +507,7 @@
     WijipediaData.load("songs").then(function(data) {
       indexStatsSongs(data.songs);
       renderStats();
+      if (venueLive?.venue && OverlayManager.isTop("stats", "live")) VenueAtlas.focusLive(venueLive);
     }).catch(function(error) { reportDataLoadError(error, body); });
   }
   function closeStats() {
