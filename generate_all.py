@@ -1236,7 +1236,7 @@ def interview_section_text(heading):
                 self.parts.append(dict(attrs).get("alt", ""))
 
     heading = re.sub(r'\[br\]', ' ', heading, flags=re.IGNORECASE)
-    heading = re.sub(r'\[/?(?:c\d+|original|translation)\]', '', heading, flags=re.IGNORECASE)
+    heading = re.sub(r'\[/?(?:c\d+(?:\+c\d+)*|original|translation)\]', '', heading, flags=re.IGNORECASE)
     collector = TextCollector()
     collector.feed(render_md_to_html("## " + heading))
     return re.sub(r'\s+', ' ', ''.join(collector.parts)).strip()
@@ -1571,7 +1571,7 @@ def search_plain_text(value):
     """把 Markdown / HTML 压缩为适合浏览器检索的纯文本。"""
     text = str(value or "")
     text = re.sub(r"\[/?(?:br|translation)\]", " ", text)
-    text = re.sub(r"\[/?(?:original|c\d+)\]", "", text)
+    text = re.sub(r"\[/?(?:original|c\d+(?:\+c\d+)*)\]", "", text)
     text = text.replace("**", "")
     text = re.sub(r"```[\s\S]*?```", " ", text)
     text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r" \1 ", text)

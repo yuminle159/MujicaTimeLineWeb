@@ -67,7 +67,7 @@
   let activeItem = null;
   let activeItemIndex = -1;
   let previousBodyOverflow = "";
-  let showOriginal = true;
+  let readingMode = "both";
   let lightboxGroup = null;
   let lightboxIndex = 0;
   let lastScrollY = 0;
@@ -83,7 +83,7 @@
   let intervieweeEl;
   let sectionButton;
   let sectionPopover;
-  let originalButton;
+  let modeSelect;
   let readingProgress;
   let restartButton;
   let readingSaveTimer;
@@ -110,7 +110,9 @@
         '<div class="shared-interview-actions">' +
           '<button class="shared-interview-section-btn" type="button" aria-expanded="false" hidden>章节</button>' +
           '<button class="shared-interview-restart-btn" type="button" hidden>从头阅读</button>' +
-          '<button class="shared-interview-original-btn" type="button" title="切换原文显示">原文显示</button>' +
+          '<select class="shared-interview-original-btn" aria-label="阅读模式">' +
+            '<option value="both">双语对照</option><option value="translation">仅译文</option><option value="original">仅原文</option>' +
+          '</select>' +
           '<button class="shared-interview-close" type="button" aria-label="关闭">&times;</button>' +
           '<div class="shared-interview-section-popover" hidden>' +
             '<span class="shared-interview-section-kicker">CONTENTS / 章节</span>' +
@@ -148,7 +150,7 @@
     intervieweeEl = overlay.querySelector(".shared-interview-interviewee");
     sectionButton = overlay.querySelector(".shared-interview-section-btn");
     sectionPopover = overlay.querySelector(".shared-interview-section-popover");
-    originalButton = overlay.querySelector(".shared-interview-original-btn");
+    modeSelect = overlay.querySelector(".shared-interview-original-btn");
     readingProgress = overlay.querySelector(".shared-interview-progress");
     restartButton = overlay.querySelector(".shared-interview-restart-btn");
     if (global.ExcerptCard) global.ExcerptCard.registerSource(body, {
@@ -173,7 +175,7 @@
     sectionButton.addEventListener("click", function () {
       setSectionPopover(sectionPopover.hidden);
     });
-    originalButton.addEventListener("click", toggleOriginal);
+    modeSelect.addEventListener("change", changeReadingMode);
     restartButton.addEventListener("click", function () {
       cancelReadingRestore();
       body.scrollTo({ top: 0, behavior: "instant" });
@@ -267,11 +269,11 @@
     }
   }
 
-  function writeReadingState(item, index, scrollTop, originalVisible) {
+  function writeReadingState(item, index, scrollTop) {
     if (!item) return;
     const state = {
       scrollTop: Math.max(0, Math.round(Number(scrollTop) || 0)),
-      showOriginal: originalVisible !== false,
+      readingMode,
       progress: scrollTop > 20 ? articleProgress() : 0,
       anchor: scrollTop > 20 ? (pendingReadingRestore ? pendingReadingRestore.state.anchor : captureReadingAnchor()) : null
     };
@@ -288,7 +290,7 @@
   function persistActiveReadingState() {
     window.clearTimeout(readingSaveTimer);
     if (!activeItem || !body || !isOpen()) return;
-    return writeReadingState(activeItem, activeItemIndex, body.scrollTop, showOriginal);
+    return writeReadingState(activeItem, activeItemIndex, body.scrollTop);
   }
 
   function articleProgress() {
@@ -300,7 +302,7 @@
   }
 
   function readingBlocks() {
-    return Array.from(body.querySelectorAll(".md-content p, .md-content h1, .md-content h2, .md-content h3, .md-content li, .md-content blockquote, .md-content img:not(.site-emoji-image)"));
+    return Array.from(body.querySelectorAll(".md-content p, .md-content span.md-original, .md-content h1, .md-content h2, .md-content h3, .md-content li, .md-content blockquote, .md-content img:not(.site-emoji-image)"));
   }
 
   function blockKey(block) {
@@ -553,7 +555,6 @@
     ensureMounted();
     const manageHash = typeof options.manageHash === "boolean" ? options.manageHash : manageHashByDefault;
     const readingState = readReadingState(item, index);
-    let savedShowOriginal = readingState ? readingState.showOriginal !== false : true;
     let savedScrollTop = readingState ? Math.max(0, Number(readingState.scrollTop) || 0) : 0;
     let savedReadingState = readingState;
 
@@ -562,7 +563,6 @@
       window.clearTimeout(readingSaveTimer);
       savedReadingState = readReadingState(item, index) || savedReadingState;
       if (savedReadingState) {
-        savedShowOriginal = savedReadingState.showOriginal !== false;
         savedScrollTop = savedReadingState.scrollTop;
       }
       activeItem = item;
@@ -574,10 +574,9 @@
       body.innerHTML = renderedContent(item, index);
       buildReadingEnhancements(item, data);
       bindInterviewImages();
-      showOriginal = savedShowOriginal;
-      originalButton.textContent = showOriginal ? "隐藏原文" : "原文显示";
-      originalButton.classList.toggle("hidden-original", !showOriginal);
-      body.classList.toggle("hide-original", !showOriginal);
+      modeSelect.hidden = !body.querySelector(".md-original");
+      // Older reading records used a boolean for the original text.
+      applyReadingMode(savedReadingState?.readingMode || (savedReadingState?.showOriginal === false ? "translation" : "both"));
       body.style.overflowAnchor = "auto";
       body.scrollTop = savedScrollTop;
       lastScrollY = savedScrollTop;
@@ -588,7 +587,8 @@
       const hit = global.SearchPassage?.take("#" + item.hash_id);
       if (hit) {
         global.SearchPassage.reveal(body.querySelectorAll(".md-content"), hit.needle, element => {
-          if (!showOriginal && element.closest(".md-original")) toggleOriginal();
+          if ((readingMode === "translation" && element.closest(".md-original")) ||
+              (readingMode === "original" && !element.closest(".md-original"))) applyReadingMode("both");
         });
       } else if (savedReadingState && savedScrollTop > 20) {
         pendingReadingRestore = { item: item, state: savedReadingState };
@@ -610,9 +610,8 @@
         activate: activate,
         capture: function () {
           if (activeItem !== item) return;
-          savedShowOriginal = showOriginal;
           savedScrollTop = body.scrollTop;
-          savedReadingState = writeReadingState(item, index, savedScrollTop, savedShowOriginal);
+          savedReadingState = writeReadingState(item, index, savedScrollTop);
         },
         deactivate: function () {
           cancelReadingRestore();
@@ -709,44 +708,59 @@
     activeManageHash = false;
   }
 
-  function toggleOriginal() {
-    cancelReadingRestore();
-    body.style.overflowAnchor = "none";
-    const blocks = body.querySelectorAll("p, h1, h2, h3, li, blockquote");
-    let anchor = null;
-    let minDistance = Infinity;
-    const viewCenter = window.innerHeight / 2;
-
-    blocks.forEach(function (block) {
-      const rect = block.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        const distance = Math.abs(viewCenter - (rect.top + rect.height / 2));
-        if (distance < minDistance) {
-          minDistance = distance;
-          anchor = block;
+  // Inline originals can share a paragraph with translated text or an illustration.
+  // Keep those containers and section anchors, hiding only the unmarked parts.
+  function markTranslations(parent) {
+    for (const node of Array.from(parent.childNodes)) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        if (!node.data.trim()) continue;
+        const span = document.createElement("span");
+        span.className = "interview-translation";
+        node.replaceWith(span);
+        span.appendChild(node);
+      } else if (node.nodeType === Node.ELEMENT_NODE && !node.matches(".md-original, img:not(.site-emoji-image), hr")) {
+        if (node.matches("h2[id]") || node.querySelector(".md-original, img:not(.site-emoji-image), h2[id]")) {
+          markTranslations(node);
+        } else {
+          node.classList.add("interview-translation");
         }
       }
-    });
-
-    const oldTop = anchor ? anchor.getBoundingClientRect().top : 0;
-    showOriginal = !showOriginal;
-    originalButton.textContent = showOriginal ? "隐藏原文" : "原文显示";
-    originalButton.classList.toggle("hidden-original", !showOriginal);
-    body.classList.toggle("hide-original", !showOriginal);
-
-    if (anchor) {
-      requestAnimationFrame(function () {
-        const newTop = anchor.getBoundingClientRect().top;
-        body.scrollBy(0, newTop - oldTop);
-        body.style.overflowAnchor = "auto";
-        updateActiveSection();
-        persistActiveReadingState();
-      });
-    } else {
-      body.style.overflowAnchor = "auto";
-      updateReadingProgress();
-      persistActiveReadingState();
     }
+  }
+
+  function applyReadingMode(mode) {
+    readingMode = !modeSelect.hidden && ["original", "translation"].includes(mode) ? mode : "both";
+    const article = body.querySelector(".md-content");
+    if (readingMode === "original" && !article.dataset.marked) {
+      markTranslations(article);
+      article.dataset.marked = "true";
+    }
+    modeSelect.value = readingMode;
+    body.classList.toggle("hide-original", readingMode === "translation");
+    body.classList.toggle("original-only", readingMode === "original");
+  }
+
+  function changeReadingMode() {
+    cancelReadingRestore();
+    body.style.overflowAnchor = "none";
+    const top = body.getBoundingClientRect().top;
+    const blocks = readingBlocks();
+    const anchor = body.scrollTop > 20 && blocks.find(block => {
+      const rect = block.getBoundingClientRect();
+      return rect.height && rect.bottom > top;
+    });
+    const oldTop = anchor && anchor.getBoundingClientRect().top;
+    applyReadingMode(modeSelect.value);
+    if (anchor) {
+      // Translations precede their originals, sometimes by several paragraphs.
+      const index = blocks.indexOf(anchor);
+      const candidates = readingMode === "translation" ? blocks.slice(0, index).reverse() : blocks.slice(index + 1);
+      const target = anchor.offsetHeight ? anchor : candidates.find(block => block.offsetHeight);
+      if (target) body.scrollTop += target.getBoundingClientRect().top - (target === anchor ? oldTop : top);
+    }
+    body.style.overflowAnchor = "auto";
+    updateActiveSection();
+    persistActiveReadingState();
   }
 
   function bindInterviewImages() {

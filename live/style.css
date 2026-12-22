@@ -217,18 +217,18 @@ body {
 }
 /* One Man Live：暗蓝色 */
 .card-image.tag-one-man-live {
-  --theme-rgb: 80, 120, 180;
-  border-top: 1px solid rgba(80, 120, 180, 0.7);
+  --theme-rgb: var(--live-oml-rgb);
+  border-top: 1px solid rgba(var(--theme-rgb), 0.7);
 }
 /* Fes：暗金色 */
 .card-image.tag-fes {
-  --theme-rgb: 180, 150, 80;
-  border-top: 1px solid rgba(180, 150, 80, 0.7);
+  --theme-rgb: var(--live-fes-rgb);
+  border-top: 1px solid rgba(var(--theme-rgb), 0.7);
 }
 /* BanG Dream!：暗紫色 */
 .card-image.tag-bang-dream {
-  --theme-rgb: 136, 17, 68;
-  border-top: 1px solid rgba(136, 17, 68, 0.7);
+  --theme-rgb: var(--live-bang-dream-rgb);
+  border-top: 1px solid rgba(var(--theme-rgb), 0.7);
 }
 .live-card:hover .card-image {
   transform: scale(1.02);

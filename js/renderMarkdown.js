@@ -4,7 +4,7 @@
  *
  * 支持标签：
  *   [original]...[/original] → 原文标记（浅灰小字，可被"隐藏原文"按钮控制）
- *   [c1]~[c12]...[/cN]        → 自定义颜色
+ *   [c1]...[/c1]、[c1+c2]...[/c1+c2] → 单色或多色渐变
  *   [br]                       → 空行
  *   [translation]              → 中日双栏分列标记（MC 模式专用）
  *
@@ -40,8 +40,8 @@ function renderMarkdown(html, options) {
     return '<span class="md-original">' + content + '</span>';
   });
 
-  // 3. [c1]~[c10] 自定义颜色
-  html = html.replace(/\[c(\d+)\](.+?)\[\/c\1\]/g, '<span class="mc-c$1">$2</span>');
+  // 3. 只接受 c 加数字，闭合标签须按相同顺序重复整个组合。
+  html = html.replace(/\[(c\d+(?:\+c\d+)*)\](.+?)\[\/\1\]/g, renderMarkdownColor);
 
   // 4. [br] 空行
   html = html.replace(/\[br\]/g, '<br>');
@@ -58,6 +58,19 @@ function renderMarkdown(html, options) {
   }
 
   return html;
+}
+
+function renderMarkdownColor(match, key, content) {
+  const colors = key.split("+");
+  if (colors.length === 1) return '<span class="mc-' + key + '">' + content + '</span>';
+
+  // 两色时留出两端的纯色区，短台词也能看清两种颜色。
+  const stops = colors.map((color, i) => {
+    const position = colors.length === 2 ? (i ? " 84%" : " 16%") : "";
+    return "var(--mc-" + color + ", var(--mc-fallback))" + position;
+  });
+  return '<span class="mc-color-gradient" data-colors="' + colors.join(" ") +
+    '" style="--mc-stops: ' + stops.join(", ") + '">' + content + '</span>';
 }
 
 // 先按手动空行分段，再逐行配对，避免一段缺译影响后续段落。

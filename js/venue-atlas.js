@@ -162,5 +162,17 @@
     if(scrollArea)resize.observe(scrollArea);
     cleanup=()=>resize.disconnect();
   }
-  global.VenueAtlas={mount, model, normalize:normal};
+  function focusLive(live) {
+    const record = records.find(r => r.events.some(event => event.live === live));
+    if (!record) return;
+    state.query = "";
+    root.querySelector(".va-search").value = "";
+    if (!visibleEvents(record).length) {
+      state.period = "all";
+      summary();
+    }
+    select(record.venue.id, true);
+    if (innerWidth < 900) root.querySelector(".va-detail").scrollIntoView({block:"start"});
+  }
+  global.VenueAtlas={mount, model, normalize:normal, focusLive};
 })(window);

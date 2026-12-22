@@ -21,7 +21,7 @@
 | 图片             | 懒加载，圆角阴影                             |
 | 自定义颜色       | 见下方"自定义颜色"                           |
 | 空行             | 一行高度的空行                               |
-| 原文标记         | 浅灰小字，Interview 中可被"隐藏原文"按钮控制 |
+| 原文标记         | Interview 可切换双语对照、仅译文和仅原文 |
 | 中日双栏分割     | MC 中分隔日文/中文，渲染为左右双栏           |
 
 Interview 中，`*占位文字*` 会显示为斜体，字号为周围文字的 90%，颜色为较淡的灰色（`#999`），适合补充说明。样式由 `css/interview-overlay.css` 中的 `.md-content em` 控制；只改样式时刷新页面即可，无需重新生成访谈数据。
@@ -76,26 +76,22 @@ Interview 中，`*占位文字*` 会显示为斜体，字号为周围文字的 9
 [c2]我 毋畏死亡[/c2]
 ~~~
 
+### 组合渐变色
+
+用 `+` 连接两个或更多颜色编号，文字从左到右依次渐变。单行内成对使用，左右标签的编号和顺序须完全一致，编号之间不加空格。
+
+~~~markdown
+[c29+c28]找线索[/c29+c28]
+[c1+c2]双色渐变[/c1+c2]
+[c2+c1]反向渐变[/c2+c1]
+[c1+c2+c3+c4+c5]Ave Mujica[/c1+c2+c3+c4+c5]
+~~~
+
+小剧场会把合说台词计入每一位对应角色。悬停或聚焦任意一位的名字即可高亮这句台词。组合已有颜色无需分配新编号。
+
 ### 新增/修改颜色
 
-颜色样式现在由拆分后的组件管理。先选一个未占用的编号，例如 `c30`，再把同一个编号的样式加到需要显示它的组件 CSS 中：
-
-| 使用位置           | 修改文件                    | 选择器                              |
-| ------------------ | --------------------------- | ----------------------------------- |
-| Live 的 MC 弹窗    | `css/live-drawer.css`       | `.shared-live-mc-modal .mc-c30`     |
-| Interview 访谈浮层 | `css/interview-overlay.css` | `.shared-interview-overlay .mc-c30` |
-
-例如两处都需要橙色时，分别在现有 `.mc-cN` 规则旁添加：
-
-```css
-/* css/live-drawer.css */
-.shared-live-mc-modal .mc-c30 { color: #FF8800; }
-
-/* css/interview-overlay.css */
-.shared-interview-overlay .mc-c30 { color: #FF8800; }
-```
-
-新增编号时同步更新上方颜色表。`js/renderMarkdown.js` 无需修改。它会将任意成对的 `[cN]...[/cN]` 转成 `.mc-cN`；没有对应 CSS 规则时，文字不会呈现预期颜色。更新 MD 内容后按第六节的流程重新生成数据；只改 CSS 时刷新页面即可查看效果。
+MC 和 Interview 共用 `css/markdown-colors.css`。修改已有颜色只需调整对应变量，单色和渐变会一起更新。新增单色时，在文件顶部的变量区定义新色（例如 `--mc-c30: #FF8800;`），再参照已有规则添加 `.mc-c30` 类并更新上方颜色表。更新 MD 内容后按第六节的流程重新生成数据。
 
 ---
 
@@ -120,7 +116,7 @@ function renderMarkdown(html, options)
 | Live MC 弹窗   | `js/live-drawer.js`，样式在 `css/live-drawer.css`             | `renderMarkdown(mcContent, { mode: 'mc' })` |
 | Interview 浮层 | `js/interview-overlay.js`，样式在 `css/interview-overlay.css` | `renderMarkdown(item.md_html)`              |
 
-**颜色标签处理**使用动态正则 `\[c(\d+)\](.+?)\[\/c\1\]`，自动匹配任意 `[cN]...[/cN]`，新增颜色只需添加 CSS 类，无需修改 JS。
+**颜色标签处理**由 `renderMarkdownColor` 统一完成，支持单色及任意长度的颜色组合。
 
 ---
 
@@ -189,7 +185,7 @@ Interview MD 文件放在 `_data/mc/` 目录下。
 
 ### 5.3 原文标记
 
-用 `[original]...[/original]` 包裹日文原文，放在翻译内容下方。浮层右上角有「原文显示/隐藏原文」切换按钮。
+用 `[original]...[/original]` 包裹日文原文，放在翻译内容下方。访谈浮层右上角可选择「双语对照」「仅译文」或「仅原文」，每篇分别记忆。
 
 ```markdown
 **佐佐木李子**：三角初华是一个表面开朗但内心非常复杂的角色。
@@ -202,7 +198,7 @@ Interview MD 文件放在 `_data/mc/` 目录下。
 
 - 翻译文本：正常大小（15px），颜色 `#ccc`
 - 原文文本：较小（13px），颜色 `#777`，上方虚线分隔
-- 点击「隐藏原文」→ 所有原文消失；再次点击恢复
+- 「仅译文」隐藏原文。「仅原文」以正文字号显示标记内的内容，保留插图和章节定位。
 
 ### 5.4 Interview 完整示例
 
