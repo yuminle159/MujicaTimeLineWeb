@@ -5389,6 +5389,15 @@ var timelineData = [
     ]
   },
   {
+    hash_id: "VxWhV4TsJD3",
+    date: "2027/1/8",
+    title: "佐佐木李子 & 渡濑结月 & 高尾奏音 出演 「BanG Dream! MyGO!!!!! // Ave Mujica」新春特番",
+    category: "organization",
+    description: "出演者：立石凛、青木阳菜、小日向美香、佐佐木李子、渡濑结月、高尾奏音",
+    tag: "program",
+    media: []
+  },
+  {
     hash_id: "Fw4d2gH0TMY",
     date: "2024/7/13 ~ 2024/7/14",
     title: "Ave Mujica 出演 Bilibili Macro Link 2024",

@@ -1,6 +1,87 @@
 // 由 generate_all.py 自动生成，请在 data.xlsx 的 programs 表维护。
 window.programsData = [
   {
+    "program_id": "program-20270108-62b8e76c",
+    "program": "特别节目",
+    "episode": "",
+    "date": "2027-01-08",
+    "time": "22:30",
+    "timezone": "+09:00",
+    "title": "TVアニメ「BanG Dream! MyGO!!!!! // Ave Mujica」新春特番",
+    "video_url": "",
+    "cover": "",
+    "notes": "预计日本时间 22:30 左右开播，时间可能调整。主持人：ラルフ鈴木（日本电视台）。",
+    "performers": [
+      {
+        "name": "立石凛",
+        "order": 37,
+        "bands": [
+          "MyGO!!!!!"
+        ],
+        "color": "#3388BB",
+        "aliases": []
+      },
+      {
+        "name": "青木阳菜",
+        "order": 36,
+        "bands": [
+          "MyGO!!!!!"
+        ],
+        "color": "#3388BB",
+        "aliases": [
+          "青木陽菜"
+        ]
+      },
+      {
+        "name": "小日向美香",
+        "order": 38,
+        "bands": [
+          "MyGO!!!!!"
+        ],
+        "color": "#3388BB",
+        "aliases": []
+      },
+      {
+        "name": "佐佐木李子",
+        "order": 40,
+        "bands": [
+          "Ave Mujica"
+        ],
+        "color": "#881144",
+        "aliases": [
+          "佐々木李子"
+        ]
+      },
+      {
+        "name": "渡濑结月",
+        "order": 41,
+        "bands": [
+          "Ave Mujica"
+        ],
+        "color": "#881144",
+        "aliases": [
+          "渡瀬結月"
+        ]
+      },
+      {
+        "name": "高尾奏音",
+        "order": 44,
+        "bands": [
+          "Ave Mujica"
+        ],
+        "color": "#881144",
+        "aliases": []
+      },
+      {
+        "name": "ラルフ鈴木",
+        "bands": [],
+        "color": "",
+        "aliases": []
+      }
+    ],
+    "clips": []
+  },
+  {
     "program_id": "program-20261226-6a5bb701",
     "program": "~BanG Dream! Our Notes~ だんらんTV！",
     "episode": "",
