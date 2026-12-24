@@ -78,12 +78,12 @@
           ${visual ? `<img src="${escapeHTML(visual).replace(/"/g, '&quot;')}" alt="">` : `<span class="upcoming-live-visual-placeholder"><i></i><strong>${escapeHTML(live.name)}</strong><small>UNKNOWN</small></span>`}
         </span>
         <span class="upcoming-live-content">
-          <span class="upcoming-live-kicker"><i></i> ${today ? 'LIVE TODAY' : 'UPCOMING LIVE'} // ${escapeHTML(stripTime(live.date))}</span>
-          <strong class="upcoming-live-title">${escapeHTML(live.name)}</strong>
+          <span class="upcoming-live-kicker"><i></i> ${today ? 'LIVE TODAY' : 'UPCOMING LIVE'} · ${escapeHTML(stripTime(live.date))}</span>
+          <strong class="upcoming-live-title"${window.hasKana(live.name) ? ' lang="ja"' : ""}>${escapeHTML(live.name)}</strong>
           ${live.tag || live.venue || live.description || poster ? `<span class="upcoming-live-details">
             <span class="upcoming-live-meta">
               ${live.tag ? `<span class="upcoming-live-tag">${escapeHTML(live.tag)}</span>` : ''}
-              ${live.venue ? `<span class="upcoming-live-venue">⌖ ${escapeHTML(live.venue)}</span>` : ''}
+              ${live.venue ? `<span class="upcoming-live-venue"${window.hasKana(live.venue) ? ' lang="ja"' : ""}>⌖ ${escapeHTML(live.venue)}</span>` : ''}
               ${live.description ? `<span class="upcoming-live-description">${escapeHTML(live.description)}</span>` : ''}
             </span>
             ${poster ? `<span class="upcoming-live-poster" aria-hidden="true"><img src="${escapeHTML(poster).replace(/"/g, '&quot;')}" alt=""></span>` : ''}
@@ -263,8 +263,8 @@
         </div>
         <div class="card-info" onclick="openDrawer(${origIdx})">
           <div class="card-date">${stripTime(escapeHTML(live.date))}</div>
-          <h2 class="card-title">${escapeHTML(live.name)}</h2>
-          <div class="card-meta-row">${live.tag ? `<span class="card-tag">${escapeHTML(live.tag)}</span>` : ""}<span class="card-venue">${escapeHTML(live.venue)}</span></div>
+          <h2 class="card-title"${window.hasKana(live.name) ? ' lang="ja"' : ""}>${escapeHTML(live.name)}</h2>
+          <div class="card-meta-row">${live.tag ? `<span class="card-tag">${escapeHTML(live.tag)}</span>` : ""}<span class="card-venue"${window.hasKana(live.venue) ? ' lang="ja"' : ""}>${escapeHTML(live.venue)}</span></div>
         </div>`;
       gallery.appendChild(card);
     });
@@ -303,7 +303,7 @@
     const directIdx = livesData.findIndex(l => l.name === directLiveName);
     const cleanUrl = new URL(window.location.href);
     cleanUrl.searchParams.delete("live");
-    history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+    window.history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
     if (directIdx >= 0) {
       openDrawer(directIdx);
     }
@@ -588,7 +588,7 @@
 
     let html = '<div class="metric-grid">' +
       '<article class="metric"><div class="metric-label">Recorded Lives</div><div class="metric-value red">' + S.scoped.length + '</div><div class="metric-note">' + dateRange + '</div></article>' +
-      '<article class="metric"><div class="metric-label">Most Performed</div><div class="metric-value metric-value--title">' + (mostPlayed ? escapeHTML(mostPlayed.title) : "—") + '</div><div class="metric-note">全档案演出次数最多的歌曲</div></article>' +
+      '<article class="metric"><div class="metric-label">Most Performed</div><div class="metric-value metric-value--title" lang="ja">' + (mostPlayed ? escapeHTML(mostPlayed.title) : "—") + '</div><div class="metric-note">全档案演出次数最多的歌曲</div></article>' +
       '<article class="metric"><div class="metric-label">Longest Setlist</div><div class="metric-value">' + longestLen + '</div><div class="metric-note">单场曲目最多的演出</div></article>' +
       '<article class="metric"><div class="metric-label">Active Repertoire</div><div class="metric-value">' + activeRepertoire + '</div><div class="metric-note">当前演出曲库中的原创曲目</div></article>' +
       '</div>';
@@ -639,14 +639,14 @@
     const maxCount = topSongs.length ? topSongs[0].count : 1;
     html += '<div class="two-col">';
     html += '<section class="section"><div class="section-head"><div><div class="kicker">TRACK FREQUENCY</div><h2>Most Played Songs</h2></div></div><div class="bars">' +
-      topSongs.map(sm => '<div class="bar-row"><div class="bar-name" title="' + statsAttr(sm.title) + '">' + escapeHTML(sm.title) + '</div><div class="bar-track"><div class="bar-fill" style="width:' + Math.round(sm.count / maxCount * 100) + '%"></div></div><div class="bar-count">' + sm.count + '</div></div>').join("") +
+      topSongs.map(sm => '<div class="bar-row"><div class="bar-name" lang="ja" title="' + statsAttr(sm.title) + '">' + escapeHTML(sm.title) + '</div><div class="bar-track"><div class="bar-fill" style="width:' + Math.round(sm.count / maxCount * 100) + '%"></div></div><div class="bar-count">' + sm.count + '</div></div>').join("") +
       '</div></section>';
 
     // Openers & Closers
     const topOpeners = S.songList.slice().filter(x => x.opener > 0).sort((a, b) => b.opener - a.opener || statsCountSort(a, b)).slice(0, 5);
     const topClosers = S.songList.slice().filter(x => x.closer > 0).sort((a, b) => b.closer - a.closer || statsCountSort(a, b)).slice(0, 5);
-    const openerItems = topOpeners.length ? topOpeners.map(x => '<li><span>' + escapeHTML(x.title) + '</span><span class="count">' + x.opener + '</span></li>').join("") : '<li class="stats-empty-note">NO DATA</li>';
-    const closerItems = topClosers.length ? topClosers.map(x => '<li><span>' + escapeHTML(x.title) + '</span><span class="count">' + x.closer + '</span></li>').join("") : '<li class="stats-empty-note">NO DATA</li>';
+    const openerItems = topOpeners.length ? topOpeners.map(x => '<li><span lang="ja">' + escapeHTML(x.title) + '</span><span class="count">' + x.opener + '</span></li>').join("") : '<li class="stats-empty-note">NO DATA</li>';
+    const closerItems = topClosers.length ? topClosers.map(x => '<li><span lang="ja">' + escapeHTML(x.title) + '</span><span class="count">' + x.closer + '</span></li>').join("") : '<li class="stats-empty-note">NO DATA</li>';
     html += '<section class="section"><div class="section-head"><div><div class="kicker">POSITION FREQUENCY</div><h2>Openers &amp; Closers</h2></div></div><div class="split-list">' +
       '<div><h3>[ OPENER ]</h3><ul class="data-list">' + openerItems + '</ul></div>' +
       '<div><h3>[ CLOSER ]</h3><ul class="data-list">' + closerItems + '</ul></div>' +
@@ -706,7 +706,7 @@
 
     let tbody = '<tbody>';
     rows.forEach(song => {
-      tbody += '<tr><td title="' + statsAttr(song.title) + '">' + escapeHTML(song.title) + '</td>';
+      tbody += '<tr><td lang="ja" title="' + statsAttr(song.title) + '">' + escapeHTML(song.title) + '</td>';
       cols.forEach(ls => {
         const entries = ls.entries.filter(e => e.songId === song.songId);
         if (!entries.length) { tbody += '<td></td>'; return; }
@@ -821,9 +821,9 @@
     document.getElementById("statsOnlyACount").textContent = onlyA.length;
     document.getElementById("statsOnlyBCount").textContent = onlyB.length;
     const pad = n => String(n).padStart(2, "0");
-    document.getElementById("statsOnlyA").innerHTML = onlyA.length ? onlyA.map(x => '<li>' + escapeHTML(x.title) + '</li>').join("") : '<li>NO EXCLUSIVE TRACKS</li>';
-    document.getElementById("statsShared").innerHTML = common.length ? common.map(x => '<li><span>' + escapeHTML(x.title) + '</span><small>A:' + pad(x.aPos) + ' / B:' + pad(x.bPos) + '</small></li>').join("") : '<li>NO SHARED TRACKS</li>';
-    document.getElementById("statsOnlyB").innerHTML = onlyB.length ? onlyB.map(x => '<li>' + escapeHTML(x.title) + '</li>').join("") : '<li>NO EXCLUSIVE TRACKS</li>';
+    document.getElementById("statsOnlyA").innerHTML = onlyA.length ? onlyA.map(x => '<li lang="ja">' + escapeHTML(x.title) + '</li>').join("") : '<li>NO EXCLUSIVE TRACKS</li>';
+    document.getElementById("statsShared").innerHTML = common.length ? common.map(x => '<li><span lang="ja">' + escapeHTML(x.title) + '</span><small>A:' + pad(x.aPos) + ' / B:' + pad(x.bPos) + '</small></li>').join("") : '<li>NO SHARED TRACKS</li>';
+    document.getElementById("statsOnlyB").innerHTML = onlyB.length ? onlyB.map(x => '<li lang="ja">' + escapeHTML(x.title) + '</li>').join("") : '<li>NO EXCLUSIVE TRACKS</li>';
   }
 
   // ==================== REPERTOIRE ====================
@@ -906,7 +906,7 @@
         else left = 48;
       }
       const fillStyle = gap === null ? "" : ('left:' + left + '%;width:' + width + '%');
-      html += '<tr><td>' + escapeHTML(s.name_jp) + '</td><td>' + (rs ? escapeHTML(statsStampDisplay(rs, "/")) : "—") + '</td>' +
+      html += '<tr><td lang="ja">' + escapeHTML(s.name_jp) + '</td><td>' + (rs ? escapeHTML(statsStampDisplay(rs, "/")) : "—") + '</td>' +
         '<td>' + (debutStamp ? escapeHTML(statsStampDisplay(debutStamp, "/")) : "—") + '</td>' +
         '<td class="delta ' + cls + '">' + escapeHTML(delta) + '</td>' +
         '<td class="timeline-cell"><div class="time-track"><span class="time-fill" style="' + fillStyle + '"></span></div></td></tr>';
@@ -916,9 +916,9 @@
     // Rarities & Unplayed
     const dormantItems = dormant.length ? dormant.map(sm => {
       const days = statsDayDiff(sm.lastStamp, today);
-      return '<li><span>' + escapeHTML(sm.title) + '<small>LAST · ' + escapeHTML(statsStampDisplay(sm.lastStamp, "/")) + '</small></span><span class="count">' + days + 'd</span></li>';
+      return '<li><span lang="ja">' + escapeHTML(sm.title) + '<small>LAST · ' + escapeHTML(statsStampDisplay(sm.lastStamp, "/")) + '</small></span><span class="count">' + days + 'd</span></li>';
     }).join("") : '<li class="stats-empty-note">NO DORMANT TRACKS</li>';
-    const unplayedItems = unplayed.length ? unplayed.map(s => '<li><span>' + escapeHTML(s.name_jp) + '<small>RELEASE · ' + escapeHTML(statsStampDisplay(parseDateStamp(s.release_date), "/")) + '</small></span></li>').join("") : '<li class="stats-empty-note">NO UNPLAYED TRACKS</li>';
+    const unplayedItems = unplayed.length ? unplayed.map(s => '<li><span lang="ja">' + escapeHTML(s.name_jp) + '<small>RELEASE · ' + escapeHTML(statsStampDisplay(parseDateStamp(s.release_date), "/")) + '</small></span></li>').join("") : '<li class="stats-empty-note">NO UNPLAYED TRACKS</li>';
     html += '<section class="section"><div class="section-head"><div><div class="kicker">RARE &amp; ABSENT</div><h2>Rarities &amp; Unplayed Tracks</h2></div><div class="section-note">左侧固定展示距离最后一次演出最久的 5 首；右侧展示尚未登台的歌曲。</div></div>' +
       '<div class="split-list"><div><h3>[ TOP 5 DORMANT ]</h3><ul class="data-list">' + dormantItems + '</ul></div><div><h3>[ UNPLAYED ]</h3><ul class="data-list">' + unplayedItems + '</ul></div></div></section>';
 
@@ -937,11 +937,21 @@
           const tip = (ls ? (ls.live.name + " · " + statsStampDisplay(ls.stamp, "/")) : "") + (v ? " · 演奏" : " · 未演奏");
           return '<i class="' + c + '" title="' + statsAttr(tip) + '"></i>';
         }).join("");
-        return '<div class="streak-row"><div class="streak-name">' + escapeHTML(st.song.title) + '</div><div class="streak-number">CUR <b>' + st.current + '</b> · MAX <b>' + st.longest + '</b></div><div class="streak-track" ' + trackStyle + '>' + cells + '</div></div>';
+        return '<div class="streak-row"><div class="streak-name" lang="ja">' + escapeHTML(st.song.title) + '</div><div class="streak-number">CUR <b>' + st.current + '</b> · MAX <b>' + st.longest + '</b></div><div class="streak-track" ' + trackStyle + '>' + cells + '</div></div>';
       }).join("") + '</div>';
     }
     html += '<section class="section"><div class="section-head"><div><div class="kicker">CONSECUTIVE APPEARANCES</div><h2>Song Streaks</h2></div><div class="section-note">每格代表一场完整演出。暗红为演奏，亮红为当前连续纪录，空格为缺席。</div></div>' + streakHTML + '</section>';
 
     return html;
   }
+  window.addEventListener('hashchange', () => {
+    let hash;
+    try { hash=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    OverlayManager.dismissForNavigation();
+    if(!hash.startsWith('live='))return;
+    const index=livesData.findIndex(item=>item.hash_id===hash.slice(5));
+    if(index>=0)openDrawer(index);
+  });
 })();
+
+;

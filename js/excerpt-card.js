@@ -108,13 +108,13 @@
     dialog = document.createElement('dialog');
     dialog.className = 'excerpt-dialog';
     dialog.setAttribute('aria-labelledby', 'excerptDialogTitle');
-    dialog.innerHTML = '<header class="excerpt-header"><div><small>WIJIPEDIA / EXCERPT</small><h2 id="excerptDialogTitle">摘录卡片</h2></div><button type="button" data-excerpt="close" aria-label="关闭摘录卡片">×</button></header>' +
+    dialog.innerHTML = '<header class="excerpt-header"><div><small>WIJI PEDIA / EXCERPT</small><h2 id="excerptDialogTitle">摘录卡片</h2></div><button type="button" data-excerpt="close" aria-label="关闭摘录卡片">×</button></header>' +
       '<div class="excerpt-workspace"><section class="excerpt-editor" aria-label="编辑摘录"><label data-excerpt="language-field" hidden>歌词语言模式<select data-excerpt="language"><option value="cn">仅中文</option><option value="jp">仅日文</option><option value="paired">逐句中日对照</option><option value="separate">中日分段</option></select><small>按选中的歌词行整理，内容仍可编辑。</small></label><label>摘录内容<textarea data-excerpt="text" rows="8" maxlength="1800"></textarea></label>' +
       '<label>来源标题<input data-excerpt="title" maxlength="240"></label><label>来源信息<input data-excerpt="people" maxlength="200"></label>' +
       '<label>分享链接（可选）<input data-excerpt="url" type="url" placeholder="填写公开网址，可生成二维码"></label>' +
       '<label class="excerpt-checkbox"><input data-excerpt="qr" type="checkbox"> 显示原文二维码</label><p class="excerpt-hint">保留换行，图片高度随内容调整。手机也可以长按预览保存。</p><p class="excerpt-error" data-excerpt="error" role="status"></p></section>' +
       '<section class="excerpt-preview" aria-label="摘录图片预览"><img data-excerpt="preview" alt="摘录卡片预览" hidden><span data-excerpt="loading">正在生成预览…</span></section></div>' +
-      '<footer class="excerpt-actions"><span data-excerpt="size"></span><button type="button" data-excerpt="save" disabled>保存图片</button></footer>';
+      '<footer class="excerpt-actions"><span data-excerpt="size"></span><button type="button" data-excerpt="keep">加入我的摘录</button><button type="button" data-excerpt="save" disabled>保存图片</button></footer>';
     document.body.appendChild(dialog);
     $('close').addEventListener('click', () => dialog.close());
     global.addEventListener('keydown', event => {
@@ -136,6 +136,10 @@
     });
     $('text').addEventListener('input', trackSeparateBoundary);
     $('save').addEventListener('click', saveImage);
+    $('keep').addEventListener('click',()=>{
+     $('keep').textContent=window.saveExcerpt(draft.url,$('title').value,$('text').value,bookKey);
+     setTimeout(()=>$('keep').textContent='加入我的摘录',1450)
+    });
   }
   function open(metadata) {
     mount();
@@ -267,9 +271,9 @@
       context.scale(2, 2);
       context.fillStyle = '#141416'; context.fillRect(0, 0, 540, height);
       context.strokeStyle = '#49433c'; context.lineWidth = .7; context.strokeRect(24.5, 24.5, 491, height - 49);
-      context.fillStyle = '#9e3e3d'; context.fillRect(44, 52, 28, 2);
+      context.fillStyle = '#d4b48a'; context.fillRect(44, 52, 28, 2);
       context.font = '10px "Space Grotesk", sans-serif'; context.fillStyle = '#b3a48d';
-      context.fillText('WIJIPEDIA / ' + (draft.kind === 'lyrics' ? 'LYRICS' : 'READING NOTES'), 86, 57);
+      context.fillText('WIJI PEDIA / ' + (draft.kind === 'lyrics' ? 'LYRICS' : 'READING NOTES'), 86, 57);
       context.font = '48px Georgia, serif'; context.fillStyle = '#8e7e6355'; context.fillText('“', 42, 114);
       context.font = quoteFont; context.fillStyle = '#e6dfd4';
       quoteLines.forEach((line, index) => {

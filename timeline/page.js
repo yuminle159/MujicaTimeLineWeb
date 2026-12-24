@@ -50,7 +50,7 @@
     }
   })(11);
 
-  const START_TOP = 80;
+  const START_TOP = 9;
 
   const trackL = document.getElementById("trackLeft");
   const trackR = document.getElementById("trackRight");
@@ -83,7 +83,7 @@
     return Number.isFinite(date.getTime()) && date > todayStart();
   }
 
-  const YEAR_LABEL_GAP = 60; // 年份标签与月份刻度的间距（px），可自行调整
+  const YEAR_LABEL_GAP = 43; // 年份标签与月份刻度的间距（px），可自行调整
 
   // 生成月度刻度（统一短轴）+ 年份标签（每年第一个月份上方）
   // 左右轨共用同一个刻度位置，确保年份/月份完全对齐
@@ -101,7 +101,7 @@
       // 新年份：在第一个月份刻度上方插入年份标签（左右各一个）
       if (year !== lastYear) {
         lastYear = year;
-        const yearTop = tickTop - YEAR_LABEL_GAP;
+        const yearTop = tickTop - YEAR_LABEL_GAP+4;
         ['left', 'right'].forEach(side => {
           const yl = document.createElement("div");
           yl.className = "year-label";
@@ -398,7 +398,7 @@
   });
 
   // 相邻日期行及同一天的多条事件之间的固定间距。
-  const MIN_GAP = 10;
+  const MIN_GAP = 17;
 
   // ===== 模态框 =====
   const tlModalOverlay = document.getElementById("tlModalOverlay");
@@ -438,9 +438,9 @@
 
   async function copyDetailLink(button) {
     try {
-      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(location.href);
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(window.location.href);
       else {
-        const input = document.createElement('textarea'); input.value = location.href;
+        const input = document.createElement('textarea'); input.value = window.location.href;
         input.style.cssText = 'position:fixed;opacity:0;width:1px;height:1px';
         tlModalBody.append(input); input.select();
         let copied;
@@ -470,7 +470,7 @@
       const person = people[name];
       const body = description.slice(match.index + match[0].length, matches[index + 1]?.index ?? description.length).trim();
       if (/^点赞[|｜]/.test(match[0])) {
-        html += `<div class="tl-like"><img src="../images/avatars/${person.id}.webp" alt="" width="22" height="22"><span>${name}</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21 3.4 12.5C-2 7 5.4-1 12 5.4 18.6-1 26 7 20.6 12.5Z"/></svg><span class="tl-like-label">已点赞</span>${body ? `<small>${escapeDetail(body).replace(/\n/g, '<br>')}</small>` : ''}</div>`;
+        html += `<div class="tl-like"><img src="${window.bookImage('images/avatars/'+person.id+'.webp')}" alt="" width="22" height="22"><span>${name}</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 21 3.4 12.5C-2 7 5.4-1 12 5.4 18.6-1 26 7 20.6 12.5Z"/></svg><span class="tl-like-label">已点赞</span>${body ? `<small>${escapeDetail(body).replace(/\n/g, '<br>')}</small>` : ''}</div>`;
         return;
       }
       const annotation = body.match(/\n(?:译注[：:]([\s\S]+)|(（原文[：:][^\n]*）))$/);
@@ -478,7 +478,7 @@
       const note = [match[1], match[2].includes('→') ? match[2] : '', '译文'].filter(Boolean).join(' · ');
       const isReply = index > 0 && /^回复[|｜]/.test(match[0]);
       const hasReply = /^回复[|｜]/.test(matches[index + 1]?.[0] || '');
-      html += `<article class="tl-speech${hasReply ? ' has-reply' : ''}${index > 0 && !isReply ? ' thread-start' : ''}"><img class="tl-speech-avatar" src="../images/avatars/${person.id}.webp" alt="${name}" width="36" height="36"><div class="tl-speech-main"><header class="tl-speech-author"><strong>${name}</strong><a href="https://x.com/${person.id}" target="_blank" rel="noopener noreferrer">@${person.id}</a><small>${escapeDetail(note)}${isReply ? ' · 回复' : ''}</small></header><blockquote class="tl-speech-bubble">${escapeDetail(speech).replace(/\n/g, '<br>')}</blockquote>${annotation ? `<p class="tl-translation-note"><span>译注</span>${escapeDetail(annotation[1] || annotation[2]).replace(/\n/g, '<br>')}</p>` : ''}</div></article>`;
+      html += `<article class="tl-speech${hasReply ? ' has-reply' : ''}${index > 0 && !isReply ? ' thread-start' : ''}"><img class="tl-speech-avatar" src="${window.bookImage('images/avatars/'+person.id+'.webp')}" alt="${name}" width="36" height="36"><div class="tl-speech-main"><header class="tl-speech-author"><strong>${name}</strong><a href="https://x.com/${person.id}" target="_blank" rel="noopener noreferrer">@${person.id}</a><small>${escapeDetail(note)}${isReply ? ' · 回复' : ''}</small></header><blockquote class="tl-speech-bubble">${escapeDetail(speech).replace(/\n/g, '<br>')}</blockquote>${annotation ? `<p class="tl-translation-note"><span>译注</span>${escapeDetail(annotation[1] || annotation[2]).replace(/\n/g, '<br>')}</p>` : ''}</div></article>`;
     });
     return html;
   }
@@ -555,7 +555,7 @@
     if (!fromHistory) {
       const state = {...history.state};
       if (!wasOpen) state.timelineDetail = detailHistoryKey;
-      history[wasOpen ? 'replaceState' : 'pushState'](state, '', '#timeline=' + encodeURIComponent(ev.hash_id));
+      window.history[wasOpen ? 'replaceState' : 'pushState'](state, '', '#timeline=' + encodeURIComponent(ev.hash_id));
     }
     document.body.style.overflow = "hidden";
     document.querySelector('.timeline-page').inert = true;
@@ -763,14 +763,14 @@
   }
 
   function closeTimelineModal(fromHistory = false) {
-    if (!fromHistory && history.state?.timelineDetail === detailHistoryKey) { history.back(); return; }
+    if (!fromHistory && window.history.state?.timelineDetail === detailHistoryKey) { window.history.back(); return; }
     tlModalOverlay.classList.remove("open");
     if (document.getElementById('tlLightbox').classList.contains('active')) closeTlLightbox();
     document.body.style.overflow = "";
     document.querySelector('.timeline-page').inert = false;
-    if (!fromHistory && location.hash.startsWith("#timeline=")) {
+    if (!fromHistory && window.location.hash.startsWith("#timeline=")) {
       const state = {...history.state}; delete state.timelineDetail;
-      history.replaceState(state, "", location.pathname + location.search);
+      window.history.replaceState(state, "", window.location.pathname + window.location.search);
     }
     // 停止所有视频
     tlModalBody.querySelectorAll("iframe").forEach(f => { f.src = ""; });
@@ -1201,7 +1201,7 @@
         const bubble = makeCalendarEvent(record, "timeline-calendar-event");
         bubble.style.gridColumn = (first + 1) + " / " + (last + 2);
         bubble.style.setProperty("--event-lane", lane);
-        week.appendChild(bubble);
+        if(matchMedia("(max-width:930px)").matches)bubble.tabIndex=-1;week.appendChild(bubble);
       });
 
       dates.forEach((date, column) => {
@@ -1363,7 +1363,7 @@
       const future = dateKey > todayKey;
       const year = date.getFullYear();
       const monthKey = year + "-" + String(date.getMonth() + 1).padStart(2, "0");
-      if (year !== previousYear) currentTop += YEAR_LABEL_GAP;
+      if(year!==previousYear) currentTop+=YEAR_LABEL_GAP+(previousYear===null?0:30);
       previousYear = year;
       if (hasFuture && !dividerPlaced && (sortReverse ? previousFuture && !future : future)) {
         placeFutureDivider();
@@ -1372,6 +1372,7 @@
       const row = dateRows.get(dateKey);
       row.left.sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index));
       row.right.sort((a, b) => Number(a.dataset.index) - Number(b.dataset.index));
+      if(matchMedia('(max-width:930px)').matches){row.left.push(...row.right);row.right=[]}
       const rowCount = Math.max(row.left.length, row.right.length);
 
       for (let i = 0; i < rowCount; i++) {
@@ -1459,12 +1460,12 @@
   });
 
   function openTimelineFromHash() {
-    if (!location.hash.startsWith("#timeline=")) {
+    if (!window.location.hash.startsWith("#timeline=")) {
       if (tlModalOverlay.classList.contains("open")) closeTimelineModal(true);
       return;
     }
     let id;
-    try { id = decodeURIComponent(location.hash.slice(10)); } catch (_) { return; }
+    try { id = decodeURIComponent(window.location.hash.slice(10)); } catch (_) { return; }
     const index = timelineData.findIndex(event => event.hash_id === id);
     if (index >= 0) openTimelineModal(index, true);
   }

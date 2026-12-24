@@ -1,0 +1,670 @@
+/* Music catalogues. The same two readers also open from Live. */
+.songs-page,.discography-page,.lyrics-atlas-overlay,
+.shared-song-modal-overlay,.shared-discography-modal-overlay {
+  --music-ink: var(--book-bg,#0e1012);
+  --music-panel: var(--book-panel,#141519);
+  --music-wash: rgba(211,181,137,.066);
+  --music-silver: var(--cool,#a6b8ca);
+  --music-edge: var(--line);
+  --music-star: url("data:image/svg+xml,%3Csvg viewBox='0 0 28 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='black' d='M14 0C15 12 15.5 13 28 14C15.5 15 15 16 14 28C13 16 12.5 15 0 14C12.5 13 13 12 14 0Z'/%3E%3Cpath fill='none' stroke='black' stroke-width='.65' d='M9 9L19 19M9 19L19 9'/%3E%3C/svg%3E");
+  --md-surface:var(--music-ink);
+  --md-surface-container:var(--music-panel);
+  --md-primary:var(--gold);
+  --md-primary-hover:var(--paper);
+  --md-on-surface:var(--paper);
+  --md-on-surface-variant:var(--muted);
+  --md-on-surface-muted:var(--muted);
+  --md-outline:var(--line);
+  --md-outline-variant:var(--line);
+  font-family:var(--ui);
+  font-variant-numeric:lining-nums tabular-nums;
+  font-feature-settings:"lnum" 1,"tnum" 1,"onum" 0;
+}
+/* Keep the same accent from filter to sleeve to the shared song reader. */
+.songs-page [data-type="Cover"],
+.songs-page .cover-card.type-cover,
+.shared-song-modal-overlay[data-record="cover"] {
+  --gold:var(--music-silver);
+  --music-wash:color-mix(in srgb,var(--gold) 8%,transparent);
+  --music-edge:color-mix(in srgb,var(--gold) 30%,transparent);
+  --strong-line:color-mix(in srgb,var(--gold) 55%,transparent);
+}
+body[data-book="songs"] .filter-group button.main-tag::before { border-color:var(--gold) }
+body[data-book="songs"] .filter-group button.main-tag.active::before {
+  background:var(--gold);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 42%,transparent)
+}
+.songs-page .new-release-spotlight[data-type="Cover"] .new-release-visual::after { filter:hue-rotate(180deg) }
+.songs-page .toolbar,.discography-page .toolbar {
+  display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;
+  padding:6px 0 18px;gap:8px clamp(17px,1.65vw,30px);
+  margin:0 0 clamp(30px,3vw,48px);border-bottom:1px solid var(--line);
+}
+.songs-page .toolbar .separator { display:none }
+.songs-page .filter-group,.discography-page .filter-group { align-items:center;gap:6px clamp(17px,1.6vw,29px) }
+.songs-page .toolbar .search-box,.discography-page .toolbar .search-box { min-width:164px;max-width:320px;flex:1 1 168px }
+.songs-page .result-count,.discography-page .result-count { margin-left:auto;font:12px/1.5 var(--ui);white-space:nowrap;color:var(--muted);letter-spacing:.05em }
+.songs-page .lyrics-atlas-trigger,.songs-page .sort-btn {
+  position:relative;margin:0;padding:0;min-height:44px;background:none;border:none;border-radius:0;
+  color:var(--gold);font:14px/1.4 var(--zh);letter-spacing:.08em;
+}
+.songs-page .lyrics-atlas-trigger { display:flex;align-items:center;font:22px/1.2 var(--italic);letter-spacing:.01em }
+.songs-page .lyrics-atlas-trigger::before,.shared-song-section-head h3::before {
+  content:"";display:inline-block;width:16px;height:16px;flex:none;
+  border:0;box-shadow:none;transform:none;background:currentColor;
+  -webkit-mask:var(--music-star) center / contain no-repeat;
+  mask:var(--music-star) center / contain no-repeat;
+}
+.songs-page .lyrics-atlas-trigger::before { margin-right:9px }
+.songs-page .lyrics-atlas-trigger:hover,.songs-page .sort-btn:hover {
+  background:none;color:var(--paper);text-shadow:0 0 12px var(--music-edge)
+}
+.songs-page .sort-btn { font:13px/1.3 var(--ui);color:var(--muted);letter-spacing:.04em }
+.songs-page .sort-btn::before {
+  content:"";display:inline-block;vertical-align:middle;width:16px;height:13px;
+  background:linear-gradient(currentColor,currentColor) left top/100% 1px,
+             linear-gradient(currentColor,currentColor) left center/72% 1px,
+             linear-gradient(currentColor,currentColor) left bottom/42% 1px;
+  background-repeat:no-repeat
+}
+#songsPageTopBtn { border:1px solid var(--line);border-radius:0;background:rgba(14,16,18,.95);color:var(--gold);font:16px/1.25 var(--italic);letter-spacing:.04em }
+#songsPageTopBtn:hover { color:var(--paper);box-shadow:none;border-color:var(--gold) }
+.songs-page .no-results,.discography-page .no-results { padding:4em 0;color:var(--muted);font:16px/1.6 var(--zh) }
+
+/* The native spotlight keeps the same 14-day window, rotation and click target. */
+/* A single slim band separates the selected issue from the chapter title.
+   The jacket is never enlarged to cover the band. The record is drawn in CSS. */
+.songs-page .new-release-spotlight {
+  --jacket:clamp(114px,10.6vw,154px);
+  margin:6px 0 clamp(17px,1.8vw,30px);
+  border-block:1px solid var(--strong-line);
+  background:linear-gradient(100deg,var(--music-wash),rgba(210,185,145,.02) 46%,transparent);
+}
+.songs-page .new-release-card,.songs-page .new-release-card:hover {
+  min-height:0;padding:clamp(18px,1.65vw,27px) clamp(20px,2.5vw,44px);
+  align-items:center;grid-template-columns:calc(var(--jacket)*1.4) minmax(0,1fr) auto;
+  gap:clamp(22px,3vw,55px);
+  border:0;background:none;border-radius:0;box-shadow:none;transform:none
+}
+.songs-page .new-release-card::before,.songs-page .new-release-card::after { display:none }
+.songs-page .new-release-visual {
+  position:relative;z-index:0;inset:auto;width:var(--jacket);height:var(--jacket);
+  display:block;overflow:visible;-webkit-mask:none;mask:none;
+}
+.songs-page .new-release-visual::after {
+  content:"";position:absolute;inset:1.5%;border-radius:50%;z-index:-1;
+  transform:translateX(38%);transition:transform .68s var(--ease);
+  background:
+    radial-gradient(circle closest-side,#151518 5%,#ad8b62 6%,#8c714f 30%,#362f29 31%,transparent 32% 90%,#131416 91% 97%,#6a5b49 98%,#131416 100%),
+    repeating-radial-gradient(circle closest-side,transparent 0 1px,rgba(9,10,12,.48) 1.5px 2px),
+    conic-gradient(from -20deg,#141416,#3e3930 12%,#141416 22%,#1b1b1d 31%,#746958 38%,#1c1c1f 46%,#0c0d0f 55%,#34302d 72%,#131416 94%);
+  box-shadow:0 4px 9px #0009,0 0 0 .6px #b09a7140
+}
+.songs-page .new-release-card:is(:hover,:focus-visible) .new-release-visual::after {
+  transform:translateX(45%) rotate(-12deg)
+}
+.songs-page .release-jacket {
+  display:block;position:relative;width:100%;height:100%;
+  background:radial-gradient(closest-side,var(--music-wash),transparent),var(--music-panel);
+  box-shadow:0 0 0 1px var(--line),4px 5px 14px #000a
+}
+.songs-page .release-jacket:empty::before {
+  content:"";display:block;position:absolute;inset:28%;background:var(--gold);
+  -webkit-mask:var(--music-star) center / contain no-repeat;mask:var(--music-star) center / contain no-repeat
+}
+.songs-page .new-release-visual img,.songs-page .new-release-card:hover .new-release-visual img {
+  width:100%;height:100%;object-fit:contain;transform:none;filter:none
+}
+.songs-page .new-release-content { min-width:0;max-width:100% }
+.songs-page .new-release-kicker,.songs-page .new-release-pager {
+  font:12px/1.45 var(--ui);color:var(--gold);letter-spacing:.16em
+}
+.songs-page .new-release-pager { bottom:10px;right:14px;font:11px/1.45 var(--figures) }
+.songs-page .new-release-kicker { gap:14px;flex-wrap:wrap;row-gap:3px }
+.songs-page .new-release-kicker time { color:var(--muted);font:13px/1.45 var(--figures);letter-spacing:.05em }
+.songs-page .new-release-kicker i {
+  width:14px;height:14px;animation:none;box-shadow:none;background:var(--gold);
+  -webkit-mask:var(--music-star) center / contain no-repeat;mask:var(--music-star) center / contain no-repeat;
+}
+.songs-page .new-release-title {
+  color:var(--paper);font:clamp(36px,3.5vw,53px)/1.08 var(--display);letter-spacing:-.018em;margin-top:9px;
+  text-shadow:none;max-width:100%;overflow-wrap:anywhere
+}
+.songs-page .new-release-subtitle {
+  font:14px/1.55 var(--zh);letter-spacing:.04em;color:var(--muted);margin-top:10px;max-width:100%;overflow-wrap:anywhere
+}
+.songs-page .new-release-subtitle bdi { display:inline-block;max-width:100% }
+.songs-page .new-release-open,.songs-page .new-release-card:hover .new-release-open {
+  margin:0;gap:14px;white-space:nowrap;font:15px/1.6 var(--zh);letter-spacing:.12em;color:var(--gold);
+}
+.songs-page .new-release-open svg { transition:transform .45s var(--ease) }
+.songs-page .new-release-card:is(:hover,:focus-visible) .new-release-open { color:var(--paper) }
+.songs-page .new-release-card:is(:hover,:focus-visible) .new-release-open svg { transform:translateX(5px) }
+@media(max-width:768px) {
+  .songs-page .new-release-spotlight { --jacket:clamp(80px,23vw,120px) }
+  .songs-page .new-release-card,.songs-page .new-release-card:hover {
+    padding:20px 2.8vw;grid-template-columns:calc(var(--jacket)*1.25) minmax(0,1fr);gap:8px 4vw
+  }
+  .songs-page .new-release-visual { grid-row:1 / span 2 }
+  .songs-page .new-release-visual::after { transform:translateX(24%) }
+  .songs-page .new-release-card:is(:hover,:focus-visible) .new-release-visual::after { transform:translateX(30%) rotate(-10deg) }
+  .songs-page .new-release-content { align-self:end }
+  .songs-page .new-release-title { font-size:clamp(29px,6.2vw,38px);margin-top:6px }
+  .songs-page .new-release-subtitle { font-size:12px;letter-spacing:0;margin-top:5px }
+  .songs-page .new-release-open,.songs-page .new-release-card:hover .new-release-open {
+    align-self:start;grid-column:2;gap:8px;font-size:12px
+  }
+  .songs-page .new-release-open svg { width:21px }
+  .songs-page .new-release-kicker { font-size:10px;letter-spacing:.08em;column-gap:6px }
+  .songs-page .new-release-kicker i { width:10px;height:10px }
+  .songs-page .new-release-kicker time { font-size:11px }
+  .songs-page .new-release-pager { bottom:6px;right:auto;left:2.8vw;font-size:10px }
+}
+@media(max-width:370px) {
+  .songs-page .new-release-kicker i { display:none }
+  .songs-page .new-release-title { font-size:clamp(23px,7vw,26px) }
+  .songs-page .new-release-kicker { flex-direction:column;align-items:flex-start }
+}
+@media(prefers-reduced-motion:reduce) {
+  .songs-page .new-release-card,.songs-page .new-release-spotlight .new-release-card *::after,
+  .songs-page .new-release-open svg { animation:none!important;transition:none!important }
+}
+
+/* Albums by year. */
+.songs-page .album-section { padding:0;margin-bottom:clamp(45px,5.3vw,92px) }
+.songs-page .album-divider { padding:0;margin:0 0 clamp(19px,2vw,34px);gap:20px }
+.songs-page .album-divider .album-name,.discography-page .year-divider {
+  color:var(--paper);font:clamp(38px,3.7vw,58px)/1 var(--display);letter-spacing:-.022em;
+  font-feature-settings:"lnum" 1,"onum" 0
+}
+.songs-page .album-divider::after { background:linear-gradient(90deg,var(--music-edge),transparent) }
+.songs-page .album-year { display:block;padding:0;margin-top:.5em;border:none }
+.songs-page .album-year>span { display:none }
+.songs-page .album-year strong { font:13px/1.3 var(--ui);letter-spacing:.09em;color:var(--gold) }
+.songs-page .cover-grid { grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(29px,3vw,46px) clamp(17px,2.25vw,38px);align-items:stretch }
+.songs-page .cover-card {
+  --record-accent:var(--gold);border-radius:0;
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;min-width:0;
+}
+.songs-page .cover-card.type-other { --gold:var(--muted) }
+.songs-page .record-sleeve,.shared-song-sleeve { padding:0 5px 5px 0 }
+.songs-page .record-sleeve { width:100%;flex:none }
+.songs-page .record-back,.shared-song-sleeve::before {
+  top:5px;left:5px;bottom:0;right:0;border:1px solid var(--music-edge);border-radius:0;
+  box-shadow:0 5px 12px #0003;
+  background:linear-gradient(132deg,transparent 80%,var(--music-wash)),var(--music-panel)
+}
+.songs-page .record-back::after { display:none }
+.songs-page .record-face,.shared-song-face {
+  position:relative;padding:0;border:1px solid var(--music-edge);border-radius:0;
+  background:var(--music-panel);box-shadow:none;overflow:hidden;aspect-ratio:auto
+}
+.songs-page .record-face::before,.shared-song-face::before,
+.shared-discography-cover-viewport::before,.discography-page .cover-stack-card::before {
+  content:"";display:block;width:100%;padding-top:100%
+}
+.songs-page .record-face img,.shared-song-face .shared-song-cover,
+.shared-discography-detail-cover .shared-discography-cover-viewport img,.discography-page .cover-stack-card img {
+  display:block;position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;
+  object-fit:contain;background:var(--music-ink)
+}
+.songs-page .record-face img { filter:saturate(.88) }
+.songs-page .cover-overlay { left:0;top:0;bottom:0;right:0;padding:10px;background:rgba(8,10,14,.4) }
+.songs-page .cover-hover-title { font:clamp(15px,1.4vw,21px)/1.25 var(--display);letter-spacing:.008em;color:var(--paper) }
+.songs-page .cover-hover-subtitle { color:var(--muted);font:12px/1.3 var(--ui) }
+.songs-page .cover-info-icon { color:var(--record-accent);filter:drop-shadow(0 0 6px var(--music-edge)) }
+/* songs/style.css defines the sleeve motion, ring rotation and reduced-motion defaults. */
+.songs-page .cover-info-icon .hexagram-ring { animation-play-state:paused }
+.songs-page .cover-card:is(:hover,:focus-visible) .hexagram-ring { animation-play-state:running }
+.songs-page .cover-card:hover .record-back { border-color:var(--record-accent) }
+.songs-page .cover-card:is(:hover,:focus-visible) .record-face {
+  border-color:var(--record-accent);box-shadow:0 10px 24px #0009,0 0 18px var(--music-wash)
+}
+.songs-page .cover-card:is(:hover,:focus-visible) .song-open-arrow { color:var(--record-accent) }
+.songs-page .song-caption {
+  flex:1 auto;display:flex;flex-direction:column;align-items:flex-start;
+  position:relative;padding:15px 0 0;width:100%;min-width:0
+}
+.songs-page .cover-song-name {
+  order:1;display:block;max-width:100%;min-height:0;overflow:visible;
+  font:clamp(16px,1.37vw,23px)/1.33 var(--display);letter-spacing:.01em;color:var(--paper);word-break:normal;text-wrap:pretty
+}
+.songs-page .cover-song-name-cn {
+  order:2;display:block;min-height:0;max-width:100%;margin:5px 0 13px;overflow:visible;overflow-wrap:anywhere;
+  color:var(--muted);font:13px/1.42 var(--ui);letter-spacing:.005em
+}
+.songs-page .song-card-meta { order:3;margin:auto 0 0;padding-top:10px;width:100%;border-top:1px solid var(--line);justify-content:flex-start;min-height:28px }
+.songs-page .song-kind { font:12px/18px var(--zh);letter-spacing:.07em;white-space:nowrap }
+.songs-page .song-kind::before { display:none }
+.songs-page .song-open-arrow { color:var(--record-accent);font:14px/18px var(--ui);opacity:.75 }
+.songs-page .song-release-date {
+  position:absolute;bottom:0;right:0;margin:0;color:var(--muted);
+  font:12px/18px var(--ui);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.05em
+}
+.songs-page .cover-new-badge,.songs-page .cover-countdown-badge {
+  top:0;left:0;margin:0;border:0;background:rgba(14,16,18,.9);color:var(--gold);
+  font:11px/1.5 var(--ui);border-radius:0;letter-spacing:.1em;box-shadow:none
+}
+.songs-page .cover-card.is-upcoming .record-back { border-color:var(--music-edge) }
+.songs-page .cover-card.is-upcoming .song-release-date { color:var(--gold) }
+.songs-page .cover-card:focus-visible,.songs-page .new-release-card:focus-visible,
+.discography-page .release-row:focus-visible,#songsPageTopBtn:focus-visible {
+  outline:1px solid var(--gold);outline-offset:5px
+}
+
+/* Discography. One row per release, keeping the offset editions and weekly chart together. */
+.discography-page .archive { padding:0 0 72px;width:100%;max-width:none }
+.discography-page .year-section { grid-template-columns:clamp(92px,9.9vw,158px) minmax(0,1fr);gap:clamp(18px,2.1vw,36px) }
+.discography-page .year-section+.year-section { margin-top:clamp(52px,5vw,84px) }
+.discography-page .year-divider { font-size:clamp(37px,3.3vw,52px);padding-top:.4em }
+.discography-page .year-divider::after {
+  top:2em;bottom:0;left:.13em;
+  background:linear-gradient(var(--gold),var(--line) 110px,transparent)
+}
+.discography-page .release-grid { gap:0 }
+.discography-page .release-row,.discography-page .release-row.is-coming-soon,.discography-page .release-row.is-release-today {
+  width:100%;grid-template-columns:clamp(150px,14.6vw,228px) minmax(0,1fr) clamp(176px,18vw,254px);
+  color:var(--paper);background:none;box-shadow:none;transform:none;
+  padding:clamp(22px,2.4vw,38px) 0;min-height:0;border:0;border-top:1px solid var(--line);overflow:visible
+}
+.discography-page .release-row:hover,.discography-page .release-row.is-coming-soon:hover,.discography-page .release-row.is-release-today:hover,
+.discography-page .release-row.is-coming-soon:focus-visible,.discography-page .release-row.is-release-today:focus-visible {
+  box-shadow:none;transform:none;border-color:var(--gold);background:linear-gradient(90deg,transparent,var(--music-wash) 50%,transparent)
+}
+.discography-page .release-row::after,.discography-page .row-aside::before { display:none }
+.discography-page .row-cover {
+  align-self:start;min-height:0;background:none;overflow:visible;min-width:0;
+  padding-bottom:83%;position:relative
+}
+.discography-page .cover-stack-card {
+  left:0;top:4%;width:79%;aspect-ratio:auto;transform:translate(calc(10% * var(--i)),calc(-2.35% * var(--i)));
+  border:1px solid var(--music-edge);background:var(--music-ink);box-shadow:3px 0 12px #0009
+}
+.discography-page .release-row:hover .cover-stack-card { transform:translate(calc(12.3% * var(--i)),calc(-3.3% * var(--i))) }
+.discography-page .cover-count {
+  right:0;bottom:0;border:none;background:var(--music-ink);color:var(--gold);
+  font:10px/1.25 var(--ui);letter-spacing:.08em;padding:6px 8px
+}
+.discography-page .row-main { padding:0 clamp(16px,2.8vw,42px);overflow:visible }
+.discography-page .row-type { color:var(--gold);font:12px/1.35 var(--ui);letter-spacing:.16em }
+.discography-page .row-main h2 {
+  font:clamp(23px,2.3vw,36px)/1.24 var(--display);letter-spacing:0;
+  margin:12px 0 7px;word-break:normal;overflow-wrap:anywhere;text-wrap:pretty
+}
+.discography-page .row-main p { margin:0 0 14px;color:var(--muted);font:13px/1.56 var(--ui);word-break:normal;overflow-wrap:anywhere }
+.discography-page .row-date,.discography-page .release-row.is-coming-soon:hover .row-date {
+  color:var(--paper);font:13px/1.55 var(--ui);letter-spacing:.07em
+}
+.discography-page .release-tags { gap:5px 0;margin-top:8px }
+.discography-page .release-tags span {
+  font:11px/1.45 var(--ui);color:var(--muted);letter-spacing:.08em;padding:0;border:none
+}
+.discography-page .release-tags span+span::before { content:"/";color:var(--gold);margin:0 .85em }
+.discography-page .row-aside { min-width:0;padding:0 0 0 clamp(14px,1.9vw,32px);border-left:1px solid var(--line);gap:10px }
+.discography-page .catalog { color:var(--muted);font:12px/1.65 var(--ui);letter-spacing:.025em;overflow-wrap:anywhere }
+.discography-page .chart-rank { color:var(--paper);font:21px/1.2 var(--ui);letter-spacing:.025em;overflow-wrap:anywhere }
+.discography-page .chart-rank small,.discography-page .open-mark {
+  color:var(--gold);font:11px/1.45 var(--ui);letter-spacing:.11em
+}
+.discography-page .chart-summary { white-space:normal }
+.discography-page .chart-sales.is-no-data { color:var(--muted);font-size:.78em }
+.discography-page .coming-ribbon,.discography-page .today-ribbon {
+  top:0;left:0;right:auto;transform:none;width:auto;text-align:left;
+  padding:5px 10px;font:11px/1.4 var(--ui);letter-spacing:.1em;
+  color:var(--gold);background:var(--music-ink);box-shadow:none
+}
+.discography-page .coming-prompt,.discography-page .today-prompt {
+  background:var(--music-panel);border-color:var(--line);padding:13px;box-shadow:0 8px 20px #0006
+}
+.discography-page .coming-prompt strong,.discography-page .today-prompt strong { color:var(--gold);font:11px/1.5 var(--ui) }
+.discography-page .coming-prompt span,.discography-page .today-prompt span { font:12px/1.5 var(--ui);color:var(--paper) }
+
+/* Shared readers. Retain the folio's two scroll panes and lower page turns. */
+.shared-song-modal-overlay,.shared-discography-modal-overlay,.lyrics-atlas-overlay {
+  top:0;right:0;bottom:0;left:0;background:rgba(5,7,10,.81);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
+}
+.shared-song-modal-overlay,.shared-song-modal-overlay[data-record] {
+  --record-accent:var(--gold);--record-edge:var(--music-edge);
+  --record-wash:var(--music-wash);--md-radius-lg:0;--song-action-radius:0
+}
+.shared-song-modal-overlay[data-record=other] { --gold:var(--muted) }
+.shared-song-modal {
+  --binding-light:var(--gold);color:var(--paper);max-width:1090px;
+  background:var(--music-ink);box-shadow:0 22px 76px #0009,0 3px var(--music-panel)
+}
+.shared-song-binding {
+  top:0;left:0;bottom:0;right:0;box-shadow:none
+}
+.shared-song-binding::before { top:8px;left:8px;bottom:8px;right:8px;border-image:none;border-color:var(--music-edge) }
+.shared-song-binding>svg { width:48px;opacity:.72;filter:none }
+.shared-song-modal-overlay.open .shared-song-binding::after { display:none }
+.shared-song-spine { top:20px;bottom:20px;left:var(--spine-x);width:1px;background:linear-gradient(transparent,var(--music-edge) 17%,var(--music-edge) 83%,transparent) }
+.shared-song-spine::before { display:none }
+.shared-song-turn span { background:var(--music-ink);font:13px/1.6 var(--zh);color:var(--paper);border-radius:0 }
+.shared-song-turn::after { background:linear-gradient(135deg,#52493d 12%,#26221e 43%,var(--gold) 53%) }
+.shared-song-modal .shared-song-modal-close,.shared-discography-close,.lyrics-atlas-close {
+  color:var(--gold);font:26px/1 var(--display);width:40px;height:40px;flex:none;cursor:pointer
+}
+.shared-song-modal .shared-song-modal-close { font:24px/1 Arial,sans-serif }
+.shared-song-modal .shared-song-modal-close:hover,.shared-discography-close:hover,.lyrics-atlas-close:hover { color:var(--paper) }
+.shared-song-modal-left { background:linear-gradient(150deg,var(--record-wash),transparent 65%) }
+.shared-song-title { color:var(--paper);font:30px/1.26 var(--display);letter-spacing:.01em;text-wrap:balance }
+.shared-song-title-cn { color:var(--muted);font:14px/1.5 var(--ui) }
+.shared-song-type { font:18px/1.3 var(--italic);text-transform:none;letter-spacing:.03em }
+.shared-song-meta { font:13px/1.7 var(--ui);overflow-wrap:anywhere }
+.shared-song-meta [lang="ja"],.new-release-subtitle bdi[lang="ja"] { font-family:var(--ui) }
+.shared-song-meta>div:not(.shared-song-appearances) { display:grid;grid-template-columns:6.2em minmax(0,1fr);padding:.27em 0 }
+.shared-song-meta-label { color:var(--muted);font-weight:400;letter-spacing:.015em }
+.shared-song-cd { font:13px/1.5 var(--ui);padding:6px 0;overflow-wrap:anywhere }
+.shared-song-cd i { background:radial-gradient(circle at 35% 30%,var(--music-edge),transparent 55%);border:1px solid var(--music-edge) }
+.shared-song-cd i::after { border:1px solid var(--gold);top:5px;bottom:5px;left:5px;right:5px }
+.shared-song-cd.is-link { color:var(--gold) }
+.shared-song-cd.is-link:hover,.shared-song-meta a:hover { color:var(--paper) }
+.shared-song-section-head { flex-wrap:wrap;gap:8px 14px;padding-bottom:9px;margin-bottom:14px }
+.shared-song-section-head h3 { font:27px/1.18 var(--display);color:var(--paper);letter-spacing:.01em;gap:0 }
+.shared-song-section-head h3::before { margin-right:10px;color:var(--gold) }
+.shared-song-comment-head > .shared-song-comment-tabs {
+  padding-right:24px;scroll-padding-right:24px;
+  -webkit-mask-image:linear-gradient(90deg,black calc(100% - 22px),transparent);
+  mask-image:linear-gradient(90deg,black calc(100% - 22px),transparent)
+}
+.shared-song-comment-head .shared-song-comment-tab {
+  color:var(--muted);background:none;border-width:0 0 1px;border-radius:0;
+  font:14px/1.45 var(--zh);padding:9px 10px
+}
+.shared-song-comment-head .shared-song-comment-tab.active { color:var(--gold);border-bottom-color:var(--gold) }
+.shared-song-comment-head .shared-song-comment-tab:hover { color:var(--paper) }
+.shared-song-comment-text {
+  padding:4px 8px 4px 18px;border-left:1px solid var(--music-edge);background:none;border-radius:0;
+  font:15px/1.95 var(--zh);letter-spacing:.025em;color:var(--paper);overflow-wrap:anywhere
+}
+.shared-song-comment-entry+.shared-song-comment-entry { border-top-color:var(--music-edge) }
+.shared-song-comment-date,.shared-song-source a,.shared-song-source button,.shared-song-source.is-text { font:12px/1.5 var(--ui);letter-spacing:.025em }
+.shared-song-source a:hover,.shared-song-source button:hover { color:var(--paper) }
+.shared-song-section-head .shared-song-lyrics-actions { min-width:0;max-width:100%;flex-wrap:wrap }
+.shared-song-lyrics-actions button,.shared-song-mode-button {
+  padding:7px 11px;min-height:35px;
+  font:13px/1.2 var(--ui);border:1px solid var(--music-edge);color:var(--muted)
+}
+.shared-song-lyrics-actions button:hover,.shared-song-lyrics-actions button[aria-pressed=true] {
+  color:var(--gold);background:var(--record-wash);border-color:var(--record-accent)
+}
+.shared-song-lyrics-actions [data-song-action="copy"] {
+  min-width:98px;display:inline-flex;justify-content:center;gap:7px;align-items:center;
+  padding:6px 9px;white-space:nowrap
+}
+.shared-song-lyrics-actions .copy-folio { flex:none;color:var(--gold);width:19px;height:19px }
+.shared-song-lyrics-actions .copy-folio .folio-tick,.shared-song-lyrics-actions .is-copied .folio-star { display:none }
+.shared-song-lyrics-actions .is-copied .folio-tick { display:inline }
+.shared-song-lyrics-actions [data-song-action="copy"].is-copied { color:var(--gold);border-color:var(--strong-line) }
+.shared-song-lyrics-row { grid-template-columns:repeat(2,minmax(0,1fr));align-items:baseline;gap:22px;padding:5px 0 }
+.shared-song-lyrics-row span { color:var(--paper);font:15px/1.8 var(--zh);letter-spacing:.02em;overflow-wrap:anywhere }
+.shared-song-lyrics-row span+span { color:var(--muted);font-size:14px }
+.shared-song-lyrics-row:hover span { color:var(--gold) }
+.shared-song-live-list { background-size:8px 100%;margin-left:0 }
+.shared-song-live-node { padding-left:9px;overflow-wrap:anywhere }
+.shared-song-live-node::before { border-radius:0;border-width:1px;transform:rotate(45deg);background:var(--music-ink);width:6px;height:6px;left:-17px }
+.shared-song-live-node time,.shared-song-live-node small { font:12px/1.5 var(--ui);color:var(--muted);letter-spacing:.03em }
+.shared-song-live-node a,.shared-song-live-node span { font:15px/1.5 var(--zh);color:var(--paper);margin:4px 0 }
+.shared-song-live-node.has-video a:hover { color:var(--paper);text-decoration:underline;text-underline-offset:.22em }
+
+/* Editions, associated media, track links, and comparison. */
+.shared-discography-modal-overlay {
+  --disc-surface:var(--music-ink);--disc-panel:var(--music-panel);
+  --disc-text:var(--paper);--disc-muted:var(--muted);--disc-dim:var(--muted);
+  --disc-primary:var(--gold);--disc-line:var(--music-edge)
+}
+.shared-discography-modal,.lyrics-atlas-panel {
+  border:1px solid var(--music-edge);border-radius:0;
+  background:var(--music-ink);color:var(--paper);
+  scrollbar-color:var(--music-edge) transparent;overscroll-behavior:contain
+}
+.shared-discography-modal::-webkit-scrollbar-thumb { background:var(--music-edge) }
+.shared-discography-modal::-webkit-scrollbar-thumb:hover { background:var(--gold) }
+.shared-discography-cover-viewport { aspect-ratio:auto;box-shadow:4px 4px var(--music-panel),5px 5px var(--music-edge) }
+.shared-discography-cover-controls { height:46px;padding-top:6px }
+.shared-discography-cover-nav { width:40px;height:38px }
+.shared-discography-detail-summary { min-width:0;overflow-wrap:anywhere }
+.shared-discography-detail-summary h2 { font:clamp(27px,3.4vw,47px)/1.17 var(--display);text-wrap:pretty }
+.shared-discography-detail-title { font:14px/1.6 var(--ui) }
+.shared-discography-detail-description { font:15px/1.95 var(--zh);color:var(--paper);letter-spacing:.02em }
+.shared-discography-detail-date { font:13px/1.6 var(--ui);letter-spacing:.07em }
+.shared-discography-detail-type,.shared-discography-section-heading span { font:11px/1.55 var(--ui);letter-spacing:.15em }
+.shared-discography-section-heading h3 { font:30px/1.18 var(--display);letter-spacing:.005em }
+.shared-discography-metadata { grid-template-columns:repeat(auto-fit,minmax(110px,1fr)) }
+.shared-discography-metadata dt,.shared-discography-edition-meta dt,.shared-discography-edition-tab small,.shared-discography-edition-tab em,
+.shared-discography-disc-length,.shared-discography-chart-grid span,.shared-discography-chart-source,.shared-discography-bonus-id span {
+  font:11px/1.5 var(--ui);letter-spacing:.075em
+}
+.shared-discography-metadata dd,.shared-discography-edition-meta dd { font:13px/1.5 var(--ui);overflow-wrap:anywhere;color:var(--paper) }
+.shared-discography-edition-tab { color:var(--muted);background:none;padding:10px;min-width:0;overflow-wrap:anywhere }
+.shared-discography-edition-tab span { font:14px/1.5 var(--zh);min-width:0 }
+.shared-discography-edition-tab:hover,.shared-discography-edition-tab.active { color:var(--paper);background:var(--music-wash);border-color:var(--gold) }
+.shared-discography-edition-tab.active em { color:var(--gold) }
+.shared-discography-bonus-list li { color:var(--muted);font:14px/1.7 var(--ui);overflow-wrap:anywhere }
+.shared-discography-matrix-scroll { scrollbar-width:thin;scrollbar-color:var(--gold) transparent }
+.shared-discography-edition-matrix td,.shared-discography-edition-matrix th {
+  font:12px/1.55 var(--ui);padding:13px 10px;letter-spacing:.025em;overflow-wrap:anywhere
+}
+.shared-discography-edition-matrix th { background:var(--music-panel) }
+.shared-discography-edition-matrix .yes { color:var(--gold);font-size:10px }
+.shared-discography-edition-matrix .no { color:var(--muted) }
+.shared-discography-edition-matrix .selected { background:var(--music-wash);color:var(--gold) }
+.shared-discography-edition-matrix th:first-child,.shared-discography-edition-matrix td:first-child {
+  position:sticky;left:0;background:var(--music-panel);box-shadow:1px 0 var(--music-edge)
+}
+.shared-discography-disc-panel,.shared-discography-bonus-content-card,.shared-discography-bonus-panel,.shared-discography-chart-panel {
+  min-width:0;background:transparent;overflow-wrap:anywhere
+}
+.shared-discography-disc-panel header { color:var(--gold);font:14px/1.4 var(--ui);letter-spacing:.05em;gap:10px;background:var(--music-wash) }
+.shared-discography-disc-panel header span { color:var(--muted);font:12px/1.5 var(--ui);letter-spacing:.055em }
+.shared-discography-disc-panel li { font:15px/1.55 var(--zh);grid-template-columns:26px minmax(0,1fr) auto }
+.shared-discography-disc-panel b,.shared-discography-disc-panel em,.shared-discography-bonus-track b { font:12px/1.55 var(--ui) }
+.shared-discography-disc-panel small,.shared-discography-bonus-track small { font:12px/1.55 var(--ui) }
+.shared-discography-content-link { color:var(--paper);overflow-wrap:anywhere }
+.shared-discography-content-link:hover { color:var(--gold) }
+.shared-discography-disc-length strong { font:13px/1.5 var(--ui) }
+.shared-discography-bottom-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.shared-discography-bottom-grid h4 { font:21px/1.2 var(--display);letter-spacing:.015em;color:var(--paper) }
+.shared-discography-chart-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.shared-discography-chart-grid div { padding:12px 6px;background:var(--music-ink) }
+.shared-discography-chart-grid b { color:var(--gold);font:21px/1.3 var(--ui) }
+.shared-discography-bonus-track { color:var(--paper);font:14px/1.6 var(--zh) }
+.shared-discography-bonus-id strong,.shared-discography-bonus-track strong { font:13px/1.5 var(--ui);color:var(--gold) }
+.shared-discography-bonus-track-name { color:var(--paper) }
+.songs-page .cover-placeholder,.songs-page .new-release-visual-placeholder,.discography-page .cover-fallback,
+.shared-song-face .shared-song-cover-unknown,.shared-discography-cover-fallback {
+  top:0;right:0;bottom:0;left:0;display:flex;background:radial-gradient(closest-side,var(--music-wash),transparent),var(--music-panel);
+  color:var(--muted);font-family:var(--ui)
+}
+.songs-page .cover-placeholder::before,.songs-page .cover-placeholder::after,.discography-page .cover-fallback::after,
+.shared-song-cover-unknown::after,.shared-discography-cover-fallback::after { border-color:var(--music-edge);border-radius:50% }
+.songs-page .cover-placeholder i,.discography-page .cover-fallback i,.shared-song-cover-unknown i,.shared-discography-cover-fallback i { background:var(--gold);box-shadow:none }
+.songs-page .cover-placeholder strong,.discography-page .cover-fallback strong,.shared-song-cover-unknown strong,.shared-discography-cover-fallback strong {
+  color:var(--paper);font:18px/1.25 var(--display)
+}
+.songs-page .cover-placeholder small,.discography-page .cover-fallback small,.shared-song-cover-unknown small,.shared-discography-cover-fallback small { color:var(--muted);font-size:11px }
+
+/* The word placement engine measures its own type. Preserve these metrics. */
+.lyrics-atlas-overlay { grid-template-columns:minmax(0,1fr) }
+.lyrics-atlas-panel { width:100%;max-width:1160px;min-width:0 }
+.lyrics-atlas-file { display:none }
+.lyrics-atlas-header h2 { font:clamp(34px,3.4vw,50px)/1.12 var(--display);margin:0 0 .22em;color:var(--paper);letter-spacing:0 }
+.lyrics-atlas-header p,.lyrics-atlas-count,.lyrics-atlas-scope,.lyrics-atlas-detail-label,.lyrics-atlas-detail-meta,
+.lyrics-atlas-kicker,.lyrics-atlas-detail-empty span,.lyrics-atlas-source-pagination,.lyrics-atlas-empty {
+  color:var(--muted);font:11px/1.5 var(--ui);letter-spacing:.085em;white-space:normal
+}
+.lyrics-atlas-tabs { gap:0 }
+.lyrics-atlas-tabs button { font:15px/1.3 var(--zh);margin-right:20px;color:var(--muted) }
+.lyrics-atlas-tabs button.active,.lyrics-atlas-kicker,.lyrics-atlas-detail-meta,.lyrics-atlas-detail-empty span { color:var(--gold) }
+.lyrics-atlas-tabs button::after { height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent) }
+.lyrics-atlas-field-head { flex-wrap:wrap;gap:6px 14px }
+.lyrics-atlas-field { background:radial-gradient(ellipse at 50% 60%,#22253470,transparent 74%) }
+.lyrics-atlas-dom-cloud [data-word] { transition:color .22s ease,text-shadow .22s ease }
+.lyrics-atlas-dom-cloud [data-word].active,.lyrics-atlas-dom-cloud [data-word]:hover,
+.lyrics-atlas-dom-cloud [data-word]:focus-visible { color:var(--gold)!important;text-shadow:0 0 16px var(--music-edge) }
+.lyrics-atlas-detail { min-width:0;background:var(--music-panel);color:var(--paper);overflow-wrap:anywhere }
+.lyrics-atlas-detail-empty p { color:var(--muted);font:14px/1.8 var(--zh) }
+.lyrics-atlas-overlay[data-language] .lyrics-atlas-detail-word { color:var(--paper);font:40px/1.2 var(--zh) }
+.lyrics-atlas-variant-list span { border:0;border-radius:0;color:var(--paper);font:15px/1.6 var(--zh) }
+.lyrics-atlas-variant-list small,.lyrics-atlas-song-list small { color:var(--gold);font:12px/1.4 var(--ui) }
+.lyrics-atlas-detail-rule { width:70%;height:1px;background:linear-gradient(90deg,var(--gold),transparent) }
+.lyrics-atlas-song-list button { min-width:0;min-height:38px;color:var(--paper);padding:6px 0 }
+.lyrics-atlas-song-list button:hover { color:var(--gold) }
+.lyrics-atlas-song-list span { white-space:normal;text-align:left;overflow-wrap:anywhere;font:14px/1.5 var(--zh) }
+.lyrics-atlas-source-pagination button { min-width:36px;min-height:36px;border:0;color:var(--gold) }
+.lyrics-atlas-view-all,.lyrics-atlas-detail-back { color:var(--gold);font:12px/1.6 var(--ui);letter-spacing:.06em }
+
+@media(min-width:769px) {
+  .shared-song-sleeve { width:min(100%,clamp(185px,26vh,275px));margin-bottom:18px }
+  .shared-song-type { margin-bottom:17px }
+  .shared-song-appearances { margin-top:8px }
+  .shared-song-meta>div:not(.shared-song-appearances) { padding:.19em 0 }
+  .shared-song-cd { padding:5px 0 }
+}
+@media(min-width:1540px) {
+  .songs-page .cover-grid { grid-template-columns:repeat(6,minmax(0,1fr)) }
+}
+@media(max-width:1199px) {
+  .songs-page .cover-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .songs-page .cover-song-name { font-size:18px }
+}
+@media(max-width:1000px) {
+  .songs-page .toolbar,.discography-page .toolbar { column-gap:15px }
+  .discography-page .year-section { grid-template-columns:85px minmax(0,1fr);gap:12px }
+  .discography-page .row-main { padding:0 15px }
+  .shared-discography-bottom-grid { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:960px) {
+  .songs-page .cover-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .songs-page .toolbar { display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px 19px }
+  .songs-page .toolbar .search-box { grid-column:1/-1;grid-row:2;width:100%;max-width:none }
+  .songs-page .toolbar .result-count { margin-left:0 }
+  .songs-page .filter-group,.discography-page .filter-group { gap:7px 14px }
+  .discography-page .release-row,.discography-page .release-row.is-coming-soon,.discography-page .release-row.is-release-today {
+    grid-template-columns:clamp(120px,18vw,170px) minmax(0,1fr);column-gap:26px;row-gap:16px
+  }
+  .discography-page .row-main { padding:0 10px 0 0 }
+  .discography-page .row-cover { grid-row:1/span 2 }
+  .discography-page .row-aside {
+    display:flex;flex-direction:row;align-items:center;grid-column:2;padding:13px 0 0;border-left:0;border-top:1px solid var(--line)
+  }
+  .discography-page .catalog { flex:1;font-size:11px }
+  .discography-page .chart-rank { font-size:17px;flex:1 }
+  .discography-page .chart-rank small { font-size:10px;margin-bottom:3px }
+  .discography-page .open-mark { align-self:center;white-space:nowrap }
+}
+@media(max-width:840px) {
+  .discography-page .toolbar { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px }
+  .discography-page .toolbar .filter-group { grid-column:1/-1 }
+  .discography-page .toolbar .search-box { max-width:none }
+}
+@media(max-width:768px) {
+  .songs-page .album-year { margin-top:.15em }
+  .songs-page .album-divider { gap:12px }
+  .songs-page .song-caption { padding-top:12px }
+  .discography-page .year-section { grid-template-columns:minmax(0,1fr);gap:18px }
+  .discography-page .year-section+.year-section { margin-top:30px }
+  .discography-page .year-divider { padding-top:0 }
+  .discography-page .year-divider::after { display:none }
+  .shared-song-binding>svg { width:25px }
+  .shared-song-sleeve { padding:0 3px 3px 0 }
+  .shared-song-title { font-size:22px }
+  .shared-song-title-cn { margin:0;font-size:13px }
+  .shared-song-meta-toggle { border-radius:0;border:0;background:none;color:var(--gold);font:13px/1.4 var(--ui);justify-content:flex-start;margin:2px 0 0 }
+  .shared-song-meta.is-expanded { max-height:none }
+  .shared-song-section-head { gap:6px }
+  .shared-song-section-head h3 { font-size:24px }
+  .shared-song-comment-head .shared-song-comment-tab { font-size:13px }
+  .shared-song-comment-text { padding-left:13px;padding-right:0;font-size:14px }
+  .shared-song-lyrics-row { grid-template-columns:minmax(0,1fr);gap:2px;padding:7px 0 }
+  .shared-song-lyrics-row span { line-height:1.7 }
+  .shared-song-lyrics-row span+span { line-height:1.68;font-size:13px }
+  .shared-discography-detail-hero { grid-template-columns:39% minmax(0,1fr);gap:24px }
+  .lyrics-atlas-panel { max-height:100vh;max-height:100dvh;min-height:0;height:100vh;height:100dvh;border:none }
+  .lyrics-atlas-field { padding:19px 22px }
+  .lyrics-atlas-header { padding:20px 22px }
+  .lyrics-atlas-header p,.lyrics-atlas-scope,.lyrics-atlas-count { font-size:10px;letter-spacing:.075em }
+  .lyrics-atlas-field-head { padding-bottom:12px }
+  .lyrics-atlas-deck { min-height:48px }
+  .lyrics-atlas-tabs button { margin-right:12px;font-size:14px }
+  .lyrics-atlas-cloud { min-height:320px }
+  .lyrics-atlas-detail { padding:26px 22px 45px }
+}
+@media(max-width:645px) {
+  .songs-page .toolbar { grid-template-columns:minmax(0,1fr) auto auto;gap:3px 12px }
+  .songs-page .toolbar .filter-group { grid-column:1/3 }
+  .songs-page .toolbar .result-count { grid-column:3;justify-self:end }
+  .songs-page .toolbar .search-box { grid-column:1/3;grid-row:2;min-width:0 }
+  .songs-page .toolbar .lyrics-atlas-trigger { grid-column:1/3;grid-row:3;justify-self:start;margin-top:5px;font-size:20px }
+  .songs-page .toolbar .sort-btn { grid-column:3;grid-row:2;justify-self:end;font-size:12px }
+  .songs-page .toolbar { padding-bottom:7px;margin-bottom:25px }
+  .discography-page .toolbar .filter-group { flex-wrap:wrap;justify-content:space-between;gap:3px 9px }
+  .discography-page .toolbar .search-box { min-width:0 }
+  .discography-page .result-count { font-size:11px;letter-spacing:0 }
+  .discography-page .release-row,.discography-page .release-row.is-coming-soon,.discography-page .release-row.is-release-today {
+    grid-template-columns:clamp(94px,28vw,144px) minmax(0,1fr);column-gap:17px
+  }
+  .discography-page .record-fallback,.discography-page .row-cover { grid-row:auto;min-width:0 }
+  .discography-page .coming-ribbon,.discography-page .today-ribbon { font-size:9px;padding:5px }
+  .discography-page .cover-count { padding:4px 5px;font-size:9px }
+  .discography-page .row-main h2 { font-size:21px;line-height:1.25 }
+  .discography-page .row-main p { font-size:12px;margin-bottom:10px }
+  .discography-page .row-type,.discography-page .release-tags span { font-size:10px }
+  .discography-page .row-date { font-size:12px }
+  .discography-page .row-aside { grid-column:1/-1;min-width:0;width:auto;padding-top:11px;gap:8px }
+  .discography-page .catalog { display:block;min-width:0 }
+  .discography-page .open-mark { font-size:10px;letter-spacing:.06em }
+  .shared-discography-detail-hero { grid-template-columns:minmax(0,1fr);gap:15px }
+  .shared-discography-detail-cover { max-width:255px;width:100%;margin:auto }
+  .shared-discography-cover-controls { height:40px }
+  .shared-discography-detail-description { font-size:14px }
+  .shared-discography-disc-panel header,.shared-discography-disc-panel li { padding:11px 10px }
+  .shared-discography-disc-panel li { grid-template-columns:23px minmax(0,1fr) auto;font-size:14px }
+  .shared-discography-bonus-track { grid-template-columns:minmax(0,1fr) auto;gap:4px 8px }
+  .shared-discography-bonus-track .shared-discography-bonus-track-name,.shared-discography-bonus-track small { grid-column:1/-1 }
+  .shared-discography-metadata,.shared-discography-edition-meta { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .shared-discography-bottom-grid h4 { font-size:20px }
+}
+@media(max-width:575px) {
+  .songs-page .cover-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 18px }
+  .songs-page .cover-song-name { font-size:17px }
+  .songs-page .cover-song-name-cn { font-size:12px;margin:4px 0 9px }
+  .songs-page .song-release-date { font-size:11px;letter-spacing:.025em }
+  .songs-page .cover-countdown-badge { font-size:10px;padding:.32em .6em }
+  .songs-page .song-card-meta { padding-top:7px }
+  .shared-song-section-head { align-items:flex-start }
+  .shared-song-comment-head { align-items:stretch }
+}
+@media(max-width:380px) {
+  .discography-page .filter-group .main-tag { font-size:12px;letter-spacing:.025em }
+  .discography-page .filter-group .diamond { display:none }
+  .songs-page .song-open-arrow { display:none }
+  .songs-page .cover-grid { column-gap:14px }
+  .songs-page .cover-song-name { font-size:16px }
+  .songs-page .toolbar .main-tag { font-size:12px;letter-spacing:.04em }
+  .songs-page .toolbar .filter-group { gap:8px }
+  .shared-song-modal-left { grid-template-columns:70px minmax(0,1fr);column-gap:12px }
+  .shared-song-modal-left .shared-song-sleeve { width:70px }
+  .shared-song-title { font-size:20px }
+  .shared-song-title-cn { font-size:12px }
+  .shared-song-section-head .shared-song-lyrics-actions { margin-right:0 }
+}
+@media(prefers-reduced-motion:reduce) {
+  .songs-page .new-release-card img,.songs-page .cover-card,.songs-page .record-face,.discography-page .cover-stack-card { transition:none }
+  .lyrics-atlas-dom-cloud .lyrics-atlas-term { opacity:1;animation:none }
+}
+/* Older embedded Chromium engines do not implement CSS inset or flex gap. */
+@supports not (inset:0) {
+  .shared-song-turn::before,.shared-song-turn::after { top:0;left:0;right:0;bottom:var(--paper-inset) }
+  .shared-song-turn[data-turn="-1"]::before,.shared-song-turn[data-turn="-1"]::after { left:var(--paper-inset) }
+  .shared-song-turn[data-turn="1"]::before,.shared-song-turn[data-turn="1"]::after { right:var(--paper-inset) }
+  .songs-page .song-open-arrow,.songs-page .sort-btn span,.shared-song-cd i { margin-left:5px }
+  .shared-song-cd i { margin-left:0;margin-right:6px }
+  .shared-song-lyrics-actions button+button { margin-left:8px }
+  .songs-page .filter-group .main-tag+.main-tag,.discography-page .filter-group .main-tag+.main-tag { margin-left:15px }
+  @media(min-width:961px) {
+    .songs-page .toolbar>*+*,.discography-page .toolbar>*+* { margin-left:22px }
+    .songs-page .toolbar .result-count,.discography-page .toolbar .result-count { margin-left:auto }
+  }
+}

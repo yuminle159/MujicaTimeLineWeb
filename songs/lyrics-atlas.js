@@ -97,7 +97,7 @@
   }
 
   function sourceButtonHTML(item) {
-    return '<button type="button" data-song="' + escapeHTML(item.song.hash_id) + '"><span>' + escapeHTML(item.song.name_jp || item.song.name) + '</span><small>&#215;' + item.count + '</small></button>';
+    return '<button type="button" data-song="' + escapeHTML(item.song.hash_id) + '"><span lang="' + (item.song.name_jp ? 'ja' : 'zh-CN') + '">' + escapeHTML(item.song.name_jp || item.song.name) + '</span><small>&#215;' + item.count + '</small></button>';
   }
 
   function detailHTML(active) {
@@ -106,7 +106,7 @@
     const variants = Array.from(active.variants.entries()).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); });
     const showVariants = variants.length > 1 || (variants[0] && variants[0][0] !== active.word);
     const variantHTML = showVariants
-      ? '<div class="lyrics-atlas-detail-label lyrics-atlas-variant-label">ACTUAL TERMS</div><div class="lyrics-atlas-variant-list">' + variants.map(function (item) {
+      ? '<div class="lyrics-atlas-detail-label lyrics-atlas-variant-label">ACTUAL TERMS</div><div class="lyrics-atlas-variant-list" lang="' + (state.language === "jp" ? "ja" : "zh-CN") + '">' + variants.map(function (item) {
         return '<span><b>' + escapeHTML(item[0]) + '</b><small>×' + item[1] + '</small></span>';
       }).join("") + '</div>'
       : '';
@@ -114,7 +114,7 @@
     const viewAll = sources.length > sourcePreviewCount
       ? '<button type="button" class="lyrics-atlas-view-all" data-atlas-action="show-index">VIEW ALL ' + sources.length + ' TRACKS <span>&rarr;</span></button>'
       : '';
-    return '<div class="lyrics-atlas-detail-word">' + escapeHTML(active.word) + '</div><div class="lyrics-atlas-detail-meta">' + active.count + ' OCCURRENCES &middot; ' + active.songs.size + ' TRACKS</div>' + variantHTML + '<div class="lyrics-atlas-detail-rule"></div><div class="lyrics-atlas-detail-label">SONG INDEX</div><div class="lyrics-atlas-song-list">' + preview.map(sourceButtonHTML).join("") + '</div>' + viewAll;
+    return '<div class="lyrics-atlas-detail-word" lang="' + (state.language === "jp" ? "ja" : "zh-CN") + '">' + escapeHTML(active.word) + '</div><div class="lyrics-atlas-detail-meta">' + active.count + ' OCCURRENCES &middot; ' + active.songs.size + ' TRACKS</div>' + variantHTML + '<div class="lyrics-atlas-detail-rule"></div><div class="lyrics-atlas-detail-label">SONG INDEX</div><div class="lyrics-atlas-song-list">' + preview.map(sourceButtonHTML).join("") + '</div>' + viewAll;
   }
 
   function sourceIndexHTML(active, sources) {
@@ -135,9 +135,10 @@
     const active = entries.find(function (entry) { return entry.word === state.word; }) || null;
     const lyricCount = corpus.songs[language];
     overlay.dataset.language = language;
+    overlay.querySelector(".lyrics-atlas-cloud").lang = language === "jp" ? "ja" : "zh-CN";
 
     overlay.querySelector(".lyrics-atlas-tabs").innerHTML =
-      '<button type="button" data-language="jp" class="' + (language === "jp" ? 'active' : '') + '">日本語</button>' +
+      '<button type="button" lang="ja" data-language="jp" class="' + (language === "jp" ? 'active' : '') + '">日本語</button>' +
       '<button type="button" data-language="cn" class="' + (language === "cn" ? 'active' : '') + '">中文</button>';
     overlay.querySelector(".lyrics-atlas-kicker").textContent = language === "jp" ? "JAPANESE LEXICON" : "CHINESE LEXICON";
     overlay.querySelector(".lyrics-atlas-count").textContent = lyricCount + " ORIGINAL TRACKS · " + entries.length + " TERMS";
@@ -241,7 +242,7 @@
       list: entries.map(function (entry) {
         return { word: entry.word, weight: entry.score, attributes: { "data-word": entry.word, role: "button", tabindex: "0" } };
       }),
-      fontFamily: state.language === "jp" ? '"Noto Serif JP", "Yu Mincho", serif' : '"Noto Serif SC", "Songti SC", serif',
+      fontFamily: getComputedStyle(cloud).getPropertyValue("--zh").trim(),
       fontWeight: 500,
       color: function (word, count, fontSize, distance) {
         return distance < 0.28 ? "rgba(236, 230, 228, 0.86)" : "rgba(196, 188, 187, 0.66)";

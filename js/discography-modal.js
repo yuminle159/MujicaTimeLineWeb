@@ -71,7 +71,9 @@
     const release = activeRelease;
     overlay.querySelector(".shared-discography-detail-type").textContent = release.type || "";
     const mainTitle = release.title_jp || release.title || "";
-    overlay.querySelector("#sharedDiscographyTitle").textContent = mainTitle;
+    const heading = overlay.querySelector("#sharedDiscographyTitle");
+    heading.lang = release.title_jp ? "ja" : "zh-CN";
+    heading.textContent = mainTitle;
     overlay.querySelector(".shared-discography-detail-title").textContent = release.title && release.title !== mainTitle ? release.title : "";
     overlay.querySelector(".shared-discography-detail-date").textContent = release.release_date || "";
     overlay.querySelector(".shared-discography-detail-description").textContent = release.description || "";
@@ -231,7 +233,7 @@
         let titleHTML = '<span>' + escapeHTML(title) + '</span>';
         if (songIndex >= 0) titleHTML = '<button class="shared-discography-content-link" type="button" data-discography-song="' + songIndex + '">' + escapeHTML(title) + '</button>';
         else if (liveIndex >= 0) titleHTML = '<button class="shared-discography-content-link" type="button" data-discography-live="' + liveIndex + '">' + escapeHTML(title) + '</button>';
-        return '<li><b>' + escapeHTML(row.track_no || "") + '</b>' + titleHTML + (row.duration ? '<em>' + escapeHTML(formatDuration(row.duration)) + '</em>' : '') + (row.note ? '<small>' + escapeHTML(row.note) + '</small>' : '') + '</li>';
+        return '<li' + (row.song_name ? ' lang="ja"' : '') + '><b>' + escapeHTML(row.track_no || "") + '</b>' + titleHTML + (row.duration ? '<em>' + escapeHTML(formatDuration(row.duration)) + '</em>' : '') + (row.note ? '<small>' + escapeHTML(row.note) + '</small>' : '') + '</li>';
       }).join("") + '</ol></article>' + discLengthHTML + '</div>';
     }).join("") || '<p class="shared-discography-empty">暂无收录内容</p>';
   }

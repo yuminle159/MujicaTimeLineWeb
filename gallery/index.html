@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Gallery · 唯鸡百科</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script src="../js/font-loader.js?v=202612231749" data-font-url="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@700&family=Space+Grotesk:wght@400;600&display=swap"></script>
-  <link rel="stylesheet" href="style.css?v=202612231749">
-  <link rel="stylesheet" href="../css/local-search.css?v=202612231749">
-  <link rel="stylesheet" href="../css/quick-nav.css?v=202612231749">
-  <link rel="stylesheet" href="../css/emoji.css?v=202612231749">
-  <script defer src="../js/vendor/twemoji/twemoji.min.js?v=202612231749"></script>
-  <script defer src="../js/emoji.js?v=202612231749"></script>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../theme/fonts.css?v=0030875b69c91f3b">
+  <link rel="stylesheet" href="../gallery/style.css?v=202612241824">
+  <link rel="stylesheet" href="../css/local-search.css?v=202612241824">
+  <link rel="stylesheet" href="../css/emoji.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/design-tokens.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/common.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/media.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/shell.css?v=202612241824">
+  <script src="../js/resource-error.js?v=202612241824"></script>
+  <script defer src="../js/vendor/twemoji/twemoji.min.js?v=202612241824"></script>
+  <script defer src="../js/emoji.js?v=202612241824"></script>
 </head>
-<body>
-  <div class="gallery-page">
-    <header class="page-header">
-      <a href="../index.html" class="back-nav" aria-label="返回主页">&larr;Home</a>
-      <h1>Gallery</h1>
-    </header>
+<body data-book="gallery">
+<div class="wi-shell"><div id="app"></div><dialog id="pop"></dialog><div id="msg" role="status"></div></div>
+<div id="chapter-title"></div>
+<div class="gallery-page">
 
     <div class="filter-bar" id="filterBar">
         <!-- 由 JS 动态生成 -->
@@ -42,8 +42,8 @@
 
   <!-- 灯箱 -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="画廊图片轮播" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭图片">&times;</button>
-    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张" hidden>&#10094;</button>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭图片">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="上一张" hidden>❮</button>
     <div class="lightbox-stage">
       <img class="lightbox-img" id="lightboxImg" alt="" hidden>
       <div class="lightbox-loader" id="lightboxLoader" role="status" aria-live="polite" hidden>
@@ -51,19 +51,22 @@
         <button type="button" id="lightboxRetry" hidden>重试</button>
       </div>
     </div>
-    <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="下一张" hidden>&#10095;</button>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="下一张" hidden>❯</button>
   </div>
 
   <!-- 返回顶部按钮 -->
   <button class="page-top-btn" id="pageTopBtn">↑Page Top</button>
 
-  <script src="../js/resource-error.js?v=202612231749"></script>
-  <script src="data.js?v=202612231749"></script>
-  <script src="page.js?v=202612231749"></script>
-  <script src="../js/quick-nav.js?v=202612231749"></script>
-  <script src="../js/page-memory.js?v=202612231749"></script>
   </div>
-  <script src="../js/image-zoom.js?v=202612231749"></script>
-  <script async src="../js/cloudflare-analytics.js?v=202612231749"></script>
+
+<div class="wi-end"><button data-section="home">唯鸡百科</button><button data-up>返回顶部 ↑</button></div>
+  <script src="../js/featured.js?v=202612241824"></script>
+  <script src="../js/curation.js?v=202612241824"></script>
+  <script src="../js/site.js?v=202612241824"></script>
+  <script src="../gallery/data.js?v=202612241824"></script>
+  <script src="../gallery/page.js?v=202612241824"></script>
+  <script src="../js/image-zoom.js?v=202612241824"></script>
+  <script src="../js/section.js?v=202612241824"></script>
+  <script async src="../js/cloudflare-analytics.js?v=202612241824"></script>
 </body>
 </html>

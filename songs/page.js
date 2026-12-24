@@ -92,24 +92,37 @@
 
   function renderReleaseSpotlightCard(releases, activeIndex) {
     const newRelease = releases[activeIndex];
+    newReleaseSpotlight.dataset.type = newRelease.type;
     const index = songsData.indexOf(newRelease);
     const pager = releases.length > 1
       ? `<span class="new-release-pager" aria-hidden="true">${String(activeIndex + 1).padStart(2, "0")} / ${String(releases.length).padStart(2, "0")}</span>`
       : "";
+    const title = newRelease.name_jp || newRelease.name;
+    const translated = newRelease.name && newRelease.name !== title ? newRelease.name : "";
+    const date = stripTime(newRelease.release_date).replace(/[-/]/g, ".");
+    const { lyricist, composer, arranger } = newRelease;
+    const creditLine = lyricist && lyricist === composer && composer === arranger
+      ? `作词 / 作曲 / 编曲　<bdi lang="ja">${escapeHTML(lyricist)}</bdi>` : "";
+    const subtitle = translated ? escapeHTML(translated) : creditLine;
     newReleaseSpotlight.innerHTML = `
-      <button class="new-release-card is-rotating" type="button" data-song-index="${index}" aria-label="查看新曲 ${escapeHTML(newRelease.name_jp || newRelease.name)} 的详情">
+      <button class="new-release-card is-rotating" type="button" data-song-index="${index}" aria-label="查看新曲 ${escapeHTML(title)} 的详情">
         <span class="new-release-visual" aria-hidden="true">
-          ${newRelease.cover ? `<img src="${escapeHTML(newRelease.cover)}" alt="">` : `<span class="new-release-visual-placeholder"><i></i><strong>${escapeHTML(newRelease.name_jp || newRelease.name)}</strong><small>UNKNOWN</small></span>`}
+          <span class="release-jacket">${newRelease.cover ? `<img src="${escapeHTML(newRelease.cover)}" alt="">` : ""}</span>
         </span>
         <span class="new-release-content">
-          <span class="new-release-kicker"><i></i> NEW RELEASE // ${escapeHTML(stripTime(newRelease.release_date))}</span>
-          <strong class="new-release-title">${escapeHTML(newRelease.name_jp || newRelease.name)}</strong>
-          ${newRelease.name ? `<span class="new-release-subtitle">${escapeHTML(newRelease.name)}</span>` : ""}
-          <span class="new-release-open">EXPLORE SONG <b data-native-emoji aria-hidden="true">↗</b></span>
+          <span class="new-release-kicker">NEW RELEASE<i aria-hidden="true"></i><time>${escapeHTML(date)}</time></span>
+          <strong class="new-release-title" lang="${newRelease.name_jp ? "ja" : "zh-CN"}">${escapeHTML(title)}</strong>
+          ${subtitle ? `<span class="new-release-subtitle">${subtitle}</span>` : ""}
         </span>
-        <span class="new-release-seal" aria-hidden="true">NEW<br>SONG</span>
+        <span class="new-release-open">曲目档案
+          <svg aria-hidden="true" width="31" height="14" viewBox="0 0 31 14" fill="none" stroke="currentColor">
+            <path d="M1 7h28M23 1c1.4 2.9 3.5 5 6.5 6-3 1-5.1 3.1-6.5 6"/><path fill="currentColor" stroke="none" d="m4 4 1.2 2L8 7 5.2 8 4 10 2.8 8 0 7l2.8-1Z"/>
+          </svg>
+        </span>
         ${pager}
       </button>`;
+    const jacket = newReleaseSpotlight.querySelector(".release-jacket img");
+    if (jacket) jacket.addEventListener("error", () => jacket.remove(), { once: true });
   }
 
   function renderNewReleaseSpotlight() {
@@ -221,7 +234,7 @@
   function renderCoverCard(song, visibleIndex) {
     const coverSrc = song.cover || "";
     const title = song.name_jp || song.name;
-    const cn = song.name ? escapeHTML(song.name) : "";
+    const cn = song.name && song.name_jp && song.name!==song.name_jp ? escapeHTML(song.name) : "";
     const type = song.type === "Original" ? "original" : (song.type === "Cover" ? "cover" : "other");
     const typeLabel = type === "original" ? "原创" : (type === "cover" ? "翻唱" : "歌曲");
     const date = stripTime(song.release_date || "");
@@ -234,10 +247,10 @@
         <span class="record-sleeve">
           <span class="record-back" aria-hidden="true"></span>
           <span class="record-face">
-            ${coverSrc ? `<img src="${escapeHTML(coverSrc)}" alt="" loading="${visibleIndex < 4 ? 'eager' : 'lazy'}" decoding="async">` : `<span class="cover-placeholder"><i></i><strong>${escapeHTML(title)}</strong><small>封面待公开</small></span>`}
+            ${coverSrc ? `<img src="${escapeHTML(coverSrc)}" alt="" loading="${visibleIndex < 4 ? 'eager' : 'lazy'}" decoding="async">` : `<span class="cover-placeholder"><i></i><strong lang="${song.name_jp ? "ja" : "zh-CN"}">${escapeHTML(title)}</strong><small>封面待公开</small></span>`}
             ${releaseBadge}
             <span class="cover-overlay" aria-hidden="true">
-              <span class="cover-hover-title">${escapeHTML(title)}</span>
+              <span class="cover-hover-title" lang="${song.name_jp ? "ja" : "zh-CN"}">${escapeHTML(title)}</span>
               ${cn ? `<span class="cover-hover-subtitle">${cn}</span>` : ''}
               <svg class="cover-info-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                 <g class="hexagram-ring">
@@ -252,7 +265,7 @@
         </span>
         <span class="song-caption">
           <span class="song-card-meta"><span class="song-kind">${typeLabel}</span><span class="song-open-arrow" data-native-emoji aria-hidden="true">↗</span></span>
-          <span class="cover-song-name">${escapeHTML(title)}</span>
+          <span class="cover-song-name" lang="${song.name_jp ? "ja" : "zh-CN"}">${escapeHTML(title)}</span>
           <span class="cover-song-name-cn">${cn}</span>
           <span class="song-release-date">${escapeHTML(date.replace(/[\/-]/g, '.') || '发行日期待确认')}</span>
         </span>
@@ -375,7 +388,7 @@
     const directIdx = songsData.findIndex(s => s.name === directSongName);
     const cleanUrl = new URL(window.location.href);
     cleanUrl.searchParams.delete("song");
-    history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+    window.history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
     if (directIdx >= 0) {
       openModal(directIdx);
     }
@@ -387,4 +400,12 @@
     const idx = songsData.findIndex(s => s.hash_id === hashId);
     if (idx >= 0) openModal(idx);
   }
+  window.addEventListener('hashchange', () => {
+    let hash;
+    try { hash=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    OverlayManager.dismissForNavigation();
+    if(!hash.startsWith('song='))return;
+    const index=songsData.findIndex(item=>item.hash_id===hash.slice(5));
+    if(index>=0)openModal(index);
+  });
 })();

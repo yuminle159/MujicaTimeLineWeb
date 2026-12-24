@@ -84,6 +84,17 @@
     document.body.appendChild(mcModal);
     document.body.appendChild(lightbox);
     drawerBody = overlay.querySelector(".shared-live-drawer-body");
+    drawerBody.addEventListener("error", event => {
+      const image = event.target;
+      if (!image.matches(".folio-print img") || !edition) return;
+      const { banner, kv, poster } = edition.live;
+      const sources = [...new Set([banner, kv, poster].filter(Boolean))];
+      const index = sources.indexOf(image.getAttribute("src"));
+      if (index < 0) return;
+      image.closest(".folio-banner").classList.replace("scenic", "with-kv");
+      if (sources[index + 1]) image.src = sources[index + 1];
+      else image.parentElement.remove();
+    }, true);
     mcBody = mcModal.querySelector(".shared-live-mc-modal-body");
     lightboxImage = lightbox.querySelector(".shared-live-kv-lightbox-img");
     lightboxHud = lightbox.querySelector(".shared-live-kv-lightbox-hud");
@@ -164,7 +175,7 @@
         const eyeIcon = linkUrl ? '<a class="shared-live-track-source" href="' + escapeHTML(linkUrl) + '" target="_blank" rel="noopener" title="查看来源" aria-label="查看来源"><svg class="shared-live-track-link-eye" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path class="shared-live-eye-almond" d="M16,24 Q24,17 32,24 Q24,31 16,24"/><circle class="shared-live-eye-pupil" cx="24" cy="24" r="3"/></svg></a>' : "";
         return '<li class="shared-live-setlist-item' + (clickable ? ' shared-live-setlist-clickable' : '') + '"><div class="shared-live-track-info">' +
           '<span class="shared-live-track-num">' + (track.num || "&nbsp;&nbsp;") + '</span>' +
-          '<span class="shared-live-track-title" title="' + escapeHTML(track.title).replace(/"/g, "&quot;") + '"' + action + '>' + escapeHTML(track.title) + (clickable ? ' <span class="shared-live-track-link-icon">&#8599;</span>' : '') + '</span>' +
+          '<span class="shared-live-track-title"' + (track.num ? ' lang="ja"' : '') + ' title="' + escapeHTML(track.title).replace(/"/g, "&quot;") + '"' + action + '>' + escapeHTML(track.title) + (clickable ? ' <span class="shared-live-track-link-icon">&#8599;</span>' : '') + '</span>' +
           eyeIcon +
           '<span class="shared-live-track-highlight' + labelClass + '"' + (highlightTooltip ? ' data-tooltip="' + escapeHTML(highlightTooltip).replace(/"/g, "&quot;").replace(/\\n/g, "&#10;") + '"' : '') + '>' +
             (track.highlight_label ? '<span class="shared-live-highlight-badge">' + escapeHTML(track.highlight_label) + '</span>' : '') +
@@ -252,7 +263,197 @@
       '</div></div>';
   }
 
-  function render(live, liveIndex) {
+  const lyricStar = '<svg class="star-pin" width="31" height="31" viewBox="-21 -21 42 42" aria-hidden="true"><path d="M-21 0H21M0-21V21M-7-7 7 7M7-7 -7 7" fill="none" stroke="currentColor" stroke-width=".75"/><path fill="currentColor" d="M0-15C1-3 2-1 12 0C2 1 1 3 0 15C-1 3-2 1-12 0C-2-1-1-3 0-15Z"/></svg>';
+  const escAttr=v=>escapeHTML(v).replaceAll('"','&quot;');
+  const folioIcon=(key,size)=>window.getSymbol(key,size);
+  const two=n=>String(n).padStart(2,'0');
+  let edition;
+  function divideProgramme(tracks){
+    // Preserve original order and labels, including M00 or a duplicated number.
+    const sequence=tracks.map((track,idx)=>({...track,idx})), count=sequence.filter(t=>t.num).length;
+    if(count<=11)return [sequence];
+    if(count>22){
+      const parts=[],size=Math.ceil(count/Math.ceil(count/11));
+      let start=0,seen=0;
+      for(const [i,track] of sequence.entries()){
+        if(seen===size){
+          parts.push(sequence.slice(start,i));
+          start=i;seen=0;
+        }
+        if(track.num)seen++;
+        if(seen===size && parts.length===Math.ceil(count/size)-1)break;
+      }
+      parts.push(sequence.slice(start));
+      return parts;
+    }
+    let pos=0,breaks=[];
+    for(const [i,t] of sequence.entries()){
+      if(t.num){pos++;continue}
+      if(pos>=count-11 && pos<=11)
+        breaks.push({point:i,score:Math.abs(pos-count/2)+(t.title==='Interlude'?-2:0)});
+    }
+    const mid=breaks.sort((a,b)=>a.score-b.score)[0]?.point??sequence.filter(t=>t.num)[Math.ceil(count/2)].idx;
+    return [sequence.slice(0,mid),sequence.slice(mid)];
+  }
+  function movementName(value){
+    return escapeHTML(value).replace(/([🜁🜂🜃🜄])/gu,x=>{
+      const down='🜃🜄'.includes(x), bar='🜁🜃'.includes(x);
+      return '<svg class="sigil" role="img" aria-label="'+x+'" viewBox="0 0 20 20" fill="none" stroke-width="1.35" stroke="currentColor"><path d="'+(down?'M2 3H18L10 17Z':'M2 17H18L10 3Z')+(bar?(down?'M0 9H20':'M0 11H20'):'')+'"/></svg>'
+    }).replace(/([~〜]Deep Into The Forest[~〜])/g,'<small>$1</small>').replace(/（そら）/g,'<span>（そら）</span>');
+  }
+  function programme(state){
+    const slice=state.parts[state.act],tracks=slice.filter(t=>t.num),n=tracks.length;
+    const rows=Math.floor(n/2),place=n>1?rows:1;
+    const spread=[0,0,.28,.217,.177,.145][place]||.128;
+    const list=tracks.map((t,j)=>{
+      const {bottom:tail,east,row:line}=window.scorePosition(j,n);
+      const chord=Math.sqrt(Math.max(0,.365**2-((line-(place-1)/2)*spread)**2));
+      const index=state.byName[t.title], name=movementName(t.title);
+      const previous=slice[slice.indexOf(t)-1];
+      const preface=previous&&/ Solo$/.test(previous.title)?'<i class="stage-instruction">'+escapeHTML(previous.title)+'</i>':'';
+      const number='<b>'+escapeHTML(t.num.replace(/^M/,'')||two(j+1))+'</b>';
+      const label=lyricStar+number+'<span class="tune-name">'+preface+name+'</span>';
+      const piece=index!==undefined?'<button type="button" data-live-song-index="'+index+'">'+label+'</button>':label;
+      return '<li lang="ja" class="'+(tail?'end-note':east?'score-right':'score-left')+(/[ぁ-鿿]/.test(t.title)?' has-cjk':'')+'" style="--row:'+(line+1)+';--offset:'+chord.toFixed(4)+'">'+piece+'</li>';
+    }).join('');
+    const dial=state.dial;
+    let moon=dial?'<button class="folio-moon" data-calendar-day title="'+escAttr(state.date)+' · '+dial.phase+' · 月历" aria-label="月历，'+escAttr(state.date)+'，'+dial.phase+'"><img src="'+dial.src+'" alt=""></button>':'';
+    const acts=state.parts.length===1?'':'<div class="folio-parts" role="group" aria-label="演出分段">'+state.parts.map((part,a)=>{
+      const songs=part.filter(t=>t.num),range=[songs[0].num,songs.at(-1).num].map(v=>v.replace(/^M/,'')).join(' – ');
+      return '<button data-division="'+a+'" aria-pressed="'+(state.act===a)+'">'+(state.parts.length>2?'第 '+(a+1)+' 段':a?'后半场':'前半场')+' <span>'+escapeHTML(range)+'</span></button>'
+    }).join('')+'</div>';
+    let info=slice.some(t=>t.highlight_label||t.highlight_text||t.link||!t.num);
+    const scenes=slice.filter(t=>t.mc_content);
+    const drill=scenes.length?'<div class="folio-cues">'+scenes.map((t,j)=>'<button data-live-mc-index="'+t.idx+'">'+(t.title==='Interlude'?'幕间 '+two(state.live.setlist.slice(0,t.idx+1).filter(i=>i.title===t.title).length):escapeHTML(t.title==='Intro'?'序幕':t.title))+'</button>').join('')+'</div>':'';
+    const notes=info?'<details class="concert-notes"'+(pureMode?'':' open')+'><summary><span>演出注记</span><em>Notes</em></summary><div class="concert-note-table">'+slice.map(t=>{
+      const src=/^https?:\/\//i.test(t.link||'')?'<a class="performance-source" rel="noopener" target="_blank" href="'+escAttr(t.link)+'" aria-label="查看来源" title="查看来源">'+folioIcon('ext',16)+'</a>':'';
+      const songIndex=state.byName[t.title];
+      const attr=t.mc_content?'data-live-mc-index="'+t.idx+'"':songIndex!==undefined?'data-live-song-index="'+songIndex+'"':'';
+      const text=movementName(t.title);
+      return '<div class="concert-note '+(t.num?'':'is-cue')+'"><b>'+escapeHTML(t.num||'')+'</b><div'+(t.num?' lang="ja"':'')+'>'+(attr?'<button '+attr+'>'+text+(t.mc_content?'　'+folioIcon('book',16):'')+'</button>':text)+'</div><span><i>'+escapeHTML(t.highlight_label)+'</i>'+escapeHTML(t.highlight_text)+'</span>'+src+'</div>';
+    }).join('')+'</div></details>':'';
+    return '<div class="concert-part"><div class="folio-heading"><h2>演出曲目</h2>'+acts+'</div><div class="star-score" style="--count:'+place+';--spread:'+spread+';--size:'+(place<3?.79:1)+'">'+moon+
+      '<ol class="tunes" aria-label="演出曲目">'+list+'</ol></div>'+drill+notes+'</div>';
+  }
+  function mast(state){
+    const l=state.live,title=l.name,match=/^(.+?)\s*「([^」]+)」(.*)$/.exec(title),ev=/^EVANESCENCE (\d{4}) JAPAN D(\d)$/.exec(title);
+    let prefix=match?match[1]:'',headline=match?match[2]:title,suffix=match?match[3].trim():'';
+    if(ev){prefix='Ave Mujica　/　Support Act';headline='Evanescence';suffix=ev[1]+' Japan';}
+    const photo=l.banner;
+    const poster=photo||l.kv||l.poster;
+    const hasPlay=l.setlist?.some(isScene);
+    const titleLang=window.hasKana(title)?' lang="ja"':'';
+    const meta=[archiveDate(l.date),l.venue?(currentOptions.openVenue?'<button data-live-venue title="在场馆图鉴中查看">'+escapeHTML(l.venue)+'</button>':escapeHTML(l.venue)):'',escapeHTML(l.tag),escapeHTML(l.description),ev?'Day '+ev[2]:''].filter(Boolean);
+    const options=(l.video_url?'<a target="_blank" rel="noopener" href="'+escAttr(l.video_url)+'">演出影像 '+folioIcon('ext',15)+'</a>':'')+(l.kv?'<button data-live-hero-image>主视觉 '+folioIcon('expand',16)+'</button>':'')+(hasPlay?'<button data-live-theatre>幕间剧 '+folioIcon('book',16)+'</button>':'');
+    return '<div class="folio-banner '+(photo?'scenic':'with-kv')+'">'+(poster?'<div class="folio-print"><img alt="" src="'+escAttr(poster)+'"></div>':'')+
+      '<div class="folio-titling">'+(prefix?'<div class="folio-over"'+titleLang+'>'+escapeHTML(prefix)+'</div>':'')+
+      '<h1 id="sharedLiveDrawerTitle"'+titleLang+' class="'+(headline.length>24?'long-name':headline.length>18?'mid-name':'')+'">'+escapeHTML(headline)+(suffix?' <em class="'+(ev?'':'event-edition')+'">'+escapeHTML(suffix)+'</em>':'')+'</h1>'+
+      '<div class="folio-meta">'+meta.map(x=>'<span>'+x+'</span>').join('')+'</div>'+(options?'<div class="folio-links">'+options+'</div>':'')+'</div></div>';
+  }
+  function galleryBody(state){
+    const data=state.images;
+    const credits=Array.from(new Set(data.map(im=>im.credit).filter(Boolean)));
+    const filters=credits.length>1?'<select data-choose-credit aria-label="按发布者筛选"><option value="">全部发布者</option>'+credits.map(c=>'<option value="'+escAttr(c)+'">'+escapeHTML(c)+'</option>').join('')+'</select>':'';
+    return '<div class="gallery-legend"><div><small'+(window.hasKana(state.live.name)?' lang="ja"':'')+'>'+escapeHTML(state.live.name)+'　 /　'+escapeHTML(state.date.split('/').map(two).join('.'))+'</small><h2>Backstage</h2></div><div class="gallery-choices">'+filters+'<output>'+data.length+' 张</output></div></div>'+
+      '<div class="back-plates">'+data.map((im,i)=>'<figure data-owner="'+escAttr(im.credit)+'"><button type="button" data-enlarge="'+i+'"><img loading="lazy" src="'+escAttr(im.photo)+'" alt="'+escAttr(im.credit||'后台返图')+' · '+two(i+1)+'"><span>'+escapeHTML(im.credit)+'</span></button></figure>').join('')+'</div>';
+  }
+  function render(live,liveIndex){
+    const panel=overlay.querySelector('.shared-live-drawer'),bar=panel.querySelector('.live-archive-bar');
+    const enabled=!!live.setlist?.length;
+    panel.setAttribute('aria-labelledby','sharedLiveDrawerTitle');
+    panel.classList.add('full-concert');panel.classList.toggle('concert-notice',!enabled);bar.querySelector('.folio-sides')?.remove();
+    edition=null;
+
+    const date=stripTime(live.date);
+    const images=(live.backstage||[]).map(image=>({...image,fullPhoto:image.fullPhoto||image.photo}));
+    const s=edition={live,date,images,back:false,act:0,scroll:[0,0],byName:buildSongLookup(currentOptions.songs||global.songsData||[]),dial:window.folioMoon(date),parts:divideProgramme(live.setlist||[])};
+    if(!enabled){
+      const mark=live.poster?'<button type="button" class="notice-mark" data-notice-print title="查看演出海报"><img src="'+escAttr(live.poster)+'" alt="'+escAttr(live.name)+'"></button>':'';
+      const dial=s.dial?'<button class="notice-sky" data-calendar-day title="月历"><img src="'+s.dial.src+'" alt="'+s.dial.phase+'"><span>'+s.dial.phase+' · 月历 '+folioIcon('arrow',19)+'</span></button>':'';
+      drawerBody.innerHTML='<article id="performance" class="folio-page announcement">'+mark+mast(s)+dial+'</article>';
+      renderedLive=live;
+      return
+    }
+    pureMode=false;
+    if(images.length){
+      bar.querySelector('span').insertAdjacentHTML('afterend','<div class="folio-sides" role="group" aria-label="演出档案"><button data-side="0" aria-pressed="true" aria-controls="performance">Setlist</button><i></i><button data-side="1" aria-pressed="false" aria-controls="return-photos">Backstage <sup>'+images.length+'</sup></button></div>');
+    }
+    drawerBody.innerHTML='<article class="folio-page" id="performance">'+mast(s)+'<section class="folio-score" aria-live="polite">'+programme(s)+'</section>'+
+      (images.length?'<button class="end-turn" data-side="1">Backstage <span>'+images.length+' 张</span>'+folioIcon('arrow',24)+'</button>':'')+
+      '</article><article class="folio-page back-page" id="return-photos" hidden></article>';
+    const back=drawerBody.querySelector('.back-page');
+    back.addEventListener('error',event=>{
+      const target=event.target;
+      if(target.tagName!=='IMG'||target.dataset.fixed)return;
+      target.dataset.fixed='1';target.classList.add('wi-missing');
+      target.src=window.missingImage;
+      const figure=target.closest('figure');
+      if(figure){figure.classList.add('is-unavailable');target.alt='暂未载入 · '+target.alt}
+    },true);
+    back.addEventListener('change',e=>{
+      if(!e.target.matches('[data-choose-credit]'))return;
+      let count=0;
+      for(const plate of back.querySelectorAll('figure')){plate.hidden=!!e.target.value&&e.target.value!==plate.dataset.owner;if(!plate.hidden)count++}
+      back.querySelector('output').textContent=count+' 张';
+    })
+    renderedLive=live;
+  }
+  function pageTurn(back){
+    const s=edition;
+    if(!s||back===s.back||s.turning)return;
+    const pages=drawerBody.querySelectorAll('.folio-page'),from=pages[+s.back],to=pages[+back];
+    s.scroll[+s.back]=drawerBody.scrollTop;s.turning=true;
+    const mark=overlay.querySelector('.folio-sides');
+    const art=overlay.querySelector('.shared-live-drawer');
+    const redirect=document.activeElement.closest('.end-turn');
+    const reveal=()=>{
+      if(edition!==s)return;
+      if(back&&!to.childNodes.length)to.innerHTML=galleryBody(s);
+      from.hidden=true;to.hidden=false;s.back=back;
+      drawerBody.scrollTop=s.scroll[+back];
+      mark.querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===+back)));
+      if(redirect)mark.querySelector('button[aria-pressed="true"]').focus({preventScroll:true});
+      art.setAttribute('aria-labelledby',back?'backTitle':'sharedLiveDrawerTitle');
+      if(back)to.querySelector('h2').id='backTitle';
+    };
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches||!from.animate){reveal();s.turning=false;return}
+    const spin=back?-1:1;from.style.transformOrigin='50% '+(drawerBody.scrollTop+drawerBody.clientHeight*.4)+'px';
+    const out=from.animate([{transform:'perspective(1800px) rotateY(0deg)',opacity:1},{transform:'perspective(1800px) rotateY('+spin*68+'deg)',opacity:0}],{duration:270,easing:'cubic-bezier(.4,0,.82,.44)',fill:'both'});
+    out.finished.then(()=>{
+      if(edition!==s||!from.isConnected)return;
+      reveal();out.cancel();to.style.transformOrigin='50% '+(drawerBody.scrollTop+drawerBody.clientHeight*.4)+'px';
+      to.animate([{transform:'perspective(1800px) rotateY('+(-spin*68)+'deg)',opacity:0},{transform:'perspective(1800px) rotateY(0deg)',opacity:1}],{duration:410,easing:'cubic-bezier(.12,.6,.22,1)'});
+      s.turning=false
+    }).catch(()=>{s.turning=false})
+  }
+  function handleFolioAction(event){
+    if(!edition)return false;
+    const s=edition,cmd=event.target.closest('button');
+    if(!cmd)return false;
+    if(cmd.hasAttribute('data-side')){pageTurn(cmd.dataset.side==='1');return true}
+    if(cmd.hasAttribute('data-notice-print')){openLightbox(s.live.poster);return true}
+    if(cmd.hasAttribute('data-calendar-day')){window.openLunarEntry(s.live.hash_id);return true}
+    if(cmd.hasAttribute('data-division')){
+      if(s.act===+cmd.dataset.division)return true;
+      s.act=+cmd.dataset.division;
+      const body=drawerBody.querySelector('.folio-score');
+      const notes=body.querySelector('.concert-notes');
+      if(notes) pureMode=!notes.open;
+      body.innerHTML=programme(s);
+      body.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      return true
+    }
+    if(cmd.hasAttribute('data-enlarge')){
+      const plate=s.images[+cmd.dataset.enlarge],credit=drawerBody.querySelector('[data-choose-credit]')?.value;
+      const set=s.images.filter(im=>!credit||im.credit===credit);
+      const get=k=>set.map(im=>im[k]||'');
+      openLightbox(plate.photo,get('photo'),set.indexOf(plate),get('credit'),get('credit_text'),get('source_url'),get('source_label'),get('fullPhoto'));
+      return true
+    }
+    return false
+  }
+
+  function renderLegacy(live, liveIndex) {
     const setlist = setlistHTML(live, liveIndex);
     const backstage = backstageHTML(live);
     const mobileTabs = setlist && backstage
@@ -266,6 +467,8 @@
   }
 
   function handleDrawerClick(event) {
+    if(handleFolioAction(event))return;
+
     const pager = event.target.closest("[data-live-step]");
     if (pager) return changeLive(Number(pager.dataset.liveStep));
     if (event.target.closest("[data-live-theatre]")) return openMc(currentLive.setlist.find(isScene));
@@ -344,7 +547,7 @@
     dialog.setAttribute("aria-labelledby", "mc-act-title");
     header.className = "mc-playbill";
     header.innerHTML = '<div class="mc-production"></div>' +
-      '<h2 id="mc-act-title" aria-live="polite"></h2>' +
+      '<h2 id="mc-act-title" lang="ja" aria-live="polite"></h2>' +
       '<div class="mc-cast" aria-label="出场角色"></div>' +
       '<div class="mc-languages" role="group" aria-label="阅读语言">' +
       '<button data-lang="jp">日文</button><button data-lang="both">双语</button><button data-lang="cn">中文</button></div>';
@@ -398,7 +601,6 @@
     header.querySelector(".mc-languages").hidden = !grid;
     if (grid) {
       grid.querySelectorAll(".mc-col").forEach(cell => {
-        cell.lang = cell.classList.contains("mc-col-jp") ? "ja" : "zh-CN";
         if (cell.querySelector("h1")) { cell.remove(); return; }
         if (/^[♪（(]/.test(cell.textContent.trim())) cell.classList.add("mc-direction");
       });
@@ -492,7 +694,17 @@
     );
   }
 
-  function openLightbox(src, group, index, credits, creditTexts, sourceUrls, sourceLabels) {
+  function enlargePhoto(img) {
+    if(!img || !img.dataset.src)return;
+    const preview=img.dataset.src, original=img.dataset.full;
+    img.src=preview;
+    delete img.dataset.src;
+    if(!original||preview===original||!preview.startsWith('blob:'))return;
+    const loader=new Image();
+    loader.onload=()=>{if(img.isConnected&&loader.naturalWidth>img.naturalWidth)img.src=original};
+    loader.src=original;
+  }
+  function openLightbox(src, group, index, credits, creditTexts, sourceUrls, sourceLabels, fullSize) {
     lightboxGroup = group && group.length ? group : null;
     lightboxIndex = index === undefined ? 0 : index;
     lightboxCredits = credits || [];
@@ -502,7 +714,9 @@
     lightbox.querySelectorAll('.shared-live-kv-lightbox-img').forEach(image => image.remove());
     (lightboxGroup || [src]).forEach(function (source, i) {
       const image = document.createElement('img');
-      image.src = source;
+      image.dataset.src = source;
+      if (fullSize?.[i]) image.dataset.full=fullSize[i];
+      if(i===lightboxIndex)enlargePhoto(image);
       image.className = 'shared-live-kv-lightbox-img' + (i === lightboxIndex ? ' shared-live-active' : '');
       image.alt = '图片 ' + (i + 1);
       lightbox.insertBefore(image, lightboxHud);
@@ -582,6 +796,7 @@
     lightboxIndex = ((lightboxIndex + direction) % lightboxGroup.length + lightboxGroup.length) % lightboxGroup.length;
     lightboxImage.classList.remove('shared-live-active');
     lightboxImage = lightbox.querySelectorAll('.shared-live-kv-lightbox-img')[lightboxIndex];
+    enlargePhoto(lightboxImage);
     lightboxImage.classList.add('shared-live-active');
     updateLightboxHud();
   }
@@ -712,7 +927,7 @@
 
     activate();
     document.body.style.overflow = "hidden";
-    if (settings.updateHash) history.replaceState(null, "", "#live=" + encodeURIComponent(live.hash_id));
+    if (settings.updateHash) window.history.replaceState(null, "", "#live=" + encodeURIComponent(live.hash_id));
     return true;
   }
 
@@ -728,7 +943,7 @@
     overlay.setAttribute("aria-hidden", "true");
     dismissHighlightBubble();
     const options = currentOptions;
-    if (options.updateHash && location.hash.startsWith("#live=")) history.replaceState(null, "", location.pathname + location.search);
+    if (options.updateHash && window.location.hash.startsWith("#live=")) window.history.replaceState(null, "", window.location.pathname + window.location.search);
     currentLive = null;
     currentOptions = {};
     if (typeof options.afterClose === "function") options.afterClose();

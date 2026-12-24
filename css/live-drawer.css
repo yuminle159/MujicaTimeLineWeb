@@ -916,35 +916,13 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  height: min(90dvh, 1000px);
-  max-width: 1080px;
+  height: min(calc((100dvh - var(--head-height, 0px)) * .9), 1000px);
+  max-width: 1140px;
   padding: 0;
   border: 1px solid #92704e;
   border-radius: 5px;
   box-shadow: 0 32px 100px #000c, inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--rule);
   background: var(--paper);
-}
-/* 两翼丝绒褶皱 */
-.mc-theatre .shared-live-mc-modal-container::before,
-.mc-theatre .shared-live-mc-modal-container::after {
-  content: "";
-  position: absolute;
-  inset: 7px auto 7px 7px;
-  width: 15%;
-  z-index: -1;
-  background:
-    linear-gradient(to right, transparent, var(--paper)),
-    linear-gradient(to bottom, transparent, #0b0b0bbb 60%, #0b0b0ba8),
-    repeating-linear-gradient(99deg, #220915, #641831 12px, #38091c 24px, #1b0810 34px);
-  mask-image: linear-gradient(to right, black, transparent), linear-gradient(110deg, black, transparent 85%);
-  mask-composite: intersect;
-  transform-origin: left;
-}
-.mc-theatre .shared-live-mc-modal-container::after {
-  right: 7px;
-  left: auto;
-  transform-origin: center;
-  scale: -1 1;
 }
 .mc-theatre button {
   font: inherit;
@@ -1031,6 +1009,11 @@
 .mc-theatre .mc-columns {
   position: relative;
   column-gap: clamp(24px, 6vw, 64px);
+}
+@media (min-width: 1000px) {
+  .mc-theatre { padding-inline: 12px; }
+  .mc-theatre[data-reading="both"] .shared-live-mc-modal-body { padding-inline: 14px; }
+  .mc-theatre[data-reading="both"] .mc-columns { column-gap: 44px; }
 }
 .mc-theatre[data-reading="both"] .mc-columns::before {
   content: "";
@@ -1121,16 +1104,10 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .mc-theatre.shared-live-active { animation: mc-light .35s ease-out; }
-  .mc-theatre .shared-live-mc-modal-container::before,
-  .mc-theatre .shared-live-mc-modal-container::after { animation: mc-curtain .65s ease-out; }
-  .mc-theatre.mc-closing .shared-live-mc-modal-container::before,
-  .mc-theatre.mc-closing .shared-live-mc-modal-container::after { animation: mc-close .24s ease-in forwards; }
   .mc-theatre .mc-playbill { animation: mc-light .4s ease-out; }
   .mc-theatre .shared-live-mc-modal-body { animation: mc-light .42s .15s backwards; }
 }
 @keyframes mc-light { from { opacity: 0; } to { opacity: 1; } }
-@keyframes mc-curtain { from { width: 50%; } to { width: 15%; } }
-@keyframes mc-close { from { width: 15%; } to { width: 50%; } }
 
 /* ===== 可点击 setlist 项 ===== */
 .shared-live-setlist-clickable .shared-live-track-title {

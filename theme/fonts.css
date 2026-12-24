@@ -1,0 +1,16 @@
+[lang|="ja"]{
+  --zh:JaSer,Ser,"Noto Serif JP","Yu Mincho",serif;
+  --ui:Sans,JaSans,Zh,"Noto Sans JP","Yu Gothic",sans-serif;
+  --display:Reg,var(--zh);
+  --italic:Slant,var(--zh);
+  --pair:Did,var(--zh);
+}
+@font-face{font-family:Reg;src:url(Reg.woff) format("woff");font-display:swap}
+@font-face{font-family:Slant;src:url(Slant.woff) format("woff");font-display:swap}
+@font-face{font-family:Did;src:url(Did.woff) format("woff");font-display:swap}
+@font-face{font-family:Sans;src:url(Sans.woff) format("woff");font-display:swap}
+@font-face{font-family:Figure;src:url(Figure.woff) format("woff");unicode-range:U+0030-0039;font-display:swap}
+@font-face{font-family:Ser;src:url(Ser.woff2?v=ccba9c89e0252b63) format("woff2");font-display:swap}
+@font-face{font-family:Zh;src:url(Zh.woff2?v=ccba9c89e0252b63) format("woff2");font-display:swap}
+@font-face{font-family:JaSer;src:url(JaSer.woff2?v=ccba9c89e0252b63) format("woff2");font-display:swap}
+@font-face{font-family:JaSans;src:url(JaSans.woff2?v=ccba9c89e0252b63) format("woff2");font-display:swap}

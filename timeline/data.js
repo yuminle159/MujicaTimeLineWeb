@@ -5546,10 +5546,6 @@ var timelineData = [
     description: "与 青木阳菜 一同出演 ，介绍MyGO!!!!!、Ave Mujica特集\n每日主题分别为：\n8/17 介绍两支乐队的角色\n8/18 青木阳菜谈 MyGO!!!!! 的魅力\n8/19 米泽茜谈 Ave Mujica 的魅力\n8/20 两位嘉宾在意哪位角色\n8/21 真人乐队 MyGO!!!!! 的魅力",
     tag: "program",
     media: [
-      { type: "image", src: "../images/entame-cafe-202608-01.webp" },
-      { type: "image", src: "../images/entame-cafe-202608-01.webp" },
-      { type: "image", src: "../images/entame-cafe-202608-01.webp" },
-      { type: "image", src: "../images/entame-cafe-202608-01.webp" },
       { type: "image", src: "../images/entame-cafe-202608-01.webp" }
     ]
   },
@@ -5561,10 +5557,6 @@ var timelineData = [
     description: "与 青木阳菜 一同出演 ，介绍MyGO!!!!!、Ave Mujica特集\n每日主题分别为：\n8/24 真人乐队 Ave Mujica 的魅力\n8/25 青木阳菜的声优与音乐人工作\n8/26 米泽茜的声优与音乐人工作\n8/27 动画配音趣事\n8/28 聊聊续作可能会如何发展",
     tag: "program",
     media: [
-      { type: "image", src: "../images/entame-cafe-202608-01.webp" },
-      { type: "image", src: "../images/entame-cafe-202608-01.webp" },
-      { type: "image", src: "../images/entame-cafe-202608-01.webp" },
-      { type: "image", src: "../images/entame-cafe-202608-01.webp" },
       { type: "image", src: "../images/entame-cafe-202608-01.webp" }
     ]
   }

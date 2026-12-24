@@ -70,7 +70,7 @@
       const comingSoon = isComingSoon(release);
       const secondaryTitle = release.title && release.title !== mainTitle ? release.title : '';
       const prompt = '<div class="coming-prompt" aria-hidden="true"><strong>COMING SOON</strong><span>请关注官方发售并支持购买</span></div>';
-      return `<button class="release-row${comingSoon ? ' is-coming-soon' : ''}" data-release-id="${escapeHTML(release.id)}"${comingSoon ? ' aria-label="Coming soon. Please support the official release."' : ''}>${comingSoon ? '<span class="coming-ribbon" aria-hidden="true">COMING SOON</span>' : ''}<div class="row-cover">${coverStack}${covers.length > 1 ? `<span class="cover-count">${covers.length} COVERS</span>` : ''}</div><div class="row-main"><div class="row-type">${escapeHTML(release.type)}</div><h2>${escapeHTML(mainTitle)}</h2>${secondaryTitle ? `<p>${escapeHTML(secondaryTitle)}</p>` : ''}<div class="row-date">${escapeHTML(release.release_date)}</div><div class="release-tags"><span>${release.editions.length} EDITION${release.editions.length === 1 ? '' : 'S'}</span>${release.formats.map(format => `<span class="media">${escapeHTML(format)}</span>`).join('')}</div></div><aside class="row-aside">${comingSoon ? prompt : ''}<div class="catalog">${escapeHTML(catalog)}</div><div class="chart-rank"><small>ORICON WEEKLY</small><span class="chart-summary">${escapeHTML(rank)} - <span class="chart-sales${firstWeekSalesIsNoData ? ' is-no-data' : ''}">${escapeHTML(firstWeekSales)}</span></span></div><div class="open-mark">OPEN <span data-native-emoji aria-hidden="true">↗</span></div></aside></button>`;
+      return `<button class="release-row${comingSoon ? ' is-coming-soon' : ''}" data-release-id="${escapeHTML(release.id)}"${comingSoon ? ' aria-label="Coming soon. Please support the official release."' : ''}>${comingSoon ? '<span class="coming-ribbon" aria-hidden="true">COMING SOON</span>' : ''}<div class="row-cover">${coverStack}${covers.length > 1 ? `<span class="cover-count">${covers.length} COVERS</span>` : ''}</div><div class="row-main"><div class="row-type">${escapeHTML(release.type)}</div><h2 lang="${release.title_jp ? "ja" : "zh-CN"}">${escapeHTML(mainTitle)}</h2>${secondaryTitle ? `<p>${escapeHTML(secondaryTitle)}</p>` : ''}<div class="row-date">${escapeHTML(release.release_date)}</div><div class="release-tags"><span>${release.editions.length} EDITION${release.editions.length === 1 ? '' : 'S'}</span>${release.formats.map(format => `<span class="media">${escapeHTML(format)}</span>`).join('')}</div></div><aside class="row-aside">${comingSoon ? prompt : ''}<div class="catalog">${escapeHTML(catalog)}</div><div class="chart-rank"><small>ORICON WEEKLY</small><span class="chart-summary">${escapeHTML(rank)} - <span class="chart-sales${firstWeekSalesIsNoData ? ' is-no-data' : ''}">${escapeHTML(firstWeekSales)}</span></span></div><div class="open-mark">OPEN <span data-native-emoji aria-hidden="true">↗</span></div></aside></button>`;
     }
     function openRelease(id, updateHash = true) {
       const opened = DiscographyModal.open(id, {
@@ -109,4 +109,12 @@
     }
     const sharedRelease = location.hash.startsWith('#discography=') ? decodeURIComponent(location.hash.slice(13)) : '';
     if (!directReleaseId && sharedRelease) { const release = discographyData.find(item => item.hash_id === sharedRelease); if (release) openRelease(release.id); }
-  })();
+    window.addEventListener('hashchange', () => {
+    let hash;
+    try { hash=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    OverlayManager.dismissForNavigation();
+    if(!hash.startsWith('discography='))return;
+    const release=discographyData.find(item=>item.hash_id===hash.slice(12));
+    if(release)openRelease(release.id);
+  });
+})();
