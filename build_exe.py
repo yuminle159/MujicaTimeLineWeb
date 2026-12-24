@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 将 build_gui.py 打包为单个自包含的 wijipedia_数据更新工具.exe
-需要安装: pip install pyinstaller openpyxl Pillow sudachipy sudachidict_small jieba
+需要安装: pip install pyinstaller openpyxl Pillow sudachipy sudachidict_small jieba tkinterdnd2 fonttools Brotli
 """
 
 import subprocess
@@ -34,6 +34,8 @@ required_modules = {
     "sudachidict_small": "sudachidict_small",
     "jieba": "jieba",
     "tkinterdnd2": "tkinterdnd2",
+    "fontTools": "fonttools",
+    "brotli": "Brotli",
 }
 missing_packages = [
     package_name
@@ -82,6 +84,8 @@ cmd = [
     "--collect-all", "sudachidict_small",
     "--collect-all", "jieba",
     "--collect-all", "tkinterdnd2",
+    "--collect-submodules", "fontTools.ttLib.tables",
+    "--hidden-import", "brotli",
     "--clean",
     script
 ]

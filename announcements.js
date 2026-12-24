@@ -6,8 +6,8 @@ window.ANNOUNCEMENTS = [
     "pinned": true
   },
   {
-    "date": "2026.09.14",
-    "msg": "内容更新请见Something New推送，本板块记录公告&功能更新",
+    "date": "2026.12.24",
+    "msg": "UI整体式样更新",
     "pinned": true
   },
   {
@@ -73,6 +73,11 @@ window.ANNOUNCEMENTS = [
   {
     "date": "2026.09.14",
     "msg": "1.Live数据分析内容优化 2.Songs词云内容优化",
+    "pinned": false
+  },
+  {
+    "date": "2026.09.14",
+    "msg": "内容更新请见Something New推送，本板块记录公告&功能更新",
     "pinned": false
   },
   {

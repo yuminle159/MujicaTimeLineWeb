@@ -67,7 +67,7 @@
       const matchesSearch = !query ||
         (item.title && item.title.toLowerCase().includes(query)) ||
         (item.interviewee && item.interviewee.toLowerCase().includes(query));
-      return matchesTranslation && matchesSearch;
+      return matchesTranslation && matchesSearch && (!window.duoOnly || (item.interviewee.includes('佐佐木李子')&&item.interviewee.includes('高尾奏音')));
     });
 
     resultCount.textContent = filtered.length + " 条结果";
@@ -138,7 +138,7 @@
     const directIndex = interviewData.findIndex(function (item) { return item.title === directInterviewTitle; });
     const cleanUrl = new URL(window.location.href);
     cleanUrl.searchParams.delete("interview");
-    history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+    window.history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
     if (directIndex >= 0) InterviewOverlay.open(directIndex);
   }
 
@@ -149,4 +149,10 @@
       setTimeout(function () { InterviewOverlay.openByHash(hashId); }, 200);
     }
   }
+  window.addEventListener('hashchange', () => {
+    let hash;
+    try { hash=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    OverlayManager.dismissForNavigation();
+    if(hash)InterviewOverlay.openByHash(hash);
+  });
 })();

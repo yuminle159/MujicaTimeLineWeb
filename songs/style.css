@@ -239,11 +239,11 @@ body {
 
 /* ===== 唱片收藏架 ===== */
 .cover-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(var(--cover-size),1fr)); gap:28px var(--cover-gap); align-items:start; }
-.cover-card { --record-accent:#bda574; position:relative; display:block; width:100%; min-width:0; margin:0; padding:0; border:0; border-radius:3px; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .3s var(--md-easing-emphasized); }
+.cover-card { --record-accent:#bda574; position:relative; display:block; width:100%; min-width:0; margin:0; padding:0; border:0; border-radius:3px; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .cover-card.type-cover { --record-accent:#839fba; }
 .cover-card.type-other { --record-accent:#99918b; }
 .cover-card:focus-visible { outline:2px solid #df8d83; outline-offset:7px; }
-.record-sleeve { position:relative; display:block; padding:0 8px 8px 0; isolation:isolate; }
+.record-sleeve { position:relative; display:block; padding:0 8px 8px 0; isolation:isolate; transition:transform .3s var(--md-easing-emphasized); }
 .record-back { position:absolute; z-index:-1; inset:5px 0 0 5px; border:1px solid #45403b; border-radius:2px; background:repeating-linear-gradient(90deg,#24201e 0 2px,#2c2724 2px 3px); box-shadow:2px 4px 9px #0005; transition:transform .35s var(--md-easing-emphasized),border-color .3s; }
 .record-back::after { content:""; position:absolute; inset:8px 4px 8px auto; width:1px; background:#645647; opacity:.5; }
 .record-face { position:relative; display:block; aspect-ratio:1; overflow:hidden; padding:5px; border:1px solid #44382b; border-color:color-mix(in srgb,var(--record-accent) 38%,#242020); border-radius:2px; background:linear-gradient(135deg,#302a26,#171514); box-shadow:0 5px 14px #0008,inset 0 0 0 1px #ffffff05; transition:transform .35s var(--md-easing-emphasized),box-shadow .3s,border-color .3s; }
@@ -279,12 +279,12 @@ body {
 .cover-card:focus-visible .record-face { border-color:#bf635b; box-shadow:0 7px 20px #0009,0 0 18px #ba3a2a15; }
 .cover-card:focus-visible .song-open-arrow { opacity:1; color:#df8d83; }
 @media (hover:hover) and (pointer:fine) {
-  .cover-card:hover { transform:translateY(-5px); }
+  .cover-card:hover .record-sleeve { transform:translateY(-5px); }
   .cover-card:hover .record-face { transform:translate(-3px,-2px); border-color:#bf635b; box-shadow:0 10px 24px #0009,0 0 18px #ba3a2a18; }
   .cover-card:hover .record-back { transform:translate(3px,1px); border-color:#66504a; }
   .cover-card:hover .cover-overlay { opacity:1; }
   .cover-card:hover .record-face img,.cover-card:hover .cover-placeholder { filter:brightness(.3) blur(2px); }
-  .cover-card:hover .song-open-arrow { opacity:1; color:#df8d83; transform:translate(2px,-2px); }
+  .cover-card:hover .song-open-arrow { opacity:1; color:#df8d83; }
 }
 .cover-card:active .record-face { transform:translateY(1px); }
 @media (max-width:480px) {
@@ -300,9 +300,9 @@ body {
   .cover-countdown-badge { font-size:8px; padding:4px 6px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .cover-card,.record-face,.record-back,.song-open-arrow,.cover-overlay,.record-face img,.cover-placeholder { transition:none; }
+  .record-sleeve,.record-face,.record-back,.song-open-arrow,.cover-overlay,.record-face img,.cover-placeholder { transition:none; }
   .cover-info-icon .hexagram-ring { animation:none; }
-  .cover-card:hover,.cover-card:hover .record-face,.cover-card:hover .record-back,.cover-card:hover .song-open-arrow { transform:none; }
+  .cover-card:hover .record-sleeve,.cover-card:hover .record-face,.cover-card:hover .record-back { transform:none; }
 }
 
 /* ===== 意图感应式返回顶部 ===== */

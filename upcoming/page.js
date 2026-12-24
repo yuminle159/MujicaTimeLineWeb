@@ -95,6 +95,7 @@
     const title = document.createElement("span");
     title.className = "row-title";
     title.textContent = item.title;
+    if (window.hasKana(item.title)) title.lang = "ja";
 
     const countdownLabel = document.createElement("span");
     countdownLabel.className = "row-countdown is-" + countdown.state;

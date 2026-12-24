@@ -76,10 +76,10 @@
   function sourceHTML(comment) {
     if (!comment.source) return "";
     if (/^(https?:\/\/|[.\/])/i.test(comment.source)) {
-      return '<div class="shared-song-source"><a href="' + escapeHTML(comment.source) + '" target="_blank" rel="noopener">&#128279; 出处</a></div>';
+      return '<div class="shared-song-source"><a href="' + escapeHTML(comment.source) + '" target="_blank" rel="noopener">↗ 出处</a></div>';
     }
     if (global.InterviewOverlay && global.InterviewOverlay.hasTitle(comment.source)) {
-      return '<div class="shared-song-source"><button type="button" data-song-interview="' + escapeHTML(comment.source).replace(/"/g, "&quot;") + '">&#128279; ' + escapeHTML(comment.source) + '</button></div>';
+      return '<div class="shared-song-source"><button type="button" data-song-interview="' + escapeHTML(comment.source).replace(/"/g, "&quot;") + '">↗ ' + escapeHTML(comment.source) + '</button></div>';
     }
     return '<div class="shared-song-source is-text">' + escapeHTML(comment.source) + '</div>';
   }
@@ -159,34 +159,34 @@
   }
 
   function renderLeft(song) {
-    const cnTitle = song.name ? '<div class="shared-song-title-cn">' + escapeHTML(song.name) + '</div>' : "";
+    const cnTitle = song.name && song.name_jp && song.name!==song.name_jp ? '<div class="shared-song-title-cn">' + escapeHTML(song.name) + '</div>' : "";
     const credits = song.lyricist && song.composer && song.lyricist === song.composer
-      ? '<div><span class="shared-song-meta-label">作词 · 作曲</span><span>' + escapeHTML(song.lyricist) + '</span></div>'
-      : (song.lyricist ? '<div><span class="shared-song-meta-label">作词</span><span>' + escapeHTML(song.lyricist) + '</span></div>' : "") +
-        (song.composer ? '<div><span class="shared-song-meta-label">作曲</span><span>' + escapeHTML(song.composer) + '</span></div>' : "");
+      ? '<div><span class="shared-song-meta-label">作词 / 作曲</span><span lang="ja">' + escapeHTML(song.lyricist) + '</span></div>'
+      : (song.lyricist ? '<div><span class="shared-song-meta-label">作词</span><span lang="ja">' + escapeHTML(song.lyricist) + '</span></div>' : "") +
+        (song.composer ? '<div><span class="shared-song-meta-label">作曲</span><span lang="ja">' + escapeHTML(song.composer) + '</span></div>' : "");
     const discographyData = currentOptions.discography || [];
     const appearances = song.appearances && song.appearances.length
       ? '<div class="shared-song-appearances"><span class="shared-song-meta-label">收录CD</span>' + song.appearances.map(function (item) {
         const discographyIndex = global.DiscographyModal ? global.DiscographyModal.findByTitle(item, discographyData) : -1;
         const content = '<i aria-hidden="true"></i>' + escapeHTML(item);
         return discographyIndex >= 0
-          ? '<button class="shared-song-cd is-link" type="button" data-song-discography="' + discographyIndex + '">' + content + '</button>'
-          : '<span class="shared-song-cd">' + content + '</span>';
+          ? '<button class="shared-song-cd is-link" lang="ja" type="button" data-song-discography="' + discographyIndex + '">' + content + '</button>'
+          : '<span class="shared-song-cd" lang="ja">' + content + '</span>';
       }).join("") + '</div>'
       : "";
     overlay.dataset.record = song.type === "Original" ? "original" : song.type === "Cover" ? "cover" : "other";
     const artwork = song.cover
       ? '<img class="shared-song-cover" src="' + escapeHTML(song.cover) + '" alt="' + escapeHTML(song.name_jp || song.name).replace(/"/g, "&quot;") + '">'
-      : '<div class="shared-song-cover shared-song-cover-unknown"><i></i><strong>' + escapeHTML(song.name_jp || song.name) + '</strong><small>封面待公开</small></div>';
+      : '<div class="shared-song-cover shared-song-cover-unknown"><i></i><strong lang="' + (song.name_jp ? 'ja' : 'zh-CN') + '">' + escapeHTML(song.name_jp || song.name) + '</strong><small>封面待公开</small></div>';
     left.innerHTML = '<div class="shared-song-sleeve"><div class="shared-song-face">' + artwork + '</div></div>' +
-      '<div class="shared-song-title" id="sharedSongModalTitle">' + escapeHTML(song.name_jp || song.name) + '</div>' + cnTitle +
+      '<div class="shared-song-title" id="sharedSongModalTitle" lang="' + (song.name_jp ? 'ja' : 'zh-CN') + '">' + escapeHTML(song.name_jp || song.name) + '</div>' + cnTitle +
       (song.type ? '<span class="shared-song-type">' + escapeHTML(song.type) + '</span>' : "") +
       '<button class="shared-song-meta-toggle" type="button" data-song-meta-toggle aria-expanded="false" aria-controls="sharedSongMeta">展开详细信息</button>' +
       '<div class="shared-song-meta" id="sharedSongMeta">' +
       (song.release_date ? '<div><span class="shared-song-meta-label">首发日期</span><span>' + escapeHTML(song.release_date) + '</span></div>' : "") +
       (song.album ? '<div><span class="shared-song-meta-label">首发形式</span><span>' + escapeHTML(song.album) + '</span></div>' : "") +
       credits +
-      (song.arranger ? '<div><span class="shared-song-meta-label">编曲</span><span>' + escapeHTML(song.arranger) + '</span></div>' : "") +
+      (song.arranger ? '<div><span class="shared-song-meta-label">编曲</span><span lang="ja">' + escapeHTML(song.arranger) + '</span></div>' : "") +
       (song.first_stage ? '<div><span class="shared-song-meta-label">首次登台</span><span>' + escapeHTML(song.first_stage) + '</span></div>' : "") +
       (song.mv_url ? '<div><span class="shared-song-meta-label">MV链接</span><a href="' + escapeHTML(song.mv_url) + '" target="_blank" rel="noopener">观看 MV <span data-native-emoji aria-hidden="true">&#8599;</span></a></div>' : "") +
       appearances + '</div>';
@@ -198,8 +198,16 @@
     const tabs = commentGroups.map(function (comment, index) {
       return '<button type="button" class="shared-song-comment-tab' + (index === 0 ? ' active' : '') + '" data-song-comment="' + index + '">' + escapeHTML(comment.name) + '</button>';
     }).join("");
-    return '<section class="shared-song-section"><div class="shared-song-section-head shared-song-comment-head"><h3>Comment</h3><div class="shared-song-comment-tabs">' + tabs + '</div></div>' +
+    return '<section class="shared-song-section"><div class="shared-song-section-head shared-song-comment-head"><h3>Comments</h3><div class="shared-song-comment-tabs">' + tabs + '</div></div>' +
       '<div class="shared-song-comment-body"><div class="shared-song-comment-text">' + groupHTML(commentGroups[0]) + '</div></div></section>';
+  }
+
+  // The same two folios stay in place while the small seal changes.
+  function copyMark() {
+    return '<svg class="copy-folio" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35">' +
+      '<path d="M4.7 17.4H2.8V2h12v1.7M6.6 5.5h10.8l3.5 3.6v12.6H6.6zM17.2 5.8v3.6h3.4"/>' +
+      '<path class="folio-star" fill="currentColor" stroke="none" d="M13.7 8.2c.4 4.5 1 5.2 5.1 5.6-4.1.5-4.7 1.1-5.1 5.7-.5-4.6-1.1-5.2-5.2-5.7 4.1-.4 4.7-1.1 5.2-5.6Z"/>' +
+      '<path class="folio-tick" d="m9.9 14.1 2.6 2.8 5.2-6"/></svg>';
   }
 
   function renderLyrics(song, expandForMissingHistory) {
@@ -211,9 +219,9 @@
     const rows = [];
     for (let index = 0; index < Math.max(jp.length, cn.length); index += 1) {
       const empty = !(jp[index] || "").trim() && !(cn[index] || "").trim();
-      rows.push('<div class="shared-song-lyrics-row' + (empty ? ' is-empty' : '') + '"><span>' + escapeHTML(jp[index] || "") + '</span><span>' + escapeHTML(cn[index] || "") + '</span></div>');
+      rows.push('<div class="shared-song-lyrics-row' + (empty ? ' is-empty' : '') + '"><span lang="ja">' + escapeHTML(jp[index] || "") + '</span><span lang="zh-CN">' + escapeHTML(cn[index] || "") + '</span></div>');
     }
-    return '<section class="shared-song-section shared-song-lyrics' + (expandForMissingHistory ? ' is-expanded' : '') + '"><div class="shared-song-section-head"><h3>Lyrics</h3><div class="shared-song-lyrics-actions"><button class="shared-song-mode-button" type="button" data-song-action="lyrics-mode" aria-pressed="false">Lyrics Mode</button><button type="button" data-song-action="copy">&#128203; 复制</button></div></div><div class="shared-song-lyrics-columns">' + rows.join("") + '</div></section>';
+    return '<section class="shared-song-section shared-song-lyrics' + (expandForMissingHistory ? ' is-expanded' : '') + '"><div class="shared-song-section-head"><h3>Lyrics</h3><div class="shared-song-lyrics-actions"><button class="shared-song-mode-button" type="button" data-song-action="lyrics-mode" aria-pressed="false">Lyrics Mode</button><button type="button" data-song-action="copy" title="复制中日双语歌词">' + copyMark() + '<span aria-live="polite">复制</span></button></div></div><div class="shared-song-lyrics-columns">' + rows.join("") + '</div></section>';
   }
 
   function renderHistory(song) {
@@ -257,11 +265,24 @@
       liveMode.addEventListener("click", function () { toggleFocusMode("live"); });
     }
     if (copy) {
-      copy.addEventListener("click", function () {
+      let reset;
+      const label = copy.querySelector("span");
+      copy.addEventListener("click", async function () {
         const text = '《' + (currentSong.name_jp || currentSong.name) + '》\n\n[JP]\n' + (currentSong.lyrics_jp || "").replace(/\\n/g, "\n") + '\n\n[CN]\n' + (currentSong.lyrics_cn || "").replace(/\\n/g, "\n");
-        const done = function () { copy.textContent = "已复制"; setTimeout(function () { copy.textContent = "📋 复制"; }, 1500); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
-        else { fallbackCopy(text); done(); }
+        let ok;
+        try {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        } catch (_) {
+          ok = fallbackCopy(text);
+        }
+        clearTimeout(reset);
+        copy.classList.toggle("is-copied", ok);
+        label.textContent = ok ? "已复制" : "复制失败";
+        reset = setTimeout(function () {
+          copy.classList.remove("is-copied");
+          label.textContent = "复制";
+        }, 1800);
       });
     }
   }
@@ -290,11 +311,21 @@
 
   function fallbackCopy(text) {
     const input = document.createElement("textarea");
+    const focused = document.activeElement;
     input.value = text;
+    input.readOnly = true;
+    input.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
     document.body.appendChild(input);
-    input.select();
-    document.execCommand("copy");
-    input.remove();
+    try {
+      input.select();
+      input.setSelectionRange(0, text.length);
+      return document.execCommand("copy");
+    } catch (_) {
+      return false;
+    } finally {
+      input.remove();
+      if (focused) focused.focus({ preventScroll: true });
+    }
   }
 
   function pageOrder(settings) {
@@ -351,7 +382,7 @@
       const hasLiveHistory = !!(song.live_history && song.live_history.length);
       right.classList.remove("lyrics-focus-mode", "live-focus-mode");
       resetFocusModeHeight();
-      right.innerHTML = renderComments(song) + renderLyrics(song, !hasLiveHistory) + renderHistory(song) || '<div class="shared-song-empty">暂无更多信息</div>';
+      right.innerHTML = renderComments(song) + renderLyrics(song, !hasLiveHistory) + renderHistory(song) || window.projectMedia(song.hash_id);
       wireActions();
       detailScroller().scrollTop = savedScrollTop;
       overlay.classList.add("open");
@@ -390,7 +421,7 @@
 
     activate();
     document.body.style.overflow = "hidden";
-    if (settings.updateHash) history.replaceState(null, "", "#song=" + encodeURIComponent(song.hash_id));
+    if (settings.updateHash) window.history.replaceState(null, "", "#song=" + encodeURIComponent(song.hash_id));
     return true;
   }
 
@@ -405,7 +436,7 @@
     resetFocusModeHeight();
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
-    if (options.updateHash && location.hash.startsWith("#song=")) history.replaceState(null, "", location.pathname + location.search);
+    if (options.updateHash && window.location.hash.startsWith("#song=")) window.history.replaceState(null, "", window.location.pathname + window.location.search);
     currentSong = null;
     commentGroups = [];
     currentOptions = {};
@@ -446,7 +477,7 @@
       toggle.setAttribute("aria-expanded", "true");
       toggle.textContent = "收起详细信息";
     }
-    right.innerHTML = renderComments(currentSong) + renderLyrics(currentSong, !(currentSong.live_history || []).length) + renderHistory(currentSong) || '<div class="shared-song-empty">暂无更多信息</div>';
+    right.innerHTML = renderComments(currentSong) + renderLyrics(currentSong, !(currentSong.live_history || []).length) + renderHistory(currentSong) || window.projectMedia(currentSong.hash_id);
     wireActions();
     scroller.scrollTop = scrollTop;
     revealSongHit(currentSearchHit);

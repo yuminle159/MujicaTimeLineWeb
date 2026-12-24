@@ -545,7 +545,8 @@ def run_update(selected_modules, do_webp, log_func):
                         count, mc = generate_all.generate_live(wb)
                         return f"live/data.js · {count} 场演唱会" + (f" · {mc} 个 MC" if mc else "")
                     if mod_id == "timeline" and "timeline" in sheets:
-                        return f"timeline/data.js · {generate_all.generate_timeline(wb)} 条事件"
+                        # 自检时生成目录是临时目录，图片仍在项目中。
+                        return f"timeline/data.js · {generate_all.generate_timeline(wb, media_root=PROJECT_DIR)} 条事件"
                     if mod_id == "gallery_images" and "gallery_images" in sheets:
                         return f"gallery/data.js · {generate_all.generate_gallery(wb)} 张图片"
                     if mod_id == "interview" and "interview" in sheets:
@@ -585,7 +586,7 @@ def run_update(selected_modules, do_webp, log_func):
                 log_func(f"[FAIL] 全局搜索：{exc.cause}")
 
             try:
-                version, output = capture_output(lambda: generate_all.inject_version())
+                version, output = capture_output(lambda: generate_all.inject_version(log_func))
                 add_detail("版本号注入", output)
                 result["success"].append(("版本号注入", f"v={version}"))
                 log_func(f"[OK] 版本号注入：v={version}")
@@ -1182,11 +1183,15 @@ def main():
         return
     if "--smoke-test-update" in sys.argv:
         import json
+        import shutil
         import tempfile
         import generate_all
         # 验证实际更新流程，但把生成文件和版本注入放到临时目录。
         with tempfile.TemporaryDirectory() as test_dir:
             generate_all.ROOT = test_dir
+            theme = Path(test_dir) / "theme"
+            theme.mkdir()
+            shutil.copyfile(Path(PROJECT_DIR) / "theme/fonts.css", theme / "fonts.css")
             generate_all.OUTPUTS = {
                 key: os.path.join(test_dir, os.path.relpath(path, PROJECT_DIR))
                 for key, path in generate_all.OUTPUTS.items()
@@ -1195,6 +1200,9 @@ def main():
                 os.makedirs(os.path.dirname(path), exist_ok=True)
             modules = [m["id"] for m in discover_sheets()]
             result = run_update(modules, False, lambda msg: None)
+            for name in ("Ser.woff2", "Zh.woff2", "JaSer.woff2", "JaSans.woff2"):
+                if not (theme / name).is_file():
+                    raise RuntimeError(f"未生成 {name}：{result['failed']}")
             # 数据模块 + 全局搜索 + Upcoming + 版本号注入。
             if result["failed"] or len(result["success"]) != len(modules) + 3:
                 raise RuntimeError(json.dumps(result, ensure_ascii=False))

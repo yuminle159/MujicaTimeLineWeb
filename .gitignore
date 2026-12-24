@@ -10,3 +10,6 @@ __pycache__/
 /exe-*-test.log
 /_backups/
 /_reports/
+
+/.tmp/browser/
+/.tmp/ui-*

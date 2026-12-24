@@ -23,6 +23,7 @@ from timeline_checks import check_timeline
 ROOT = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
 SEARCH_INDEX_PREFIX = "window.WIJIPEDIA_SEARCH_INDEX = "
 GENERATED_FILES = (
+    "theme/fonts.css", "theme/Ser.woff2", "theme/Zh.woff2", "theme/JaSer.woff2", "theme/JaSans.woff2",
     "announcements.js", "something-new.js", "search-index.js", "search-bodies.js",
     "songs/data.js", "songs/lyrics-atlas-data.js", "live/data.js", "timeline/data.js",
     "gallery/data.js", "interview/data.js", "discography/data.js", "upcoming/events.js",
@@ -121,7 +122,7 @@ def _asset_candidates(root: Path, value: str) -> list[Path]:
     while cleaned.startswith("../"):
         cleaned = cleaned[3:]
     candidates = [root / cleaned]
-    if not cleaned.startswith(("images/", "icons/", "_data/")):
+    if not cleaned.startswith(("images/", "icons/", "assets/", "_data/")):
         candidates.extend((root / "images" / cleaned, root / "_data" / cleaned))
     return candidates
 
@@ -196,7 +197,7 @@ def check_project(root: Path | str = ROOT, log_func: Callable[[str], None] | Non
                     add("ERROR", f"{sheet_name}!{row_number}", f"引用的{label}不存在：{value}")
 
         asset_fields = {
-            "songs": ("cover",), "lives": ("poster", "kv"), "gallery_images": ("filename",),
+            "songs": ("cover",), "lives": ("poster", "kv", "banner"), "gallery_images": ("filename",),
             "interview": ("poster",), "discography_releases": ("cover",),
             "discography_editions": ("cover",), "backstage": ("photo",),
         }
@@ -359,7 +360,7 @@ def generate_all_content(root: Path | str = ROOT, log_func: Callable[[str], None
         log_func(f"[OK] 全局搜索：{results['全局搜索']}")
         results["Upcoming"] = "upcoming/events.js 已更新"
         log_func("[OK] Upcoming：upcoming/events.js 已更新")
-        version = generator.inject_version()
+        version = generator.inject_version(log_func)
         results["缓存版本"] = version
         log_func(f"[OK] 缓存版本：v={version}")
     finally:

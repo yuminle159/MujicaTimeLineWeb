@@ -35,9 +35,9 @@ function renderMarkdown(html, options) {
   //    浏览器解析无效 HTML 时会进行不可预测的 DOM 重构，导致图片等后续内容被误包入 .md-original
   html = html.replace(/\[original\]([\s\S]*?)\[\/original\]/g, function(match, content) {
     if (/<p>|<\/p>/.test(content)) {
-      return '<div class="md-original">' + content + '</div>';
+      return '<div class="md-original" lang="ja">' + content + '</div>';
     }
-    return '<span class="md-original">' + content + '</span>';
+    return '<span class="md-original" lang="ja">' + content + '</span>';
   });
 
   // 3. 只接受 c 加数字，闭合标签须按相同顺序重复整个组合。
@@ -111,6 +111,7 @@ function renderMcColumns(jp, cn) {
   function addCell(lang, line) {
     const cell = document.createElement("div");
     cell.className = "mc-col mc-col-" + lang;
+    cell.lang = lang === "jp" ? "ja" : "zh-CN";
     if (line) cell.append(line);
     grid.append(cell);
   }

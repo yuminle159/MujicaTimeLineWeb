@@ -69,6 +69,7 @@
         typeof entry.deactivate !== "function" || typeof entry.getElement !== "function") return false;
 
     entry.id = String(entry.id);
+    window.bookRecord?.(entry.hash);
     // 同一个灯箱内部翻页，保留父层和原先的关闭行为。
     if (options?.replaceTop && isTop(entry.type)) {
       stack[stack.length - 1] = entry;
@@ -123,6 +124,13 @@
   }
 
   global.OverlayManager = {
+    // A new fragment already owns the address. Dismiss layers without clearing it.
+    dismissForNavigation() {
+      if (!stack.length) return;
+      ownsRootHash = false;
+      while (stack.length) removeTop();
+      syncLayers();
+    },
     MAX_DEPTH: MAX_DEPTH,
     open: open,
     close: close,

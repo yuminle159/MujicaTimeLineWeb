@@ -1,5 +1,25 @@
 # 发布说明
 
+## 新版页面维护
+
+演出详情标题图在 `_data/data.xlsx` 的 `lives` 工作表 J 列 `banner` 指定。将图片放入项目的 `images` 目录，填写例如 `../images/live/现场全景.webp`（对应 `images/live/现场全景.webp`）。支持复用 `../assets/site/` 下的设计素材。保存后执行「完整更新并预览」。这列只控制详情标题图，不影响列表海报、主视觉按钮或首页精选。留空时有歌单的场次依次使用 `kv`、`poster`，无歌单场次保留居中公告。指定图片后两种场次都可显示标题图。
+
+日常仍然编辑 `_data/data.xlsx`、Markdown 和图片，再用更新工具执行「完整更新并预览」。八个栏目保留原地址。首页月历读取日程和演出索引，首页三场演出的曲序来自 `setlist`，全站搜索同时读取节目数据。请勿直接编辑生成的索引或 `dist/`。
+
+- `js/featured.js` 集中设置主推曲目、唱片、封面、用途、署名和相关日程。歌曲和唱片的 ID 取自详情网址等号后面的部分。前三条影像使用 YouTube 视频 ID，后两条日程使用站内别名。默认现场可在大阪、0th 和 6th 之间切换。
+- `js/curation.js` 保存精选专题、图像和栏目别名。首页按三场演出分别设计了版式。更换整场演出或改变曲目数量时，需同时检查 `js/site.js` 中对应的排版、幕间提示与摄影署名。
+- `theme/` 收录主题、字体和许可说明。`assets/` 收录精选图片和成员素材。`js/site.js` 负责公共导航、首页、搜索和月历，`js/section.js` 负责栏目内预筛选与返回状态。栏目独立加载自己的页面脚本和共享弹层。
+- 验收时检查「探索 → 曲目 → 歌曲详情 → 返回」、演出分段和返图、成员与访谈联动、月历跳转、手机幕间双语切换。旧网址和浏览器前进后退都应可用。
+- 公开发布前请核对设计交付包中 `docs/ASSET-NOTES.md` 和 `assets/manifest.json` 记录的图片来源及再发布许可，特别是成员立绘、面具、签名和舞台照片。
+
+### 中日文字体
+
+「完整更新并预览」、「仅重新生成 data」和单独构建发布目录时会检查全站用字。中文使用 Noto Serif SC 和 Noto Sans SC，日文原文使用 Noto Serif JP 和 Noto Sans JP，均为 Regular。模板通过 `lang="ja"` 标注日文原文，中文译文和操作按钮保留中文字体。新增双语内容继续填写原来的 Excel 或 Markdown 字段即可。
+
+用字变化后，工具重新生成 `theme/` 下的 `Ser.woff2`、`Zh.woff2`、`JaSer.woff2` 和 `JaSans.woff2`，同时刷新字体引用。用字不变时复用已有字库。请将字库、`theme/fonts.css` 和页面引用一起提交。
+
+本机已安装所需字体。在其他电脑生成新字库时，请安装 Noto Serif 和 Noto Sans 的 SC、JP 两个地区版本（`NotoSerifSC-VF.ttf`、`NotoSansSC-VF.ttf`、`NotoSerifJP-VF.ttf`、`NotoSansJP-VF.ttf`）。EXE 已包含压缩工具。直接使用 Python 时需安装 `fonttools` 和 `Brotli`，可运行 `python webfonts.py` 单独检查和更新字库。
+
 `main` 是源码分支；`deploy` 是只包含可公开网站文件的发布分支。服务器只需要检出 `deploy`。
 
 ## 日常发布

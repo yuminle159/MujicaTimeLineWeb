@@ -42,6 +42,7 @@
 .shared-song-modal {
   --binding-light: color-mix(in srgb, var(--record-accent) 72%, white);
   --spine-x: 340px;
+  --turn-size: 54px;
   position: relative;
   display: flex;
   width: 100%;
@@ -111,6 +112,10 @@
     margin-right: 12px;
     flex-basis: calc(var(--spine-x) - 12px);
     padding-right: 20px;
+    /* Keep the scroll viewport above the stationary previous-song fold. */
+    margin-bottom: var(--turn-size);
+    padding-bottom: 30px;
+    scroll-padding-block: 30px;
   }
   .shared-song-modal-left, .shared-song-modal-right {
     mask-image: linear-gradient(transparent 11px, black 30px, black calc(100% - 30px), transparent calc(100% - 11px));
@@ -118,23 +123,7 @@
   .shared-song-modal .shared-song-modal-close {
     top: 24px;
     right: 24px;
-    padding: 0;
-    border-color: transparent;
-    background: transparent;
     color: var(--binding-light);
-  }
-  .shared-song-modal-close::before {
-    content: "";
-    position: absolute;
-    inset: 4px;
-    transform: rotate(45deg);
-    background: linear-gradient(135deg, #232220, #0c0c0c);
-    border: 1px solid var(--record-edge);
-    box-shadow: inset 0 0 0 2px #111, inset 0 0 0 3px var(--record-wash);
-    z-index: -1;
-  }
-  .shared-song-modal-close:hover::before {
-    border-color: var(--record-accent);
   }
 }
 @media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
@@ -154,7 +143,7 @@
 }
 /* 纸页从内框翻起，透明的投影下仍能看到固定在封底的金属护角。 */
 .shared-song-turn {
-  --fold: 54px;
+  --fold: var(--turn-size);
   --paper-inset: 10px;
   position: absolute;
   bottom: 0;
@@ -251,23 +240,18 @@
   width: 36px;
   height: 36px;
   place-items: center;
-  border: 1px solid var(--md-outline, rgba(255,255,255,.12));
-  border-radius: 3px;
-  background: var(--md-surface-container, #0a0a0e);
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--md-on-surface-variant, #999);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
-  transition: all .2s ease;
+  transition: color .2s ease;
 }
-.shared-song-modal-close:hover { border-color: var(--md-primary, #cc2929); color: var(--md-primary, #cc2929); background: var(--record-wash); }
 .shared-song-modal-left {
-  position: sticky;
-  top: 0;
-  align-self: flex-start;
   display: flex;
   width: 340px;
-  max-height: 90vh;
   flex: 0 0 340px;
   flex-direction: column;
   align-items: center;
@@ -397,7 +381,7 @@
   .shared-song-binding > svg { width: 28px; }
   .shared-song-modal-overlay { align-items: stretch; padding: 0; }
   .shared-song-modal { display: block; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; overflow-x: hidden; overflow-y: auto; border: 0; border-radius: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-  .shared-song-modal-close { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); background: rgba(20,20,20,.92); box-shadow: 0 4px 16px rgba(0,0,0,.35); }
+  .shared-song-modal-close { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); }
   .shared-song-modal-left { position: static; display: grid; width: 100%; min-width: 0; max-height: none; padding: max(24px, env(safe-area-inset-top)) 64px 20px max(20px, env(safe-area-inset-left)); grid-template-columns: 88px minmax(0,1fr); gap: 7px 14px; align-items: start; overflow: visible; border-right: 0; border-bottom: 1px solid var(--md-outline-variant, rgba(255,255,255,.08)); }
   .shared-song-sleeve { width: 88px; margin: 0; padding: 0 4px 4px 0; grid-row: 1 / span 3; }
   .shared-song-face { padding: 2px; }

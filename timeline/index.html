@@ -1,22 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Timeline · 唯鸡百科</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script src="../js/font-loader.js?v=202612231749" data-font-url="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@400;600&display=swap"></script>
-  <link rel="stylesheet" href="style.css?v=202612231749">
-  <link rel="stylesheet" href="../css/local-search.css?v=202612231749">
-  <link rel="stylesheet" href="../css/quick-nav.css?v=202612231749">
-  <link rel="stylesheet" href="../css/emoji.css?v=202612231749">
-  <script defer src="../js/vendor/twemoji/twemoji.min.js?v=202612231749"></script>
-  <script defer src="../js/emoji.js?v=202612231749"></script>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../theme/fonts.css?v=0030875b69c91f3b">
+  <link rel="stylesheet" href="../timeline/style.css?v=202612241824">
+  <link rel="stylesheet" href="../css/local-search.css?v=202612241824">
+  <link rel="stylesheet" href="../css/emoji.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/design-tokens.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/common.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/timeline.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/shell.css?v=202612241824">
+  <script src="../js/resource-error.js?v=202612241824"></script>
+  <script defer src="../js/vendor/twemoji/twemoji.min.js?v=202612241824"></script>
+  <script defer src="../js/emoji.js?v=202612241824"></script>
 </head>
-<body>
-  <!-- 星空背景（固定在视口后方，随滚动产生视差） -->
+<body data-book="timeline">
+<div class="wi-shell"><div id="app"></div><dialog id="pop"></dialog><div id="msg" role="status"></div></div>
+<div id="chapter-title"></div>
+<!-- 星空背景（固定在视口后方，随滚动产生视差） -->
   <div class="stardust-bg" aria-hidden="true">
     <div class="stardust-layer" id="stars-base"></div>
     <div class="stardust-layer" id="stars-mid"></div>
@@ -27,11 +31,6 @@
   </div>
 
   <div class="timeline-page">
-    <header class="page-header">
-      <a href="../index.html" class="back-nav" aria-label="返回主页">&larr;Home</a>
-      <h1>TimeLine</h1>
-      <p>Band &amp; Nonrico</p>
-    </header>
 
     <div class="timeline-switches">
       <div class="view-switch" role="group" aria-label="时间线显示方式">
@@ -58,12 +57,12 @@
       <div class="focus-filter" aria-label="关注范围筛选">
         <div class="focus-filter-heading">
           <span>关注范围</span>
-          <button type="button" class="focus-switch-button filter-chip active" data-focus="all" aria-pressed="true"><span class="diamond">&#9670;</span> ALL</button>
+          <button type="button" class="focus-switch-button filter-chip active" data-focus="all" aria-pressed="true"><span class="diamond">◆</span> ALL</button>
         </div>
         <div class="focus-filter-panel">
           <div class="focus-switch" role="group" aria-label="事件关注范围">
-            <button type="button" class="focus-switch-button filter-chip" data-focus="organization" aria-pressed="false"><span class="diamond">&#9670;</span> 关注乐队</button>
-            <button type="button" class="focus-switch-button filter-chip" data-focus="personal" aria-pressed="false"><span class="diamond">&#9670;</span> 关注弄李</button>
+            <button type="button" class="focus-switch-button filter-chip" data-focus="organization" aria-pressed="false"><span class="diamond">◆</span> 关注乐队</button>
+            <button type="button" class="focus-switch-button filter-chip" data-focus="personal" aria-pressed="false"><span class="diamond">◆</span> 关注弄李</button>
           </div>
         </div>
       </div>
@@ -97,7 +96,7 @@
       <div class="timeline-calendar-layout">
         <div class="timeline-calendar-main">
           <div class="timeline-month-nav">
-            <button type="button" id="timelinePreviousMonth" aria-label="上个月">&#8592;</button>
+            <button type="button" id="timelinePreviousMonth" aria-label="上个月">←</button>
             <div class="timeline-month-picker-wrap">
               <button type="button" class="timeline-month-label" id="timelineMonthPickerToggle" aria-label="选择年份和月份" aria-expanded="false" aria-controls="timelineMonthPicker"><span id="timelineMonthLabel"></span><span class="timeline-month-caret" aria-hidden="true">⌄</span></button>
               <div class="timeline-month-picker" id="timelineMonthPicker" hidden>
@@ -106,7 +105,7 @@
                 <button type="button" id="timelineMonthJump">跳转</button>
               </div>
             </div>
-            <button type="button" id="timelineNextMonth" aria-label="下个月">&#8594;</button>
+            <button type="button" id="timelineNextMonth" aria-label="下个月">→</button>
           </div>
           <div class="timeline-calendar-scroll">
             <div class="timeline-weekdays" aria-hidden="true"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
@@ -125,29 +124,31 @@
   <!-- 详情模态框 -->
   <div class="tl-modal-overlay" id="tlModalOverlay">
     <div class="tl-modal-container">
-      <button class="tl-modal-close" id="tlModalClose">&times;</button>
+      <button class="tl-modal-close" id="tlModalClose">×</button>
       <div class="tl-modal-body" id="tlModalBody"></div>
     </div>
   </div>
 
   <!-- 图片灯箱 -->
   <div id="tlLightbox" class="tl-lightbox">
-    <button class="tl-lightbox-close">&times;</button>
-    <button class="tl-lightbox-arrow tl-lightbox-prev">&#10094;</button>
+    <button class="tl-lightbox-close">×</button>
+    <button class="tl-lightbox-arrow tl-lightbox-prev">❮</button>
     <div class="tl-lightbox-images" id="tlLightboxImages"></div>
     <span class="tl-lightbox-counter" id="tlLightboxCounter"></span>
-    <button class="tl-lightbox-arrow tl-lightbox-next">&#10095;</button>
+    <button class="tl-lightbox-arrow tl-lightbox-next">❯</button>
   </div>
 
   <!-- 返回顶部按钮 -->
   <button class="page-top-btn" id="pageTopBtn">↑Page Top</button>
 
-  <script src="../js/resource-error.js?v=202612231749"></script>
-  <script src="data.js?v=202612231749"></script>
-  <script src="page.js?v=202612231749"></script>
-  <script src="../js/quick-nav.js?v=202612231749"></script>
-  <script src="../js/page-memory.js?v=202612231749"></script>
-  <script src="../js/image-zoom.js?v=202612231749"></script>
-  <script async src="../js/cloudflare-analytics.js?v=202612231749"></script>
+<div class="wi-end"><button data-section="home">唯鸡百科</button><button data-up>返回顶部 ↑</button></div>
+  <script src="../js/featured.js?v=202612241824"></script>
+  <script src="../js/curation.js?v=202612241824"></script>
+  <script src="../js/site.js?v=202612241824"></script>
+  <script src="../timeline/data.js?v=202612241824"></script>
+  <script src="../timeline/page.js?v=202612241824"></script>
+  <script src="../js/image-zoom.js?v=202612241824"></script>
+  <script src="../js/section.js?v=202612241824"></script>
+  <script async src="../js/cloudflare-analytics.js?v=202612241824"></script>
 </body>
 </html>

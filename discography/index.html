@@ -1,32 +1,33 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="../favicon.ico">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Discography · 唯鸡百科</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script src="../js/font-loader.js?v=202612231749" data-font-url="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&family=Space+Grotesk:wght@400;600&display=swap"></script>
-  <link rel="stylesheet" href="style.css?v=202612231749">
-  <link rel="stylesheet" href="../css/discography-modal.css?v=202612231749">
-  <link rel="stylesheet" href="../css/live-drawer.css?v=202612231749">
-  <link rel="stylesheet" href="../css/song-modal.css?v=202612231749">
-  <link rel="stylesheet" href="../css/interview-overlay.css?v=202612231749">
-  <link rel="stylesheet" href="../css/local-search.css?v=202612231749">
-  <link rel="stylesheet" href="../css/quick-nav.css?v=202612231749">
-  <link rel="stylesheet" href="../css/excerpt-card.css?v=202612231749">
-  <link rel="stylesheet" href="../css/emoji.css?v=202612231749">
-  <script defer src="../js/vendor/twemoji/twemoji.min.js?v=202612231749"></script>
-  <script defer src="../js/emoji.js?v=202612231749"></script>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../theme/fonts.css?v=0030875b69c91f3b">
+  <link rel="stylesheet" href="../discography/style.css?v=202612241824">
+  <link rel="stylesheet" href="../css/discography-modal.css?v=202612241824">
+  <link rel="stylesheet" href="../css/live-drawer.css?v=202612241824">
+  <link rel="stylesheet" href="../css/song-modal.css?v=202612241824">
+  <link rel="stylesheet" href="../css/interview-overlay.css?v=202612241824">
+  <link rel="stylesheet" href="../css/local-search.css?v=202612241824">
+  <link rel="stylesheet" href="../css/excerpt-card.css?v=202612241824">
+  <link rel="stylesheet" href="../css/emoji.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/design-tokens.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/common.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/music.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/live.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/media.css?v=202612241824">
+  <link rel="stylesheet" href="../theme/shell.css?v=202612241824">
+  <script src="../js/resource-error.js?v=202612241824"></script>
+  <script defer src="../js/vendor/twemoji/twemoji.min.js?v=202612241824"></script>
+  <script defer src="../js/emoji.js?v=202612241824"></script>
 </head>
-<body>
-  <main class="discography-page">
-    <header class="page-header">
-      <a href="../index.html" class="back-nav" aria-label="返回主页">&larr;Home</a>
-      <h1>Discography</h1>
-      <p>实体发行作品目录</p>
-    </header>
+<body data-book="discography">
+<div class="wi-shell"><div id="app"></div><dialog id="pop"></dialog><div id="msg" role="status"></div></div>
+<div id="chapter-title"></div>
+<main class="discography-page">
 
     <div class="toolbar" aria-label="唱片筛选">
       <div class="filter-group" id="filterGroup">
@@ -44,20 +45,22 @@
     <div id="noResults" class="no-results" hidden>没有找到匹配的发行作品</div>
   </main>
 
-  <script src="../js/resource-error.js?v=202612231749"></script>
-  <script src="data.js?v=202612231749"></script>
-  <script src="../js/data-loader.js?v=202612231749"></script>
-  <script src="../js/renderMarkdown.js?v=202612231749"></script>
-  <script src="../js/overlay-manager.js?v=202612231749"></script>
-  <script src="../js/excerpt-card.js?v=202612231749"></script>
-  <script src="../js/interview-overlay.js?v=202612231749"></script>
-  <script src="../js/song-modal.js?v=202612231749"></script>
-  <script src="../js/live-drawer.js?v=202612231749"></script>
-  <script src="../js/discography-modal.js?v=202612231749"></script>
-  <script src="page.js?v=202612231749"></script>
-  <script src="../js/quick-nav.js?v=202612231749"></script>
-  <script src="../js/page-memory.js?v=202612231749"></script>
-  <script src="../js/image-zoom.js?v=202612231749"></script>
-  <script async src="../js/cloudflare-analytics.js?v=202612231749"></script>
+<div class="wi-end"><button data-section="home">唯鸡百科</button><button data-up>返回顶部 ↑</button></div>
+  <script src="../js/featured.js?v=202612241824"></script>
+  <script src="../js/curation.js?v=202612241824"></script>
+  <script src="../js/site.js?v=202612241824"></script>
+  <script src="../discography/data.js?v=202612241824"></script>
+  <script src="../js/data-loader.js?v=202612241824"></script>
+  <script src="../js/renderMarkdown.js?v=202612241824"></script>
+  <script src="../js/overlay-manager.js?v=202612241824"></script>
+  <script src="../js/excerpt-card.js?v=202612241824"></script>
+  <script src="../js/interview-overlay.js?v=202612241824"></script>
+  <script src="../js/song-modal.js?v=202612241824"></script>
+  <script src="../js/live-drawer.js?v=202612241824"></script>
+  <script src="../js/discography-modal.js?v=202612241824"></script>
+  <script src="../discography/page.js?v=202612241824"></script>
+  <script src="../js/image-zoom.js?v=202612241824"></script>
+  <script src="../js/section.js?v=202612241824"></script>
+  <script async src="../js/cloudflare-analytics.js?v=202612241824"></script>
 </body>
 </html>

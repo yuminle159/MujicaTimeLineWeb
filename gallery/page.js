@@ -101,7 +101,7 @@
         const tagMatches = [...activeGalleryFilters].every(([category, selected]) =>
           [...selected].some(value => (cardTags[category] || []).includes(value)));
         const textMatches = !gallerySearchQuery || card.dataset.search.includes(gallerySearchQuery);
-        const show = tagMatches && textMatches;
+        const show = tagMatches && textMatches && (!window.duoOnly || ['高尾奏音','佐佐木李子'].every(x=>cardTags['人物']?.includes(x)));
         card.classList.toggle('hidden', !show);
       });
       const visibleCount = document.querySelectorAll('.masonry-item:not(.hidden)').length;
@@ -188,8 +188,8 @@
       img.loading = index < 4 ? 'eager' : 'lazy';
       img.decoding = 'async';
       img.onerror = () => {
-        if (img.src !== new URL(item.filename, location.href).href) img.src = item.filename;
-        else card.classList.add('loaded');
+        if (img.src !== new URL(item.filename, window.location.href).href) img.src = item.filename;
+        else {img.onerror=null;img.src=window.missingImage;card.classList.add('loaded');}
       };
       img.onload = () => card.classList.add('loaded');
       // 如果图片已缓存，onload 可能不触发
@@ -293,7 +293,7 @@
       };
       nextImage.onerror = () => {
         if (request !== imageRequest || !lightbox.classList.contains('active')) return;
-        lightboxLoader.hidden = false;
+        if(current.src.startsWith('blob:'))return;lightboxLoader.hidden = false;
         lightboxLoader.classList.add('is-error');
         lightboxLoadMessage.textContent = '图片加载失败，请检查网络后重试。';
         lightboxRetry.hidden = false;
@@ -330,7 +330,7 @@
     function showLightboxItem() {
       const item = lightboxItems[lightboxIndex];
       if (!item) return;
-      history.replaceState(null, '', '#gallery=' + encodeURIComponent(item.hash_id));
+      window.history.replaceState(null, '', '#gallery=' + encodeURIComponent(item.hash_id));
       activeItem = item;
       loadLightboxImage(item);
     }
@@ -353,8 +353,8 @@
       lightbox.classList.remove('active');
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = previousOverflow;
-      if (location.hash.startsWith('#gallery=')) {
-        history.replaceState(null, '', location.pathname + location.search);
+      if (window.location.hash.startsWith('#gallery=')) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
       if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
     }
@@ -399,11 +399,11 @@
     });
 
     function openGalleryFromHash() {
-      if (!location.hash.startsWith('#gallery=')) {
+      if (!window.location.hash.startsWith('#gallery=')) {
         if (lightbox.classList.contains('active')) closeLightbox();
         return;
       }
-      const id = location.hash.slice(9);
+      const id = window.location.hash.slice(9);
       const item = galleryData.find(image => image.hash_id === id);
       if (item) openLightbox(item);
     }

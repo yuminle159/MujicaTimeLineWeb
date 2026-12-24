@@ -30,6 +30,8 @@ ROOT_FILES = (
 )
 
 SHARED_DIRECTORIES = (
+    "theme",
+    "assets",
     "css",
     "js",
     "icons",
@@ -106,6 +108,8 @@ def validate_public_tree(public_root: Path) -> None:
 
 
 def build() -> tuple[int, int]:
+    from webfonts import update_webfonts, version_font_links
+
     temporary = Path(tempfile.mkdtemp(prefix=".dist-", dir=ROOT))
     try:
         for relative in ROOT_FILES:
@@ -118,6 +122,8 @@ def build() -> tuple[int, int]:
             for entry in entries:
                 copy_item(ROOT / page / entry, temporary / page / entry)
 
+        # 单独构建时也检查最终发布的文字，不修改已提交的源码。
+        version_font_links(temporary, update_webfonts(temporary))
         validate_public_tree(temporary)
 
         if DIST.exists():

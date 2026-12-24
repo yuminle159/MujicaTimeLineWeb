@@ -1,0 +1,10 @@
+﻿.mc-theatre .shared-live-mc-modal-body {
+  --mc-c1:#e3ae54; --mc-c2:#7fbd83; --mc-c3:#50b5ca;
+  --mc-c4:#e269a0; --mc-c5:#789cf2;
+  --mc-c28:#b398e1; --mc-c29:#df996c;
+}
+.mc-theatre .shared-live-mc-modal-body span[class^="mc-c"]:not(.mc-color-gradient) {
+  color:color-mix(in srgb,#f1efed 65%,var(--speaker-glow));
+  -webkit-text-stroke:.03em var(--speaker-glow);
+  text-shadow:0 0 3px var(--speaker-glow);
+}

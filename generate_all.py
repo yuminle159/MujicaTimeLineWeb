@@ -197,7 +197,7 @@ def fix_path(p, module_dir):
         return p
     if module_dir == "root":
         return p
-    if p.startswith("images/") or p.startswith("icons/"):
+    if p.startswith(("images/", "icons/", "assets/")):
         return "../" + p
     return p
 
@@ -893,6 +893,7 @@ def generate_live(wb):
             "tag": l.get("live_tag", ""),
             "poster": fix_path(l.get("poster", ""), "live"),
             "kv": fix_path(l.get("kv", ""), "live"),
+            "banner": fix_path(l.get("banner", "").replace("\\", "/"), "live"),
             "video_url": l.get("video_url", ""),
             "description": l.get("description", ""),
             "for_short": l.get("for short", ""),
@@ -927,6 +928,7 @@ def generate_live(wb):
         lines.append(f'    tag: "{js_str(live["tag"])}",')
         lines.append(f'    poster: "{js_str(live["poster"])}",')
         lines.append(f'    kv: "{js_str(live["kv"])}",')
+        lines.append(f'    banner: "{js_str(live["banner"])}",')
         lines.append(f'    video_url: "{js_str(live["video_url"])}",')
         lines.append(f'    description: "{js_str(live["description"])}",')
         lines.append(f'    for_short: "{js_str(live["for_short"])}",')
@@ -941,10 +943,10 @@ def generate_live(wb):
 
 
 # =========================== 4. 时间轴 ===========================
-def generate_timeline(wb):
+def generate_timeline(wb, media_root=None):
     from timeline_checks import check_timeline
     if 'timeline' in wb.sheetnames:
-        errors = [f'{location} · {message}' for level, location, message in check_timeline(wb['timeline'], ROOT) if level == 'ERROR']
+        errors = [f'{location} · {message}' for level, location, message in check_timeline(wb['timeline'], media_root or ROOT) if level == 'ERROR']
         if errors:
             raise ValueError('Timeline 体检未通过：\n' + '\n'.join(errors))
     raw = read_sheet(wb, "timeline")
@@ -1730,6 +1732,7 @@ def generate_search_indexes(wb):
 
     # 歌曲：歌词和评论进入按需正文索引。
     comments_by_song = {}
+    song_ids = {}
     for row in read_sheet(wb, "song_comments"):
         name = row.get("song_name", "")
         if name:
@@ -1739,6 +1742,9 @@ def generate_search_indexes(wb):
         if not name:
             continue
         item_id = hash_id(name, row.get("song_name_jp", ""), normalize_date(row.get("release_date", "")))
+        for alias in (name, row.get("song_name_jp", "")):
+            if alias:
+                song_ids[alias.strip().casefold()] = item_id
         date = normalize_date(row.get("release_date", ""))
         add_record(
             "song", item_id, row.get("song_name_jp", "") or name,
@@ -1784,6 +1790,11 @@ def generate_search_indexes(wb):
              row.get("for short", ""), *[track.get("track_title", "") for track in live_tracks]],
             mc_parts
         )
+        # 首页只需曲序，不加载整份返图和幕间正文。没有对应曲目的项目保留原名。
+        records[-1]["tracks"] = [
+            [song_ids.get(track.get("track_title", "").strip().casefold(), ""), track.get("track_title", "")]
+            for track in live_tracks if track.get("track_num")
+        ]
 
     # 时间线：完全复用页面生成时的合并和 hash 规则。
     timeline_events = collect_timeline_events(wb)
@@ -1986,7 +1997,9 @@ def scan_gallery_images(log_func=None):
 
 # =========================== 主流程 ===========================
 def inject_version(log_func=None):
-    """在所有 HTML 中为 data.js / announcements.js 引用注入版本号，输出版本号字符串"""
+    """数据已写完，先检查中日文用字，再刷新所有页面引用的版本号。"""
+    from webfonts import update_webfonts
+    font_version = update_webfonts(ROOT, log_func or print)
     version = datetime.now().strftime("%Y%m%d%H%M")
     html_files = [
         os.path.join(ROOT, "index.html"),
@@ -2005,12 +2018,16 @@ def inject_version(log_func=None):
         r'(?:\?v=[^"]*)?(")'
     )
 
+    def versioned(match):
+        tag = font_version if match[1].endswith("theme/fonts.css") else version
+        return f"{match[1]}?v={tag}{match[2]}"
+
     for html_path in html_files:
         if not os.path.exists(html_path):
             continue
         with open(html_path, "r", encoding="utf-8") as f:
             html = f.read()
-        new_html = pattern.sub(rf"\1?v={version}\2", html)
+        new_html = pattern.sub(versioned, html)
         if new_html != html:
             with open(html_path, "w", encoding="utf-8") as f:
                 f.write(new_html)
