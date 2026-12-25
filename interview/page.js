@@ -117,7 +117,7 @@
     renderCards(interviewData);
   });
 
-  InterviewOverlay.configure({ data: interviewData, manageHash: true, includePageScroll: true });
+  InterviewOverlay.configure({ data: interviewData, manageHash: true });
   document.addEventListener("interviewreadingchange", function (event) {
     gallery.querySelectorAll(".interview-card").forEach(function (card) {
       if (card.dataset.interviewKey === event.detail.key) updateReadingIndicator(card, event.detail.state);

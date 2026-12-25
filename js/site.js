@@ -467,7 +467,7 @@ function theme5(){
  return `<section class="feature5"><div class="wrap"><div class="flead">
  ${mark5('精选专题','2023')}
  <h2>${go('zero','0th LIVE')} <em>&amp;</em><br>${go('alea','<i>Alea jacta est</i>')}</h2>
- <p>0th LIVE 的 11 首歌中，6 首原创曲按当晚的演出顺序收录于首张迷你专辑《Alea jacta est》。</p>
+ <p>0th LIVE 的 11 首歌中，6 首原创曲按当晚的演出顺序收录于首张迷你专辑「Alea jacta est」。</p>
  <div class="fnav">${go('zero','完整歌单')+go('intro','幕间影像')+go('photos','现场与幕后')+go('inter0','演出后访谈')}</div>
  </div><div class="fcomp"><div class="fcomphead">${go('zero','0th LIVE<small>2023.06.04</small>')}<span>曲序对照</span>${go('alea','Alea jacta est<small>2023.09.13</small>')}</div>${trackMatch()}</div></div></section>`
 }
@@ -792,6 +792,18 @@ function action(s,payload=''){
   case 'back':return stack>0?history.back():visit(i)
   case 'about':return modal('唯鸡百科',`<div class="about">
    <p>Ave Mujica 非官方中文资料站<br>本站网址　<a href="${root}">avemujica.wiki</a></p>
+   <section class="about-links refset">
+    <h3>字幕与切片</h3>
+    ${ext('https://space.bilibili.com/3690988597938228','字幕组主页 · 哔哩哔哩')}
+    ${ext('https://www.acfun.cn/a/aa6145361','Live 切片合集 · AcFun')}
+   </section>
+   <section class="about-links refset">
+    <h3>官方链接</h3>
+    ${ext('https://bang-dream.com/','BanG Dream! 官网')}
+    ${ext('https://www.youtube.com/@bang_dream_official','BanG Dream! · YouTube')}
+    ${ext('https://space.bilibili.com/1459104794','MyGO_AveMujica · 哔哩哔哩')}
+    ${ext('https://x.com/bang_dream_info','BanG Dream! · X')}
+   </section>
    <p>本站收录的影像、唱片封面与演出标识归原权利人所有。</p>
    <p>部分高清图片和外部视频需联网查看。<br>浏览记录和摘录保存在当前浏览器中。</p>
   </div>`)

@@ -135,53 +135,6 @@
     render();
   });
   $('loadMore').addEventListener('click', () => { limit += 20; render(); });
-  // Match the timeline's intent-aware PAGE TOP behavior.
-  const pageTopBtn = $('pageTopBtn');
-  let lastScrollY = window.scrollY;
-  let upwardDistance = 0;
-  let hideTimer = 0;
-  let isReturning = false;
-  function hidePageTop() {
-    pageTopBtn.classList.remove('show');
-    pageTopBtn.tabIndex = -1;
-    pageTopBtn.setAttribute('aria-hidden', 'true');
-    window.clearTimeout(hideTimer);
-    upwardDistance = 0;
-  }
-  function showPageTop() {
-    pageTopBtn.classList.add('show');
-    pageTopBtn.tabIndex = 0;
-    pageTopBtn.setAttribute('aria-hidden', 'false');
-    window.clearTimeout(hideTimer);
-    hideTimer = window.setTimeout(hidePageTop, 4000);
-  }
-  window.addEventListener('scroll', () => {
-    const current = window.scrollY;
-    const delta = current - lastScrollY;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const minScroll = Math.min(800, Math.max(240, maxScroll * .25));
-    if (isReturning || current < minScroll || delta > 2) hidePageTop();
-    else if (delta < -2) {
-      upwardDistance += -delta;
-      if (upwardDistance >= 160) showPageTop();
-    }
-    lastScrollY = current;
-  }, { passive: true });
-  document.addEventListener('pointerdown', event => {
-    if (!pageTopBtn.contains(event.target)) hidePageTop();
-  }, true);
-  pageTopBtn.addEventListener('click', () => {
-    isReturning = true;
-    hidePageTop();
-    const previousAnchor = document.body.style.overflowAnchor;
-    document.body.style.overflowAnchor = 'none';
-    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    window.setTimeout(() => {
-      isReturning = false;
-      lastScrollY = window.scrollY;
-      document.body.style.overflowAnchor = previousAnchor;
-    }, 1200);
-  });
   renderCastFilters();
   render();
   let upcomingIds = data.filter(item => isUpcoming(item)).map(item => item.program_id).join('|');

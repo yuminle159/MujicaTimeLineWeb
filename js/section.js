@@ -75,7 +75,6 @@
    return {fields,active,sort,date,hash:initialHash,y:scrollY,paging:Number(get('.pagination-btn.active')?.textContent)||0,limit:Math.max(0,Math.ceil(many('.program-card').length/20)-1)}
  }
  for(const el of document.querySelectorAll('.search-icon')){el.innerHTML=window.getSymbol('search',18)}
- for(const el of document.querySelectorAll('button[aria-label="返回页面顶部"],#pageTopBtn,#songsPageTopBtn')){el.innerHTML=window.getSymbol('up',18);el.title='返回顶部';el.setAttribute('aria-label',el.title)}
  window.addEventListener('error',e=>{
    if(e.target.tagName!=='IMG')return
    const im=e.target

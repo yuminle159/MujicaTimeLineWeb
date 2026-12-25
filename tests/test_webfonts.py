@@ -46,7 +46,9 @@ class WebFontTests(unittest.TestCase):
             articles = root / "interview/articles"
             articles.mkdir(parents=True)
             article = articles / "new.js"
-            with patch.object(webfonts, "_source", side_effect=lambda name: name), patch.object(
+            source = root / "test.ttf"
+            source.write_bytes(b"source")
+            with patch.object(webfonts, "_source", return_value=source), patch.object(
                 webfonts, "_subset", return_value=b"wOF2" + bytes(4) + (12).to_bytes(4, "big")
             ) as subset:
                 first = webfonts.update_webfonts(root)
@@ -69,3 +71,64 @@ class WebFontTests(unittest.TestCase):
                     webfonts.update_webfonts(root)
                 self.assertEqual(sheet.read_text(encoding="utf-8"), css)
                 self.assertTrue(webfonts._valid_woff2(theme / "Ser.woff2"))
+
+    def test_removals_reuse_fonts_and_substitutions_keep_old_characters(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            theme = root / "theme"
+            theme.mkdir()
+            sheet = theme / "fonts.css"
+            sheet.write_text("", encoding="utf-8")
+            page = root / "index.html"
+            source = root / "test.ttf"
+            source.write_bytes(b"original")
+            with patch.object(webfonts, "_source", return_value=source), patch.object(
+                webfonts, "_subset", return_value=b"wOF2" + bytes(4) + (12).to_bytes(4, "big")
+            ) as subset:
+                page.write_text("月光と星", encoding="utf-8")
+                first = webfonts.update_webfonts(root)
+                timestamps = {p: p.stat().st_mtime_ns for p in theme.iterdir()}
+                subset.reset_mock()
+                for text in ("月", "星と月光", "月光"):
+                    page.write_text(text, encoding="utf-8")
+                    with patch.object(webfonts, "_source", side_effect=FileNotFoundError):
+                        self.assertEqual(webfonts.update_webfonts(root), first)
+                subset.assert_not_called()
+                self.assertEqual({p: p.stat().st_mtime_ns for p in theme.iterdir()}, timestamps)
+
+                page.write_text("月夜と星", encoding="utf-8")
+                second = webfonts.update_webfonts(root)
+                self.assertNotEqual(first, second)
+                self.assertEqual(subset.call_count, len(webfonts.FAMILIES))
+                self.assertTrue(set("月夜光と星") <= subset.call_args.args[1])
+                page.write_text("月光", encoding="utf-8")
+                self.assertEqual(webfonts.update_webfonts(root), second)
+                self.assertEqual(subset.call_count, len(webfonts.FAMILIES))
+
+                source.write_bytes(b"revised")
+                third = webfonts.update_webfonts(root)
+                self.assertNotEqual(second, third)
+                self.assertEqual(subset.call_count, 2 * len(webfonts.FAMILIES))
+                (theme / "Ser.woff2").write_bytes(b"broken")
+                self.assertEqual(webfonts.update_webfonts(root), third)
+                self.assertEqual(subset.call_count, 2 * len(webfonts.FAMILIES) + 1)
+                with patch.object(webfonts, "RECIPE", "regular-v2"):
+                    self.assertNotEqual(webfonts.update_webfonts(root), third)
+
+    def test_existing_fonts_without_cache_and_standalone_public_build(self):
+        import shutil
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            public = root / "public"
+            for folder in (root, public):
+                (folder / "theme").mkdir(parents=True)
+                for name in ("fonts.css", *(f + ".woff2" for f in webfonts.FAMILIES)):
+                    shutil.copyfile(ROOT / "theme" / name, folder / "theme" / name)
+                (folder / "index.html").write_text("月", encoding="utf-8")
+            with patch.object(webfonts, "_source", side_effect=FileNotFoundError), patch.object(
+                webfonts, "_subset", side_effect=AssertionError("existing fonts should be reused")
+            ):
+                version = webfonts.update_webfonts(root)
+                self.assertEqual(webfonts.update_webfonts(public, cache_root=root), version)
+                self.assertFalse((public / "_build").exists())

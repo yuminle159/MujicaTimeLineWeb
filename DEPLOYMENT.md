@@ -16,7 +16,7 @@
 
 「完整更新并预览」、「仅重新生成 data」和单独构建发布目录时会检查全站用字。中文使用 Noto Serif SC 和 Noto Sans SC，日文原文使用 Noto Serif JP 和 Noto Sans JP，均为 Regular。模板通过 `lang="ja"` 标注日文原文，中文译文和操作按钮保留中文字体。新增双语内容继续填写原来的 Excel 或 Markdown 字段即可。
 
-用字变化后，工具重新生成 `theme/` 下的 `Ser.woff2`、`Zh.woff2`、`JaSer.woff2` 和 `JaSans.woff2`，同时刷新字体引用。用字不变时复用已有字库。请将字库、`theme/fonts.css` 和页面引用一起提交。
+工具只在出现字库尚未收录的字符时补字，重新生成四份完整的 WOFF2 并保留旧字。删字、调整顺序或再次使用已收录的字时，字体文件和字体版本号保持不变。字体缺失或损坏时会补建，检测到源字体或生成规则更新时也会重建。请将有变化的字库、`theme/fonts.css` 和页面引用一起提交。本机的 `_build/webfonts.json` 自动维护，无需提交或发布。
 
 本机已安装所需字体。在其他电脑生成新字库时，请安装 Noto Serif 和 Noto Sans 的 SC、JP 两个地区版本（`NotoSerifSC-VF.ttf`、`NotoSansSC-VF.ttf`、`NotoSerifJP-VF.ttf`、`NotoSansJP-VF.ttf`）。EXE 已包含压缩工具。直接使用 Python 时需安装 `fonttools` 和 `Brotli`，可运行 `python webfonts.py` 单独检查和更新字库。
 

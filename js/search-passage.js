@@ -54,7 +54,7 @@
 
   function reveal(roots, needle, beforeScroll) {
     const key = fold(needle);
-    if (!key) return;
+    if (!key) return false;
     for (const root of roots) {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let text = "";
@@ -82,7 +82,7 @@
       const range = document.createRange();
       range.setStart(first.node, offset(first, start, false));
       range.setEnd(last.node, offset(last, end - 1, true));
-      if (beforeScroll) beforeScroll(first.node.parentElement);
+      if (beforeScroll) beforeScroll(first.node.parentElement, range);
       requestAnimationFrame(() => {
         if (!first.node.isConnected) return;
         const marker = document.createElement("span");
@@ -92,16 +92,20 @@
         marker.scrollIntoView({ block: "center", behavior: "instant" });
         marker.remove();
         if (global.CSS && CSS.highlights) {
-          CSS.highlights.set("search-hit", new Highlight(range));
-          setTimeout(() => CSS.highlights.delete("search-hit"), 3500);
+          const highlight = new Highlight(range);
+          CSS.highlights.set("search-hit", highlight);
+          setTimeout(() => {
+            if (CSS.highlights.get("search-hit") === highlight) CSS.highlights.delete("search-hit");
+          }, 3500);
         } else {
           const selection = getSelection();
           selection.removeAllRanges();
           selection.addRange(range);
         }
       });
-      return;
+      return true;
     }
+    return false;
   }
   global.SearchPassage = { prepare, excerpt, take, reveal };
 })(self);

@@ -82,6 +82,59 @@ window.programsData = [
     "clips": []
   },
   {
+    "program_id": "bdtv-0347",
+    "program": "バンドリ！TV LIVE",
+    "episode": "#347",
+    "date": "2027-01-07",
+    "time": "22:00",
+    "timezone": "+09:00",
+    "title": "バンドリ！TV LIVE 2027 #347",
+    "video_url": "https://www.youtube.com/watch?v=SY5MojWDFYk",
+    "cover": "../images/programs/bdtv-0347-SY5MojWDFYk.webp",
+    "notes": "",
+    "performers": [
+      {
+        "name": "mika",
+        "order": 28,
+        "bands": [
+          "Morfonica"
+        ],
+        "color": "#33AAFF",
+        "aliases": []
+      },
+      {
+        "name": "Ayasa",
+        "order": 29,
+        "bands": [
+          "Morfonica"
+        ],
+        "color": "#33AAFF",
+        "aliases": []
+      },
+      {
+        "name": "佐佐木李子",
+        "order": 40,
+        "bands": [
+          "Ave Mujica"
+        ],
+        "color": "#881144",
+        "aliases": [
+          "佐々木李子"
+        ]
+      },
+      {
+        "name": "高尾奏音",
+        "order": 44,
+        "bands": [
+          "Ave Mujica"
+        ],
+        "color": "#881144",
+        "aliases": []
+      }
+    ],
+    "clips": []
+  },
+  {
     "program_id": "program-20261226-6a5bb701",
     "program": "~BanG Dream! Our Notes~ だんらんTV！",
     "episode": "",

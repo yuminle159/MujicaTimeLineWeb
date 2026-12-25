@@ -123,7 +123,7 @@ def build() -> tuple[int, int]:
                 copy_item(ROOT / page / entry, temporary / page / entry)
 
         # 单独构建时也检查最终发布的文字，不修改已提交的源码。
-        version_font_links(temporary, update_webfonts(temporary))
+        version_font_links(temporary, update_webfonts(temporary, cache_root=ROOT))
         validate_public_tree(temporary)
 
         if DIST.exists():

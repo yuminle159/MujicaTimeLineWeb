@@ -307,7 +307,7 @@
     }
 
     function openLightbox(item) {
-      hidePageTop();
+      PageTop.hide();
       if (!lightbox.classList.contains('active')) {
         returnFocus = document.activeElement;
         previousOverflow = document.body.style.overflow;
@@ -409,59 +409,5 @@
     }
 
     window.addEventListener('hashchange', openGalleryFromHash);
-
-    // ==================== 返回顶部按钮 ====================
-    const pageTopBtn = document.getElementById("pageTopBtn");
-    let pageTopLastScrollY = window.scrollY;
-    let pageTopUpwardDistance = 0;
-    let pageTopHideTimer = 0;
-    let pageTopIsReturning = false;
-
-    function hidePageTop(resetIntent = true) {
-      pageTopBtn.classList.remove("show");
-      window.clearTimeout(pageTopHideTimer);
-      if (resetIntent) pageTopUpwardDistance = 0;
-    }
-
-    function showPageTop() {
-      pageTopBtn.classList.add("show");
-      window.clearTimeout(pageTopHideTimer);
-      pageTopHideTimer = window.setTimeout(hidePageTop, 4000);
-    }
-
-    function pageTopMinScroll() {
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      return Math.min(800, Math.max(240, maxScroll * 0.25));
-    }
-
-    window.addEventListener("scroll", () => {
-      const currentScrollY = window.scrollY;
-      const delta = currentScrollY - pageTopLastScrollY;
-      if (pageTopIsReturning || currentScrollY < pageTopMinScroll() || lightbox.classList.contains("active")) {
-        hidePageTop();
-      } else if (delta > 2) {
-        hidePageTop();
-      } else if (delta < -2) {
-        pageTopUpwardDistance += -delta;
-        if (pageTopUpwardDistance >= 160) showPageTop();
-      }
-      pageTopLastScrollY = currentScrollY;
-    }, { passive: true });
-
-    document.addEventListener("pointerdown", (event) => {
-      if (!pageTopBtn.contains(event.target)) hidePageTop();
-    }, true);
-
-    pageTopBtn.addEventListener("click", () => {
-      pageTopIsReturning = true;
-      hidePageTop();
-      document.body.style.overflowAnchor = "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      setTimeout(() => {
-        pageTopIsReturning = false;
-        pageTopLastScrollY = window.scrollY;
-        document.body.style.overflowAnchor = "auto";
-      }, 1200);
-    });
 
     openGalleryFromHash();

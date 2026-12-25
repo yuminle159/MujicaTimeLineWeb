@@ -306,64 +306,6 @@
     if (card) openModal(Number(card.dataset.songIndex));
   });
 
-  // 仅在浏览者回看内容时提示返回顶部，避免向下浏览时遮挡画面。
-  const songsPageTopBtn = document.getElementById("songsPageTopBtn");
-  let songsPageTopLastScrollY = window.scrollY;
-  let songsPageTopUpwardDistance = 0;
-  let songsPageTopHideTimer = 0;
-  let songsPageTopIsReturning = false;
-
-  function hideSongsPageTop(resetIntent = true) {
-    songsPageTopBtn.classList.remove("show");
-    window.clearTimeout(songsPageTopHideTimer);
-    if (resetIntent) songsPageTopUpwardDistance = 0;
-  }
-
-  function showSongsPageTop() {
-    songsPageTopBtn.classList.add("show");
-    window.clearTimeout(songsPageTopHideTimer);
-    songsPageTopHideTimer = window.setTimeout(hideSongsPageTop, 4000);
-  }
-
-  function songsPageTopMinScroll() {
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    return Math.min(800, Math.max(240, maxScroll * 0.25));
-  }
-
-  window.addEventListener("scroll", function() {
-    const currentScrollY = window.scrollY;
-    const delta = currentScrollY - songsPageTopLastScrollY;
-    const overlayOpen = document.querySelector(
-      ".shared-song-modal-overlay.open, .shared-live-drawer-overlay.shared-live-active, " +
-      ".shared-discography-modal-overlay.open, .shared-interview-overlay.active"
-    );
-    if (songsPageTopIsReturning || currentScrollY < songsPageTopMinScroll() || overlayOpen) {
-      hideSongsPageTop();
-    } else if (delta > 2) {
-      hideSongsPageTop();
-    } else if (delta < -2) {
-      songsPageTopUpwardDistance += -delta;
-      if (songsPageTopUpwardDistance >= 160) showSongsPageTop();
-    }
-    songsPageTopLastScrollY = currentScrollY;
-  }, { passive: true });
-
-  document.addEventListener("pointerdown", function(event) {
-    if (!songsPageTopBtn.contains(event.target)) hideSongsPageTop();
-  }, true);
-
-  songsPageTopBtn.addEventListener("click", function() {
-    songsPageTopIsReturning = true;
-    hideSongsPageTop();
-    document.body.style.overflowAnchor = "none";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    window.setTimeout(function() {
-      songsPageTopIsReturning = false;
-      songsPageTopLastScrollY = window.scrollY;
-      document.body.style.overflowAnchor = "auto";
-    }, 1200);
-  });
-
   renderNewReleaseSpotlight();
   renderGallery();
   function scheduleSongDateRefresh() {
