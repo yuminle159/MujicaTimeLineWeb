@@ -1,5 +1,4 @@
   (() => {
-    InterviewOverlay.configure({ includePageScroll: true });
     let activeFilter = 'all'; let query = '';
     const archive = document.getElementById('archive');
     const escapeHTML = value => { const el = document.createElement('div'); el.textContent = value || ''; return el.innerHTML; };

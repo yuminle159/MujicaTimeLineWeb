@@ -62,7 +62,6 @@
 
   let interviews = discoveredData();
   let manageHashByDefault = false;
-  let includePageScroll = false;
   let activeManageHash = false;
   let activeItem = null;
   let activeItemIndex = -1;
@@ -70,10 +69,6 @@
   let readingMode = "both";
   let lightboxGroup = null;
   let lightboxIndex = 0;
-  let lastScrollY = 0;
-  let pageTopUpwardDistance = 0;
-  let pageTopHideTimer = 0;
-  let pageTopIsReturning = false;
   const renderedCache = new Map();
 
   let overlay;
@@ -92,7 +87,6 @@
   let lightbox;
   let lightboxImages;
   let lightboxCounter;
-  let pageTopButton;
 
   function ensureMounted() {
     if (overlay) return;
@@ -135,14 +129,8 @@
       '<span class="shared-interview-lightbox-counter"></span>' +
       '<button class="shared-interview-lightbox-arrow shared-interview-lightbox-next" type="button" aria-label="下一张">&#10095;</button>';
 
-    pageTopButton = document.createElement("button");
-    pageTopButton.className = "shared-interview-page-top";
-    pageTopButton.type = "button";
-    pageTopButton.textContent = "↑Page Top";
-
     document.body.appendChild(overlay);
     document.body.appendChild(lightbox);
-    document.body.appendChild(pageTopButton);
 
     body = overlay.querySelector(".shared-interview-body");
     dateEl = overlay.querySelector(".shared-interview-date");
@@ -209,14 +197,7 @@
       moveLightbox(1);
     });
 
-    pageTopButton.addEventListener("click", function () {
-      hidePageTop();
-      scrollToTop(getScrollContainer());
-    });
-    document.addEventListener("pointerdown", function (event) {
-      if (!pageTopButton.contains(event.target)) hidePageTop();
-    }, true);
-    document.addEventListener("scroll", handleScroll, true);
+    body.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("keydown", handleKeydown, true);
     window.addEventListener("pagehide", persistActiveReadingState);
     document.addEventListener("visibilitychange", function () {
@@ -231,7 +212,6 @@
       renderedCache.clear();
     }
     if (typeof options.manageHash === "boolean") manageHashByDefault = options.manageHash;
-    if (typeof options.includePageScroll === "boolean") includePageScroll = options.includePageScroll;
     ensureMounted();
     return api;
   }
@@ -320,6 +300,7 @@
   function cancelReadingRestore() {
     pendingReadingRestore = null;
     if (readingResizeObserver) readingResizeObserver.disconnect();
+    readingResizeObserver = null;
   }
 
   function restoreReadingPosition() {
@@ -557,6 +538,7 @@
     const readingState = readReadingState(item, index);
     let savedScrollTop = readingState ? Math.max(0, Number(readingState.scrollTop) || 0) : 0;
     let savedReadingState = readingState;
+    let sourcePassages = options.passages;
 
     function activate() {
       cancelReadingRestore();
@@ -579,18 +561,27 @@
       applyReadingMode(savedReadingState?.readingMode || (savedReadingState?.showOriginal === false ? "translation" : "both"));
       body.style.overflowAnchor = "auto";
       body.scrollTop = savedScrollTop;
-      lastScrollY = savedScrollTop;
-      pageTopButton.classList.remove("show");
       overlay.classList.add("active");
       overlay.setAttribute("aria-hidden", "false");
       restartButton.hidden = savedScrollTop <= 20;
       const hit = global.SearchPassage?.take("#" + item.hash_id);
-      if (hit) {
-        global.SearchPassage.reveal(body.querySelectorAll(".md-content"), hit.needle, element => {
-          if ((readingMode === "translation" && element.closest(".md-original")) ||
-              (readingMode === "original" && !element.closest(".md-original"))) applyReadingMode("both");
-        });
-      } else if (savedReadingState && savedScrollTop > 20) {
+      const passages = sourcePassages || (hit ? [hit.needle] : []);
+      sourcePassages = null; // Returning from a nested overlay should restore the reader's position.
+      const roots = body.querySelectorAll(".md-content");
+      const located = passages.some(needle => global.SearchPassage?.reveal(roots, needle, (element, range) => {
+        if ((readingMode === "translation" && element.closest(".md-original")) ||
+            (readingMode === "original" && !element.closest(".md-original"))) applyReadingMode("both");
+        // Late-loading photos can move the passage. Stop following it as soon as the reader interacts.
+        if (global.ResizeObserver) {
+          readingResizeObserver = new ResizeObserver(() => {
+            if (!element.isConnected || !isOpen()) return;
+            const offset = range.getBoundingClientRect().top - body.getBoundingClientRect().top - body.clientHeight / 2;
+            if (Math.abs(offset) > 1) body.scrollBy({ top: offset, behavior: "instant" });
+          });
+          readingResizeObserver.observe(element.closest(".md-content"));
+        }
+      }));
+      if (!located && savedReadingState && savedScrollTop > 20) {
         pendingReadingRestore = { item: item, state: savedReadingState };
         restoreReadingPosition();
         if (global.ResizeObserver) {
@@ -619,18 +610,18 @@
           setSectionPopover(false);
           overlay.classList.remove("active");
           overlay.setAttribute("aria-hidden", "true");
-          pageTopButton.classList.remove("show");
+          PageTop.setTarget();
         },
         getElement: function () { return overlay; },
         setLayer: function (layer) {
           overlay.style.zIndex = String(layer);
-          pageTopButton.style.zIndex = String(layer + 100);
+          PageTop.setTarget(body, cancelReadingRestore, layer + 100);
           lightbox.style.zIndex = String(layer + 200);
         },
         setInteractive: function (interactive) {
           if (interactive) return;
           closeLightbox();
-          pageTopButton.classList.remove("show");
+          PageTop.hide();
         },
         onRemove: function () {
           if (activeItem === item) {
@@ -644,6 +635,7 @@
 
     if (!overlay.classList.contains("active")) previousBodyOverflow = document.body.style.overflow;
     activate();
+    PageTop.setTarget(body, cancelReadingRestore);
     document.body.style.overflow = "hidden";
     if (manageHash && item.hash_id) history.replaceState(null, "", "#" + encodeURIComponent(item.hash_id));
     return true;
@@ -700,7 +692,7 @@
     setSectionPopover(false);
     overlay.classList.remove("active");
     overlay.setAttribute("aria-hidden", "true");
-    pageTopButton.classList.remove("show");
+    PageTop.setTarget();
     document.body.style.overflow = previousBodyOverflow;
     if (activeManageHash) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -777,7 +769,7 @@
 
   function openLightbox(group, index) {
     ensureMounted();
-    hidePageTop();
+    PageTop.hide();
     lightboxGroup = Array.isArray(group) ? group : [];
     lightboxIndex = typeof index === "number" ? index : 0;
     lightboxImages.innerHTML = "";
@@ -819,77 +811,12 @@
     }, 300);
   }
 
-  function getScrollContainer() {
-    if (overlay && overlay.classList.contains("active")) return { element: body, isWindow: false };
-    return includePageScroll ? { element: window, isWindow: true } : null;
-  }
-
-  function scrollTopOf(container) {
-    return container.isWindow ? window.scrollY : container.element.scrollTop;
-  }
-
-  function pageTopMinScroll(container) {
-    const maxScroll = container.isWindow
-      ? Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
-      : Math.max(0, container.element.scrollHeight - container.element.clientHeight);
-    return Math.min(800, Math.max(240, maxScroll * 0.25));
-  }
-
   function handleScroll() {
-    if (!pageTopButton) return;
     updateActiveSection();
     if (isOpen() && !pendingReadingRestore) {
       window.clearTimeout(readingSaveTimer);
       readingSaveTimer = window.setTimeout(persistActiveReadingState, 300);
     }
-    const container = getScrollContainer();
-    if (!container || (lightbox && lightbox.classList.contains("active"))) {
-      hidePageTop();
-      return;
-    }
-    const current = scrollTopOf(container);
-    const delta = current - lastScrollY;
-    if (pageTopIsReturning || current < pageTopMinScroll(container)) {
-      hidePageTop();
-    } else if (delta > 2) {
-      hidePageTop();
-    } else if (delta < -2) {
-      pageTopUpwardDistance += -delta;
-      if (pageTopUpwardDistance >= 160) showPageTop();
-    }
-    lastScrollY = current;
-  }
-
-  function hidePageTop(resetIntent) {
-    if (!pageTopButton) return;
-    pageTopButton.classList.remove("show");
-    window.clearTimeout(pageTopHideTimer);
-    if (resetIntent !== false) pageTopUpwardDistance = 0;
-  }
-
-  function showPageTop() {
-    pageTopButton.classList.add("show");
-    window.clearTimeout(pageTopHideTimer);
-    pageTopHideTimer = window.setTimeout(hidePageTop, 4000);
-  }
-
-  function scrollToTop(container) {
-    if (!container) return;
-    cancelReadingRestore();
-    pageTopIsReturning = true;
-    hidePageTop();
-    if (container.isWindow) {
-      document.body.style.overflowAnchor = "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      container.element.style.overflowAnchor = "none";
-      container.element.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    setTimeout(function () {
-      pageTopIsReturning = false;
-      lastScrollY = scrollTopOf(container);
-      (container.isWindow ? document.body : container.element).style.overflowAnchor = "auto";
-    }, 1200);
   }
 
   function handleKeydown(event) {

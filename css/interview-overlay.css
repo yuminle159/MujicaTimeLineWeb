@@ -5,8 +5,7 @@
 .shared-interview-overlay *::before,
 .shared-interview-overlay *::after,
 .shared-interview-lightbox,
-.shared-interview-lightbox *,
-.shared-interview-page-top {
+.shared-interview-lightbox * {
   box-sizing: border-box;
 }
 
@@ -588,40 +587,6 @@
 .shared-interview-chronology-link:hover {
   background: rgba(204, 41, 41, 0.045);
   color: #eee;
-}
-
-.shared-interview-page-top {
-  position: fixed;
-  right: 40px;
-  bottom: 40px;
-  z-index: 9900;
-  padding: 10px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-right: 2px solid #cc2929;
-  border-radius: 4px;
-  background: rgba(5, 5, 7, 0.85);
-  color: #888;
-  opacity: 0;
-  pointer-events: none;
-  font-family: "Space Grotesk", "Cinzel", sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transform: translateY(20px);
-  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.shared-interview-page-top.show {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.shared-interview-page-top:hover {
-  border-color: rgba(204, 41, 41, 0.4);
-  background: rgba(204, 41, 41, 0.15);
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(204, 41, 41, 0.2);
 }
 
 .shared-interview-lightbox {

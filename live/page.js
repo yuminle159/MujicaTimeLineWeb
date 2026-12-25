@@ -1,5 +1,4 @@
 (function() {
-  InterviewOverlay.configure({ includePageScroll: true });
   const gallery = document.getElementById("gallery");
   const noResults = document.getElementById("noResults");
   const upcomingLiveSpotlight = document.getElementById("upcomingLiveSpotlight");

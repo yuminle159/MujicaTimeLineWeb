@@ -197,6 +197,9 @@ dialog::backdrop{background:#07080acd}.dtop,.dfoot{justify-content:space-between
 .pad,.dfoot{margin-top:20px}
 .note{padding:16px 0;border-bottom:1px solid var(--line)}
 .note p,.about p{margin:16px 0;color:var(--mid);white-space:pre-wrap}
+.about-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));column-gap:32px;margin:24px 0}
+.about-links h3{grid-column:1/-1;color:var(--metal);font-size:16px;letter-spacing:.08em;margin-bottom:4px}
+.about-links .out{min-height:44px;font-size:14px;letter-spacing:0}
 textarea{background:#0f1015;border:1px solid var(--line);width:100%;padding:15px;color:var(--ink);font:15px/1.7 var(--ui);margin:21px 0}
 .castbox{max-height:50vh;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1030px){.zgrid,.separate{column-gap:5%}.bgrid{grid-template-columns:25% 1fr;gap:6%}.filters .qbox{flex-basis:100%;max-width:none;margin-right:11px}}

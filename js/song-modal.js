@@ -119,6 +119,16 @@
     return group.entries.map(entry => '<div class="shared-song-comment-entry" data-comment-row="' + entry.index + '">' + commentHTML(entry) + '</div>').join("");
   }
 
+  function commentPassages(text) {
+    // Several members may answer the same question. Locate the answer, not the shared prompt.
+    const answers = text.split(/\\n|\r?\n/).map(line => line.trim())
+      .filter(line => line && !/^(?:[—─―-]{2}|（中略）|Setlist\.)/i.test(line));
+    const answer = answers.find(line => line.replace(/[\s\p{P}]/gu, "").length >= 12) || answers[0];
+    if (!answer) return [];
+    // Some excerpts omit parenthetical lyrics present in the interview.
+    return answer.length > 24 ? [answer, answer.slice(0, 24)] : [answer];
+  }
+
   function handleModalClick(event) {
     const turn = event.target.closest("[data-turn]");
     if (turn) return turnPage(Number(turn.dataset.turn));
@@ -144,7 +154,11 @@
     }
     const interview = event.target.closest("[data-song-interview]");
     if (interview && global.InterviewOverlay) {
-      global.InterviewOverlay.openByTitle(interview.dataset.songInterview, { manageHash: false });
+      const index = Number(interview.closest("[data-comment-row]").dataset.commentRow);
+      global.InterviewOverlay.openByTitle(interview.dataset.songInterview, {
+        manageHash: false,
+        passages: commentPassages(currentSong.comments[index].text || "")
+      });
       return;
     }
     const discography = event.target.closest("[data-song-discography]");

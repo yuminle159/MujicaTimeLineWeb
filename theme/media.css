@@ -212,7 +212,7 @@ body[data-book="interview"] .it-overlay :focus-visible{outline:1px solid var(--g
 .shared-interview-overlay .md-content blockquote{border-left:1px solid var(--gold);border-radius:0;background:none;padding:5px 26px}
 .shared-interview-overlay .md-content blockquote p{color:var(--muted)}
 .shared-interview-overlay .md-content hr{margin:38px auto;height:1px;border:none;width:44%;background:linear-gradient(90deg,transparent,#e2c39077,transparent)}
-.shared-interview-overlay .md-content img:not(.site-emoji-image){box-shadow:none;outline:none;border:0;border-radius:0;max-width:100%;height:auto;margin:1em auto}
+.shared-interview-overlay .md-content img:not(.site-emoji-image){box-shadow:none;outline:none;border:0;border-radius:0;max-width:100%;max-height:75vh;height:auto;margin:1em auto}
 .shared-interview-overlay .md-original{
  font:14px/2.05 var(--zh);color:#b6ae9e;margin:9px 0 12px;padding:2px 0 2px 1.18em;border:0;border-left:1px solid #caae7c69;
 }
@@ -512,17 +512,6 @@ body[data-book="programs"] .program-date span{color:var(--muted);font-size:12px;
  .program-stats .stats-bar-name{font-size:12px}
  .program-stats .stats-episode-list li{grid-template-columns:88px minmax(0,1fr)}
  .program-stats .stats-inline-field select{margin-left:0}
-}
-body[data-book="gallery"] .page-top-btn,body[data-book="programs"] .page-top-btn,.shared-interview-page-top{
- font:13px/1.55 var(--ui);border-radius:0;color:var(--muted);letter-spacing:.06em;border:1px solid #d8b28152;
- background:#101114f0;padding:10px 16px;
-}
-body[data-book="gallery"] .page-top-btn:hover,body[data-book="programs"] .page-top-btn:hover,.shared-interview-page-top:hover{
- background:#17191bf0;color:var(--gold);border-color:var(--gold);box-shadow:none;
-}
-@media(max-width:750px){
- body[data-book="gallery"] .page-top-btn,.shared-interview-page-top{bottom:19px;right:18px}
- body[data-book="programs"] .page-top-btn{bottom:19px}
 }
 body[data-book="programs"] .program-stats,body[data-book="programs"] .stats-matrix-scroll,
 body[data-book="programs"] .stats-line-scroll,body[data-book="programs"] .clip-links,

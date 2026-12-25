@@ -5398,6 +5398,24 @@ var timelineData = [
     media: []
   },
   {
+    hash_id: "FClEgUw6yYq",
+    date: "2027/1/7",
+    title: "佐佐木李子 & 高尾奏音 出演 「バンドリ！TVLIVE 2027」＃347",
+    category: "personal",
+    description: "",
+    tag: "business_mjc",
+    media: []
+  },
+  {
+    hash_id: "Ms144grswAa",
+    date: "2027/1/7",
+    title: "渡濑结月 出演 TV动画放送直前Live Selection特番",
+    category: "organization",
+    description: "MC 渡濑结月、青木阳菜",
+    tag: "program",
+    media: []
+  },
+  {
     hash_id: "Fw4d2gH0TMY",
     date: "2024/7/13 ~ 2024/7/14",
     title: "Ave Mujica 出演 Bilibili Macro Link 2024",

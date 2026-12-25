@@ -305,29 +305,6 @@ body {
   .cover-card:hover .record-sleeve,.cover-card:hover .record-face,.cover-card:hover .record-back { transform:none; }
 }
 
-/* ===== 意图感应式返回顶部 ===== */
-.songs-page-top-btn {
-  position: fixed;
-  z-index: 9900;
-  right: 40px;
-  bottom: 40px;
-  padding: 10px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-right: 2px solid var(--md-primary);
-  border-radius: 4px;
-  background: rgba(5, 5, 7, 0.85);
-  color: #888;
-  cursor: pointer;
-  font: 11px "Space Grotesk", "Cinzel", sans-serif;
-  letter-spacing: 2px;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(20px);
-  transition: opacity .4s cubic-bezier(.19, 1, .22, 1), transform .4s cubic-bezier(.19, 1, .22, 1), background var(--md-duration-short), border-color var(--md-duration-short), color var(--md-duration-short), box-shadow var(--md-duration-short);
-}
-.songs-page-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-.songs-page-top-btn:hover { border-color: rgba(204, 41, 41, .4); background: rgba(204, 41, 41, .15); color: #fff; box-shadow: 0 4px 15px rgba(204, 41, 41, .2); }
-.songs-page-top-btn:focus-visible { outline: 2px solid #ff8f8f; outline-offset: 3px; }
 @keyframes hexagram-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -907,7 +884,6 @@ body {
   .new-release-title { font-size: clamp(25px, 7.6vw, 39px); }
   .new-release-seal { top: 18px; right: 18px; width: 51px; height: 51px; font-size: 8px; }
   .new-release-pager { right: 20px; bottom: 20px; }
-  .songs-page-top-btn { right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); }
   .page-header h1 {
     font-size: 22px;
     letter-spacing: 1px;
@@ -978,7 +954,6 @@ body {
   .new-release-open { margin-top: 21px; font-size: 10px; }
   .new-release-seal { display: none; }
   .new-release-pager { right: 18px; bottom: 18px; }
-  .songs-page-top-btn { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); padding: 9px 15px; font-size: 10px; }
   .cover-grid {
     grid-template-columns: repeat(2, 1fr);
   }
