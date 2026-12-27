@@ -10,7 +10,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "eoCADeAXqYd",
     sections: [{"id": "section-01", "title": "从第一印象中逐渐显现出的，两人的“真实一面”"}, {"id": "section-02", "title": "TV动画化确定时，两人各自的觉悟"}, {"id": "section-03", "title": "从3岁开始的“宿命”，与从16岁开始的挑战——各自的人生轨迹"}, {"id": "section-04", "title": "“你觉得音乐是快乐的吗？”"}, {"id": "section-05", "title": "没能以“很开心”来收尾"}, {"id": "section-06", "title": "想要一起去寻找那份闪耀"}],
-    related: [{"id": "hHvY1EWykhY", "reason": "同系列"}, {"id": "qDzrFr9bmoq", "reason": "共同受访者：高尾奏音"}, {"id": "IkCzVTtVY2g", "reason": "共同受访者：高尾奏音"}],
+    related: [{"id": "hHvY1EWykhY", "reason": "同系列"}, {"id": "qDzrFr9bmoq", "reason": "共同受访者：高尾奏音"}, {"id": "saUnq1gLG8h", "reason": "共同受访者：高尾奏音"}],
     previous_id: "NyLKFVW5J3x",
     next_id: "hHvY1EWykhY",
     article_path: "articles/eoCADeAXqYd.js"
@@ -76,7 +76,7 @@ var interviewData = [
     hash_id: "vg0aUAR0CnH",
     sections: [{"id": "section-01", "title": "「KiLLKiSS」"}, {"id": "section-02", "title": "「Georgette Me, Georgette You」"}, {"id": "section-03", "title": "「Imprisoned XII」"}, {"id": "section-04", "title": "「Crucifix X」"}, {"id": "section-05", "title": "「八芒星ダンス」"}, {"id": "section-06", "title": "「顔」"}, {"id": "section-07", "title": "「天球(そら)のMúsica」"}, {"id": "section-08", "title": "结语"}],
     related: [{"id": "1UhshAZcpdF", "reason": "共同受访者：Diggy-MO'"}, {"id": "NyLKFVW5J3x", "reason": "共同受访者：Diggy-MO'"}, {"id": "lIscTomQZxA", "reason": "共同受访者：Diggy-MO'"}],
-    previous_id: "1IJVJGuLV6l",
+    previous_id: "GD4zoTUXJoV",
     next_id: "D8V8YJOLbPX",
     article_path: "articles/vg0aUAR0CnH.js"
   },
@@ -153,7 +153,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "B0F4USdjUL8",
     sections: [{"id": "section-01", "title": "Ave Mujica给世界带来的冲击，以及粉丝的反应与回响"}, {"id": "section-02", "title": "“破坏”与“创造”——象征乐队故事与多面性的新曲们"}, {"id": "section-03", "title": "以角色身份进行舞台表现时，各自所注重的方面"}, {"id": "section-04", "title": "1st LIVE、配信单曲，永不停息燃烧着的Ave Mujica之火"}, {"id": "section-05", "title": "在乐队活动中各自找到的挑战与成就感"}, {"id": "section-06", "title": "终有一天走向世界！2nd LIVE，以及通往更远未来的Ave Mujica野心"}],
-    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：冈田梦以、渡濑结月"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：冈田梦以、渡濑结月"}, {"id": "b3R0inuR9IR", "reason": "共同受访者：冈田梦以、米泽茜"}],
+    related: [{"id": "GD4zoTUXJoV", "reason": "共同受访者：冈田梦以、渡濑结月"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：冈田梦以、渡濑结月"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：冈田梦以、渡濑结月"}],
     previous_id: "ZiWd1iURLsj",
     next_id: "jqNjeOrIDQb",
     article_path: "articles/B0F4USdjUL8.js"
@@ -167,7 +167,7 @@ var interviewData = [
     hash_id: "wlMKzDwspiJ",
     sections: [{"id": "section-01", "title": "即使不戴面具，也看不透真心的女孩"}, {"id": "section-02", "title": "Ave Mujica本身或许和我很接近"}, {"id": "section-03", "title": "睦心中的天使与恶魔在争吵"}, {"id": "section-04", "title": "接下来也许会边哭边抱着吉他"}, {"id": "section-05", "title": "正因为话少，才更让人好奇她的过去"}, {"id": "section-06", "title": "关注她在寥寥数句台词中展现的细微变化"}, {"id": "section-07", "title": "戴着面具也不会改变的若麦"}, {"id": "section-08", "title": "为了后半段，现在请尽情讨厌若麦"}, {"id": "section-09", "title": "每次读剧本，心里都越来越难受"}, {"id": "section-10", "title": "听导演说“我也哭了”，我得到了安慰"}, {"id": "section-11", "title": "戴着面具、独一无二的乐队"}, {"id": "section-12", "title": "回想起来仍会落泪的0th LIVE幕后故事"}, {"id": "section-13", "title": "深厚羁绊孕育出的灵魂之声"}],
     related: [{"id": "HfJYreVxg8X", "reason": "同为全员访谈"}, {"id": "hloIGz0UBX8", "reason": "同为全员访谈"}, {"id": "bFRYIyvBbTN", "reason": "同为全员访谈"}],
-    previous_id: "IkCzVTtVY2g",
+    previous_id: "7cN07OMmRb5",
     next_id: "EGHiOMHcXyX",
     article_path: "articles/wlMKzDwspiJ.js"
   },
@@ -244,7 +244,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "EGHiOMHcXyX",
     sections: [{"id": "section-01", "title": "「リスパレ！」力荐 Ave Mujica 的理由是什么？"}, {"id": "section-02", "title": "回顾那场伴随震撼惊喜一同呈现的4th LIVE"}, {"id": "section-03", "title": "聊聊热门OP「KiLLKiSS」与动画配音的幕后故事！"}, {"id": "section-04", "title": "也请留意歌词！让人直到最后都沉浸于动画世界的ED"}, {"id": "section-05", "title": "假如Ave Mujica要推出自己的专属广播节目的话……？"}],
-    related: [{"id": "IkCzVTtVY2g", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：渡濑结月、高尾奏音"}],
+    related: [{"id": "IkCzVTtVY2g", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "9TlREJoMwD0", "reason": "共同受访者：渡濑结月、高尾奏音"}],
     previous_id: "wlMKzDwspiJ",
     next_id: "jMMYWoo7SyP",
     article_path: "articles/EGHiOMHcXyX.js"
@@ -257,7 +257,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "D8V8YJOLbPX",
     sections: [{"id": "section-01", "title": "充满笑声的「It's MyGO!!!!!」配音现场，与气氛沉重的「Ave Mujica」配音现场"}, {"id": "section-02", "title": "「人間になりたいうたII」「春日影」演唱背后的用心与细节"}, {"id": "section-03", "title": "「Ave Mujica」处处蕴藏着作为初音的感情"}, {"id": "section-04", "title": "谈及彼此的乐队：“太厉害了！”“上升气流”"}, {"id": "section-05", "title": "“真的有很多” 担任「BanG Dream!」主唱的难处"}, {"id": "section-06", "title": "希望带来一场让人感叹“原来还发生过这样的事啊”、唤起故事回忆的合同Live"}],
-    related: [{"id": "DhvrDXRrWlS", "reason": "共同受访者：佐佐木李子"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子"}, {"id": "8OooM0J1zZR", "reason": "共同受访者：佐佐木李子"}],
+    related: [{"id": "XXK9G8ZtCAS", "reason": "共同受访者：佐佐木李子、羊宫妃那"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：佐佐木李子、羊宫妃那"}, {"id": "DhvrDXRrWlS", "reason": "共同受访者：佐佐木李子"}],
     previous_id: "vg0aUAR0CnH",
     next_id: "DhvrDXRrWlS",
     article_path: "articles/D8V8YJOLbPX.js"
@@ -270,9 +270,9 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "DhvrDXRrWlS",
     sections: [{"id": "section-01", "title": "朗读剧中埋下的TV动画『Ave Mujica』的伏笔"}, {"id": "section-02", "title": "正因为是“能直言不讳交换意见”的团队，才孕育出 Ave Mujica 的现场演出"}, {"id": "section-03", "title": "「KiLLKiSS」中所倾注的 Diggy-MO’ 的执着"}, {"id": "section-04", "title": "迷你专辑『ELEMENTS』诞生秘话"}, {"id": "section-05", "title": "谈谈TV动画『BanG Dream! Ave Mujica』第10话以后的乐曲"}, {"id": "section-06", "title": "分歧路口，前途漫漫"}, {"id": "section-07", "title": "佐佐木李子 × 松本拓辉眼中的Ave Mujica的未来"}],
-    related: [{"id": "D8V8YJOLbPX", "reason": "共同受访者：佐佐木李子"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子"}, {"id": "NyLKFVW5J3x", "reason": "共同受访者：佐佐木李子"}],
+    related: [{"id": "D8V8YJOLbPX", "reason": "共同受访者：佐佐木李子"}, {"id": "2FZYuy0M8SZ", "reason": "共同受访者：佐佐木李子"}, {"id": "XXK9G8ZtCAS", "reason": "共同受访者：佐佐木李子"}],
     previous_id: "D8V8YJOLbPX",
-    next_id: "w3TAg0dpUjX",
+    next_id: "2FZYuy0M8SZ",
     article_path: "articles/DhvrDXRrWlS.js"
   },
   {
@@ -296,7 +296,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "tLoc6uej4kx",
     sections: [{"id": "section-01", "title": "以“孩子气”为核心，突出 Mortis 与睦之间的反差"}, {"id": "section-02", "title": "初华身上“或许藏着最深、最黑暗的东西”"}, {"id": "section-03", "title": "Ave Mujica 的现场表演是如何打造出来的？"}, {"id": "section-04", "title": "「KiLLKiSS」——终于以真容示人的 4th LIVE"}, {"id": "section-05", "title": "『Ave Mujica』的未来"}],
-    related: [{"id": "EGHiOMHcXyX", "reason": "共同受访者：渡濑结月"}, {"id": "IkCzVTtVY2g", "reason": "共同受访者：渡濑结月"}, {"id": "B0F4USdjUL8", "reason": "共同受访者：渡濑结月"}],
+    related: [{"id": "EGHiOMHcXyX", "reason": "共同受访者：渡濑结月"}, {"id": "h1qjsxottE7", "reason": "共同受访者：渡濑结月"}, {"id": "IkCzVTtVY2g", "reason": "共同受访者：渡濑结月"}],
     previous_id: "HfJYreVxg8X",
     next_id: "qDzrFr9bmoq",
     article_path: "articles/tLoc6uej4kx.js"
@@ -309,9 +309,9 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "qDzrFr9bmoq",
     sections: [{"id": "section-01", "title": "TV动画「BanG Dream! Ave Mujica」所交织出的、宛如悬疑作品般的人际关系"}, {"id": "section-02", "title": "高尾奏音的阅读方式与推荐书目"}],
-    related: [{"id": "jMMYWoo7SyP", "reason": "共同受访者：高尾奏音"}, {"id": "EGHiOMHcXyX", "reason": "共同受访者：高尾奏音"}, {"id": "IkCzVTtVY2g", "reason": "共同受访者：高尾奏音"}],
+    related: [{"id": "XWC9TpoB8FH", "reason": "共同受访者：高尾奏音"}, {"id": "jMMYWoo7SyP", "reason": "共同受访者：高尾奏音"}, {"id": "EGHiOMHcXyX", "reason": "共同受访者：高尾奏音"}],
     previous_id: "tLoc6uej4kx",
-    next_id: "1IJVJGuLV6l",
+    next_id: "z5RoHHmRCQl",
     article_path: "articles/qDzrFr9bmoq.js"
   },
   {
@@ -348,9 +348,9 @@ var interviewData = [
     if_translated: "no",
     hash_id: "Aci7jBwVNAv",
     sections: [],
-    related: [{"id": "jqNjeOrIDQb", "reason": "共同受访者：松本拓辉"}, {"id": "DhvrDXRrWlS", "reason": "共同受访者：松本拓辉"}],
+    related: [{"id": "jqNjeOrIDQb", "reason": "共同受访者：松本拓辉"}, {"id": "DhvrDXRrWlS", "reason": "共同受访者：松本拓辉"}, {"id": "h1qjsxottE7", "reason": "相近主题"}],
     previous_id: "hloIGz0UBX8",
-    next_id: "8OooM0J1zZR",
+    next_id: "h1qjsxottE7",
     article_path: "articles/Aci7jBwVNAv.js"
   },
   {
@@ -362,7 +362,7 @@ var interviewData = [
     hash_id: "8OooM0J1zZR",
     sections: [{"id": "section-01", "title": "在与MyGO!!!!!的联合Live中，两人「以音乐对话」"}, {"id": "section-02", "title": "动画的结局：正因曾深陷黑暗，那一丝微光才格外耀眼"}, {"id": "section-03", "title": "即使摘下了面具，也始终戴着一副“看不见的面具”"}, {"id": "section-04", "title": "希望今后也能超越作品的范畴，以一场场Live将「Ave Mujica」之名镌刻于乐队史上"}],
     related: [{"id": "n7j1fu7Aamc", "reason": "共同受访者：佐佐木李子、高尾奏音"}, {"id": "VXjlXSdRiCl", "reason": "共同受访者：佐佐木李子、高尾奏音"}, {"id": "m58tZySEck6", "reason": "共同受访者：佐佐木李子、高尾奏音"}],
-    previous_id: "Aci7jBwVNAv",
+    previous_id: "h1qjsxottE7",
     next_id: "MYRb5diekKM",
     article_path: "articles/8OooM0J1zZR.js"
   },
@@ -376,7 +376,7 @@ var interviewData = [
     sections: [{"id": "section-01", "title": "诞生自「BanG Dream!」"}, {"id": "section-02", "title": "突破动画的框架，目标是世界巡演"}, {"id": "section-03", "title": "2首新曲，全程无MC，一气呵成的One Man Live「Nova Historia」"}, {"id": "section-04", "title": "首张专辑「Completeness」广受专业音乐杂志好评"}],
     related: [{"id": "gUsOq9umi6w", "reason": "同为全员访谈"}, {"id": "bFRYIyvBbTN", "reason": "同为全员访谈"}, {"id": "yvFZ0YTSvaC", "reason": "同为全员访谈"}],
     previous_id: "8OooM0J1zZR",
-    next_id: "2KtTbpuZnmj",
+    next_id: "saUnq1gLG8h",
     article_path: "articles/MYRb5diekKM.js"
   },
   {
@@ -400,8 +400,8 @@ var interviewData = [
     if_translated: "no",
     hash_id: "w3TAg0dpUjX",
     sections: [{"id": "section-01", "title": "「最初听到‘成为神’时，我满脑子都是疑问」（高尾）"}, {"id": "section-02", "title": "「这首歌的BPM可是200啊」（冈田）"}, {"id": "section-03", "title": "「我们会呈现音乐节版本的Mujica！」（米泽）"}],
-    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：冈田梦以、米泽茜"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：冈田梦以、米泽茜"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：冈田梦以、米泽茜"}],
-    previous_id: "DhvrDXRrWlS",
+    related: [{"id": "XXK9G8ZtCAS", "reason": "共同受访者：冈田梦以、米泽茜"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：冈田梦以、米泽茜"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：冈田梦以、米泽茜"}],
+    previous_id: "XXK9G8ZtCAS",
     next_id: "hloIGz0UBX8",
     article_path: "articles/w3TAg0dpUjX.js"
   },
@@ -413,8 +413,8 @@ var interviewData = [
     if_translated: "no",
     hash_id: "2KtTbpuZnmj",
     sections: [{"id": "section-01", "title": "奇迹般的成员相聚而成的乐队＝Ave Mujica"}, {"id": "section-02", "title": "「‘S/’ The Way」给人的印象是劈开道路，不断前行"}, {"id": "section-03", "title": "「这不是歌，而是灵魂的呐喊」――Ave Mujica的新境界「Sophie」"}, {"id": "section-04", "title": "6th LIVE是“不做好觉悟就无法观看、无法聆听”的演出"}],
-    related: [{"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子、米泽茜"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、米泽茜"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、米泽茜"}],
-    previous_id: "MYRb5diekKM",
+    related: [{"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子、米泽茜"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、米泽茜"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：佐佐木李子、米泽茜"}],
+    previous_id: "saUnq1gLG8h",
     next_id: "NyLKFVW5J3x",
     article_path: "articles/2KtTbpuZnmj.js"
   },
@@ -452,7 +452,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "YVI5sCAKAiJ",
     sections: [{"id": "section-01", "title": "CAST INTERVIEW 冈田梦以 x 米泽茜"}, {"id": "section-02", "title": "STAFF INTERVIEW 监督 柿本广大"}, {"id": "section-03", "title": "CAST INTERVIEW 高尾奏音"}, {"id": "section-04", "title": "CAST INTERVIEW 佐佐木李子"}, {"id": "section-05", "title": "CAST INTERVIEW 渡濑结月"}],
-    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "w3TAg0dpUjX", "reason": "共同受访者：冈田梦以、米泽茜"}],
+    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "XXK9G8ZtCAS", "reason": "共同受访者：佐佐木李子、冈田梦以"}],
     previous_id: "b3R0inuR9IR",
     next_id: "55LIbD9ToJD",
     article_path: "articles/YVI5sCAKAiJ.js"
@@ -491,7 +491,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "RVUjb3gBhhx",
     sections: [{"id": "section-01", "title": "Cast Interview 高尾奏音 x 渡濑结月"}, {"id": "section-02", "title": "Cast Interview 佐佐木李子"}, {"id": "section-03", "title": "Cast Interview 冈田梦以"}, {"id": "section-04", "title": "Cast Interview 米泽茜"}, {"id": "section-05", "title": "Cast Interview 佐佐木李子 x 冈田梦以 「作为 Ave Mujica 的觉悟」"}, {"id": "section-06", "title": "Special Comment 监督 & 音响监督 柿本广大"}],
-    related: [{"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "B0F4USdjUL8", "reason": "共同受访者：冈田梦以、渡濑结月"}],
+    related: [{"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "XXK9G8ZtCAS", "reason": "共同受访者：佐佐木李子、冈田梦以"}],
     previous_id: "55LIbD9ToJD",
     next_id: "M0XtVDMJWxX",
     article_path: "articles/RVUjb3gBhhx.js"
@@ -530,7 +530,7 @@ var interviewData = [
     if_translated: "yes",
     hash_id: "NyLKFVW5J3x",
     sections: [{"id": "section-01", "title": "佐佐木李子 a.k.a Doloris 谈自己与「梦之结唱 AVER」的关系"}, {"id": "section-02", "title": "Diggy-MO' 访谈"}],
-    related: [{"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子"}],
+    related: [{"id": "GD4zoTUXJoV", "reason": "共同受访者：Diggy-MO'、佐佐木李子"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子"}],
     previous_id: "2KtTbpuZnmj",
     next_id: "eoCADeAXqYd",
     article_path: "articles/NyLKFVW5J3x.js"
@@ -543,9 +543,9 @@ var interviewData = [
     if_translated: "no",
     hash_id: "IkCzVTtVY2g",
     sections: [{"id": "section-01", "title": "请见证到最后"}, {"id": "section-02", "title": "两人的归属之处"}],
-    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "EGHiOMHcXyX", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：渡濑结月、高尾奏音"}],
+    related: [{"id": "9TlREJoMwD0", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：渡濑结月、高尾奏音"}],
     previous_id: "0ZQv1f6v1zW",
-    next_id: "wlMKzDwspiJ",
+    next_id: "7cN07OMmRb5",
     article_path: "articles/IkCzVTtVY2g.js"
   },
   {
@@ -556,9 +556,9 @@ var interviewData = [
     if_translated: "no",
     hash_id: "1IJVJGuLV6l",
     sections: [{"id": "section-01", "title": "当压抑的感情流露出来时"}, {"id": "section-02", "title": "与喵梦之间命中注定的巧合"}, {"id": "section-03", "title": "Ave Mujica 是初华活下去的意义"}, {"id": "section-04", "title": "大幕再度升起"}],
-    related: [{"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子、米泽茜"}],
-    previous_id: "qDzrFr9bmoq",
-    next_id: "vg0aUAR0CnH",
+    related: [{"id": "GD4zoTUXJoV", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "XXK9G8ZtCAS", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}],
+    previous_id: "9TlREJoMwD0",
+    next_id: "GD4zoTUXJoV",
     article_path: "articles/1IJVJGuLV6l.js"
   },
   {
@@ -573,5 +573,122 @@ var interviewData = [
     previous_id: "VsrmlhE1P27",
     next_id: "EkCbuH7sivr",
     article_path: "articles/U6fGBmDcYBr.js"
+  },
+  {
+    poster: "../images/202502Animedia访谈-cover.webp",
+    date: "2025-01-09 00:00:00",
+    interviewee: "渡濑结月",
+    title: "Animedia 2025年2月号「也让我看看你苦涩的那一面！」渡濑结月访谈",
+    if_translated: "no",
+    hash_id: "7cN07OMmRb5",
+    sections: [{"id": "section-01", "title": "不太甜也很迷人♥ 也让我看看你苦涩的那一面！"}, {"id": "section-02", "title": "情人节赠礼专访"}],
+    related: [{"id": "IkCzVTtVY2g", "reason": "共同受访者：渡濑结月"}, {"id": "h1qjsxottE7", "reason": "共同受访者：渡濑结月"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：渡濑结月"}],
+    previous_id: "IkCzVTtVY2g",
+    next_id: "wlMKzDwspiJ",
+    article_path: "articles/7cN07OMmRb5.js"
+  },
+  {
+    poster: "../images/202503Animedia访谈-cover.webp",
+    date: "2025-02-10 00:00:00",
+    interviewee: "冈田梦以 x 林鼓子",
+    title: "Animedia 2025年3月号 冈田梦以 × 林鼓子访谈",
+    if_translated: "no",
+    hash_id: "z5RoHHmRCQl",
+    sections: [{"id": "section-01", "title": "传奇乐队 Ave Mujica 竟已解散！？背后牵动着 CRYCHIC 的过去"}, {"id": "section-02", "title": "传奇专访"}],
+    related: [{"id": "GD4zoTUXJoV", "reason": "共同受访者：冈田梦以、林鼓子"}, {"id": "XXK9G8ZtCAS", "reason": "共同受访者：冈田梦以、林鼓子"}, {"id": "1IJVJGuLV6l", "reason": "共同受访者：冈田梦以"}],
+    previous_id: "qDzrFr9bmoq",
+    next_id: "XWC9TpoB8FH",
+    article_path: "articles/z5RoHHmRCQl.js"
+  },
+  {
+    poster: "../images/202503Newtype访谈-cover.webp",
+    date: "2025-02-10 00:00:00",
+    interviewee: "高尾奏音",
+    title: "Newtype 2025 年 3 月号「BanG Dream! Ave Mujica」特集　高尾奏音谈丰川祥子的心愿",
+    if_translated: "no",
+    hash_id: "XWC9TpoB8FH",
+    sections: [{"id": "section-01", "title": "是梦，是醒，还是幻？"}, {"id": "section-02", "title": "身在风暴中心的少女，所求为何"}],
+    related: [{"id": "qDzrFr9bmoq", "reason": "共同受访者：高尾奏音"}, {"id": "9TlREJoMwD0", "reason": "共同受访者：高尾奏音"}, {"id": "IkCzVTtVY2g", "reason": "共同受访者：高尾奏音"}],
+    previous_id: "z5RoHHmRCQl",
+    next_id: "9TlREJoMwD0",
+    article_path: "articles/XWC9TpoB8FH.js"
+  },
+  {
+    poster: "../images/0228メガミマガジン4月号.webp",
+    date: "2025-02-28 00:00:00",
+    interviewee: "渡濑结月 x 高尾奏音 x 小日向美香",
+    title: "Megami 2025年4月号『BanG Dream! Ave Mujica』特集　渡濑结月 × 高尾奏音 × 小日向美香座谈会",
+    if_translated: "no",
+    hash_id: "9TlREJoMwD0",
+    sections: [{"id": "section-01", "title": "『BanG Dream! Ave Mujica』高潮将至特别企划 我自深渊呼求"}, {"id": "section-02", "title": "访谈之一【声优座谈会】曾同在月之森女子学园初中部的三人"}],
+    related: [{"id": "GD4zoTUXJoV", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "IkCzVTtVY2g", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：渡濑结月、高尾奏音"}],
+    previous_id: "XWC9TpoB8FH",
+    next_id: "1IJVJGuLV6l",
+    article_path: "articles/9TlREJoMwD0.js"
+  },
+  {
+    poster: "../images/0310アニメディア4月号.webp",
+    date: "2025-03-10 00:00:00",
+    interviewee: "高尾奏音 x 羊宫妃那、冈田梦以 x 林鼓子、渡濑结月、米泽茜、佐佐木李子、Diggy-MO'",
+    title: "Animedia 2025年4月号 『BanG Dream! Ave Mujica』卷首大特集",
+    if_translated: "no",
+    hash_id: "GD4zoTUXJoV",
+    sections: [{"id": "section-01", "title": "『BanG Dream! Ave Mujica』卷首大特集，故事即将迎来高潮"}, {"id": "section-02", "title": "声优对谈 高尾奏音 × 羊宫妃那"}, {"id": "section-03", "title": "声优对谈 冈田梦以 × 林鼓子"}, {"id": "section-04", "title": "声优专访 渡濑结月"}, {"id": "section-05", "title": "声优专访 米泽茜"}, {"id": "section-06", "title": "声优专访 佐佐木李子"}, {"id": "section-07", "title": "制作团队专访 片头曲作词、作曲 Diggy-MO’"}],
+    related: [{"id": "XXK9G8ZtCAS", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}],
+    previous_id: "1IJVJGuLV6l",
+    next_id: "vg0aUAR0CnH",
+    article_path: "articles/GD4zoTUXJoV.js"
+  },
+  {
+    poster: "../images/202505Animage访谈-cover.webp",
+    date: "2025-04-10 00:00:00",
+    interviewee: "佐佐木李子",
+    title: "Animage 2025 年 5 月号『BanG Dream! Ave Mujica』佐佐木李子访谈",
+    if_translated: "no",
+    hash_id: "2FZYuy0M8SZ",
+    sections: [{"id": "section-01", "title": "Ave Mujica 的世界仍将延续"}, {"id": "section-02", "title": "经历漫长而痛苦的挣扎之后"}],
+    related: [{"id": "1IJVJGuLV6l", "reason": "共同受访者：佐佐木李子"}, {"id": "8OooM0J1zZR", "reason": "共同受访者：佐佐木李子"}, {"id": "2KtTbpuZnmj", "reason": "共同受访者：佐佐木李子"}],
+    previous_id: "DhvrDXRrWlS",
+    next_id: "XXK9G8ZtCAS",
+    article_path: "articles/2FZYuy0M8SZ.js"
+  },
+  {
+    poster: "../images/202505Animedia访谈-cover.webp",
+    date: "2025-04-10 00:00:00",
+    interviewee: "高尾奏音 x 羊宫妃那、冈田梦以 x 林鼓子、米泽茜、佐佐木李子",
+    title: "Animedia 2025年5月号「至臻假面舞会背后的赎罪与告白，随后——」访谈花絮",
+    if_translated: "no",
+    hash_id: "XXK9G8ZtCAS",
+    sections: [{"id": "section-01", "title": "难忘的回忆展 ～永不褪色的美好记忆～"}, {"id": "section-02", "title": "至臻假面舞会背后的赎罪与告白，随后——"}, {"id": "section-03", "title": "珍藏的幕后故事 高尾奏音 × 羊宫妃那、冈田梦以 × 林鼓子"}],
+    related: [{"id": "GD4zoTUXJoV", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：佐佐木李子、冈田梦以"}, {"id": "YVI5sCAKAiJ", "reason": "共同受访者：佐佐木李子、冈田梦以"}],
+    previous_id: "2FZYuy0M8SZ",
+    next_id: "w3TAg0dpUjX",
+    article_path: "articles/XXK9G8ZtCAS.js"
+  },
+  {
+    poster: "../images/202506Animedia访谈-01.webp",
+    date: "2025-05-10 00:00:00",
+    interviewee: "青木阳菜 x 渡濑结月",
+    title: "Animedia 2025年6月号「わかれ道の、その先へ」青木阳菜 × 渡濑结月访谈",
+    if_translated: "no",
+    hash_id: "h1qjsxottE7",
+    sections: [{"id": "section-01", "title": "MyGO!!!!! × Ave Mujica 联合 Live 特别企划「わかれ道の、その先へ」少女们继续前行，奇迹般同台——！"}, {"id": "section-02", "title": "声优访谈"}],
+    related: [{"id": "GD4zoTUXJoV", "reason": "共同受访者：渡濑结月"}, {"id": "7cN07OMmRb5", "reason": "共同受访者：渡濑结月"}, {"id": "9TlREJoMwD0", "reason": "共同受访者：渡濑结月"}],
+    previous_id: "Aci7jBwVNAv",
+    next_id: "8OooM0J1zZR",
+    article_path: "articles/h1qjsxottE7.js"
+  },
+  {
+    poster: "../images/AveMujica设定集访谈-cover.webp",
+    date: "2025-09-30 00:00:00",
+    interviewee: "柿本广大 x 高尾奏音",
+    title: "「BanG Dream! Ave Mujica」官方指南 Fatiscriptum　柿本广大 × 高尾奏音对谈与制作人员访谈",
+    if_translated: "no",
+    hash_id: "saUnq1gLG8h",
+    sections: [{"id": "section-01", "title": "剧情访谈 导演柿本广大 × 丰川祥子役高尾奏音 TV动画「Ave Mujica」里，那些不肯放弃、迎面而上的身影"}, {"id": "section-02", "title": "制作人员谈幕后"}],
+    related: [{"id": "YVI5sCAKAiJ", "reason": "共同受访者：柿本广大、高尾奏音"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：柿本广大、高尾奏音"}, {"id": "8OooM0J1zZR", "reason": "共同受访者：高尾奏音"}],
+    previous_id: "MYRb5diekKM",
+    next_id: "2KtTbpuZnmj",
+    article_path: "articles/saUnq1gLG8h.js"
   }
 ];

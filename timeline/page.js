@@ -764,6 +764,7 @@
 
   function closeTimelineModal(fromHistory = false) {
     if (!fromHistory && window.history.state?.timelineDetail === detailHistoryKey) { window.history.back(); return; }
+    if (!fromHistory && window.returnToSchedule?.("timeline")) return;
     tlModalOverlay.classList.remove("open");
     if (document.getElementById('tlLightbox').classList.contains('active')) closeTlLightbox();
     document.body.style.overflow = "";
