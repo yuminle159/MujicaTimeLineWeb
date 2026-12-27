@@ -11,7 +11,7 @@
   }
 
   function replaceUrl(value) {
-    history.replaceState(null, "", value);
+    history.replaceState(history.state, "", value);
   }
 
   function writeRootHash(entry) {
@@ -108,6 +108,7 @@
     if (!top) return false;
     if (type && top.type !== type) return false;
     if (id != null && top.id !== String(id)) return false;
+    if (stack.length === 1 && global.returnToSchedule?.(top.type)) return true;
     removeTop();
     if (!stack.length) clearRootHash();
     syncLayers();

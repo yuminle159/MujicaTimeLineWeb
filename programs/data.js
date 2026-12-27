@@ -1,6 +1,43 @@
 // 由 generate_all.py 自动生成，请在 data.xlsx 的 programs 表维护。
 window.programsData = [
   {
+    "program_id": "ournotes-onair-0001",
+    "program": "バンドリ！アワーノーツオンエアー！",
+    "episode": "第1回",
+    "date": "2027-01-08",
+    "time": "20:00",
+    "timezone": "+09:00",
+    "title": "バンドリ！アワーノーツオンエアー！ 第1回",
+    "video_url": "",
+    "cover": "../images/programs/ournotes-onair-0001-guest.webp",
+    "notes": "主持：佐佐木李子。首期嘉宾：药师寺李有。TOKYO FM 20:00～20:30 播出，1 月 9 日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。",
+    "performers": [
+      {
+        "name": "佐佐木李子",
+        "order": 40,
+        "bands": [
+          "Ave Mujica"
+        ],
+        "color": "#881144",
+        "aliases": [
+          "佐々木李子"
+        ]
+      },
+      {
+        "name": "药师寺李有",
+        "order": 50,
+        "bands": [
+          "millsage"
+        ],
+        "color": "#AA22EE",
+        "aliases": [
+          "薬師寺李有"
+        ]
+      }
+    ],
+    "clips": []
+  },
+  {
     "program_id": "program-20270108-62b8e76c",
     "program": "特别节目",
     "episode": "",

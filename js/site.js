@@ -725,13 +725,14 @@ function start(k,back=false){
  render();scrollTo(0,old?.y||0)
  if(k==='search')loadBodies();if(k==='search'&&!back)$('#q').focus({preventScroll:true})
 }
-function visit(k){
+function visit(k,source){
  if(bookPage||Object.hasOwn(Book.routes,k)){
    if(!bookPage){
      snapshot()
      history.replaceState({stack,position:positions[stack]},'')
    }
-   location.assign(target(k,nextMatch));nextMatch=null;return
+   const dest=target(k,nextMatch)
+   location.assign(source?scheduleDestination(dest,source):dest);nextMatch=null;return
  }
  if(view===k){closeDialog();scrollTo(0,0);return}
  snapshot()
@@ -1077,6 +1078,38 @@ function target(id,match){
  }else if(id!=='home')url.hash=id
  return url.href
 }
+// 仅标记本标签页从日程或月历点击的详情。原始 href 仍可直接分享、另开。
+const scheduleTypes=['timeline','live','song','discography']
+function scheduleDestination(url,source){
+ const dest=new URL(url,location.href)
+ const type=dest.hash.slice(1).split('=')[0]
+ if(scheduleTypes.includes(type)&&dest.href.split('#')[0]===new URL(sectionNames[type]+'/index.html',base).href){
+   dest.searchParams.set('scheduleFrom',source)
+ }
+ return dest.href
+}
+function setupScheduleReturn(){
+ const url=new URL(location.href)
+ const source=url.searchParams.get('scheduleFrom')
+ const type=scheduleTypes.find(t=>sectionNames[t]===bookPage)
+ if(!type||!url.hash.startsWith('#'+type+'='))return
+ if(source==='schedule'||source==='calendar'){
+   url.searchParams.delete('scheduleFrom')
+   const expected=new URL(source==='schedule'?'upcoming/index.html':'index.html',base)
+   const nav=window.navigation
+   const previous=nav?.entries()[nav.currentEntry?.index-1]?.url||document.referrer
+   const valid=location.protocol==='file:'||previous&&[expected.href,new URL('./',expected).href].includes(previous.split(/[?#]/)[0])
+   history.replaceState({...history.state,scheduleFrom:valid?source:null},'',url.href)
+ }
+ if(!['schedule','calendar'].includes(history.state?.scheduleFrom)||history.length<2)return
+ let leaving=false
+ window.addEventListener('pageshow',()=>{leaving=false})
+ window.returnToSchedule=kind=>{
+   if(kind!==type||!history.state?.scheduleFrom||!location.hash.startsWith('#'+type+'='))return false
+   if(!leaving){leaving=true;history.back()}
+   return true
+ }
+}
 function restoreLibrary(){
  try{
    const saved=JSON.parse(localStorage.getItem('wiji-library')||'{}')
@@ -1092,6 +1125,7 @@ window.addEventListener('pageshow',e=>{
  if(!bookPage&&['recent','notes'].includes(view))edit()
 })
 if(bookPage){
+ setupScheduleReturn()
  const query=new URLSearchParams(location.search).get('view')
  const bookKey=Book.routes[query]?.[0]===bookPage?query:defaultRoutes[bookPage]
  const initialHash=location.hash.slice(1)
@@ -1131,13 +1165,18 @@ if(bookPage){
 document.addEventListener('click',e=>{
  const b=e.target.closest('a,button')
  if(!b){if(e.target===pop&&(!pop.classList.contains('frontdrawer')||e.clientX>pop.getBoundingClientRect().right))leavePanel();return}
+ if(bookPage==='upcoming'&&b.matches('a.upcoming-row:not([target])')&&!e.defaultPrevented&&
+    e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+   const dest=scheduleDestination(b.href,'schedule')
+   if(dest!==b.href){e.preventDefault();location.assign(dest);return}
+ }
  if(bookPage&&!b.closest('.wi-shell'))return
  if(b.dataset.do){e.preventDefault();return action(b.dataset.do,String(window.getSelection()).trim())}
- if(b.dataset.route&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
+ if(b.dataset.route&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
    e.preventDefault()
    const id=b.dataset.route
    if(view==='search'&&b.matches('.wi-result'))nextMatch=getSearchMatch(id)
-   return visit(id)
+   return visit(id,view==='calendar'&&b.matches('.calwrap a.row')?'calendar':null)
  }
  if(b.matches('a[href^="#"]')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();visit(b.getAttribute('href').slice(1))}
 })
@@ -1164,7 +1203,7 @@ stack=history.state?.stack||0
 history.replaceState({...history.state,stack},'',location.href)
 start(location.hash.slice(1)||'home',!!history.state.position)
 const moon=new URLSearchParams(location.search).get('moon')
-if(view==='calendar'&&moon&&items[Book.index['live:'+moon]])action('showmoon:'+Book.index['live:'+moon])
+if(view==='calendar'&&!history.state.position&&moon&&items[Book.index['live:'+moon]])action('showmoon:'+Book.index['live:'+moon])
 }
 
 })()

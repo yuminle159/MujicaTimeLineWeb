@@ -3560,7 +3560,25 @@ var timelineData = [
     category: "organization",
     description: "NHK 面向海外观众制作的日本音乐介绍节目",
     tag: "program",
-    media: []
+    media: [
+      { type: "image", src: "../images/节目20261101-01.webp" },
+      { type: "image", src: "../images/节目20261101-02.webp" },
+      { type: "image", src: "../images/节目20261101-03.webp" },
+      { type: "image", src: "../images/节目20261101-04.webp" },
+      { type: "image", src: "../images/节目20261101-05.webp" },
+      { type: "image", src: "../images/节目20261101-06.webp" },
+      { type: "image", src: "../images/节目20261101-07.webp" },
+      { type: "image", src: "../images/节目20261101-08.webp" },
+      { type: "image", src: "../images/节目20261101-09.webp" },
+      { type: "link", url: "https://x.com/sasakirico/status/2116683106317107567", title: "佐佐木李子 X链接" },
+      { type: "link", url: "https://x.com/Kanon_Takao/status/2117177268363731164", title: "高尾奏音 X链接" },
+      { type: "link", url: "https://x.com/Watase_Yuzuki/status/2116879858840281587", title: "渡濑结月 X链接" },
+      { type: "link", url: "https://x.com/okada_mei0519/status/2117186014188064803", title: "冈田梦以 X链接" },
+      { type: "link", url: "https://x.com/AkaneY_banu/status/2116498766475952456", title: "米泽茜 X 预告" },
+      { type: "link", url: "https://x.com/AkaneY_banu/status/2117081072110645406", title: "米泽茜 X链接" },
+      { type: "link", url: "https://x.com/bang_dream_info/status/2116723149056151829", title: "BanG Dream! 官方 X链接" },
+      { type: "link", url: "https://x.com/Kanon_Takao/status/2116523160321556676", title: "高尾奏音 X 预告" }
+    ]
   },
   {
     hash_id: "eTWyAyPbASL",
@@ -3778,10 +3796,13 @@ var timelineData = [
     date: "2026/11/30",
     title: "高尾奏音 出演 JR東海×『BanG Dream! Our Notes』 推し旅联动 宣传视频",
     category: "organization",
-    description: "JR東海 与 『BanG Dream! Our Notes』的联动 推出了Cast Cross Talk Moive（声优谈话视频） 高尾奏音出演 with 小日向美香（from MyGO!!!!!）、千石由乃（from 夢限大みゅーたいぷ）、药师寺李有（from millsage）、橘芽衣（from 一家Dumb Rock!）",
+    description: "JR東海 与 『BanG Dream! Our Notes』的联动 推出了Cast Cross Talk Movie（声优谈话视频） 高尾奏音出演 with 小日向美香（from MyGO!!!!!）、千石由乃（from 夢限大みゅーたいぷ）、药师寺李有（from millsage）、橘芽衣（from 一家Dumb Rock!）",
     tag: "program",
     media: [
-      { type: "image", src: "../images/galleryless/jr东海ournotes联动宣传视频.webp" }
+      { type: "image", src: "../images/galleryless/jr东海ournotes联动宣传视频.webp" },
+      { type: "image", src: "../images/节目20261130-01.webp" },
+      { type: "link", url: "https://x.com/kohinatamika/status/2127310083902373901", title: "小日向美香 X链接" },
+      { type: "link", url: "https://recommend.jr-central.co.jp/oshi-tabi/bang-dream-ournotes/", title: "JR 东海联动官网" }
     ]
   },
   {
@@ -5198,14 +5219,15 @@ var timelineData = [
     ]
   },
   {
-    hash_id: "iHns4FX9wul",
+    hash_id: "QVOLW6m1SbW",
     date: "2026/12/24",
-    title: "『小祥家的晚餐』连载预定更新",
+    title: "『小祥家的晚餐』第3话公开",
     category: "organization",
     description: "",
     tag: "book",
     media: [
-      { type: "link", url: "https://comic-growl.com/series/be5c71603e6cd", title: "Comic Growl 官方阅读" }
+      { type: "link", url: "https://comic-growl.com/episodes/881e0a1af01a7", title: "Comic Growl 第3话（中文）" },
+      { type: "link", url: "https://comic-growl.com/episodes/06cfc19c717f8", title: "Comic Growl 第3话（日文）" }
     ]
   },
   {
@@ -5349,7 +5371,16 @@ var timelineData = [
     description: "播出时间：2026 年 12 月 19 日 21:00–23:00（日本时间，文化放送）\n\n节目专题：「ANISAMA FUKUOKA 2027」及 TV 动画「BanG Dream! MyGO!!!!! // Ave Mujica」\nAve Mujica 出演成员：冈田梦以（饰 Timoris／八幡海铃）",
     tag: "program",
     media: [
-      { type: "link", url: "https://x.com/bang_dream_info/status/2131743603278156204", title: "官推节目公告" }
+      { type: "link", url: "https://x.com/bang_dream_info/status/2131743603278156204", title: "官推节目公告" },
+      { type: "image", src: "../images/节目20261219-01.webp" },
+      { type: "image", src: "../images/节目20261219-02.webp" },
+      { type: "image", src: "../images/节目20261219-03.webp" },
+      { type: "image", src: "../images/节目20261219-04.webp" },
+      { type: "link", url: "https://x.com/okada_mei0519/status/2134318936879702143", title: "冈田梦以 X链接" },
+      { type: "link", url: "https://x.com/_agson_/status/2134276992535249130", title: "エジソン 官方 X 嘉宾介绍" },
+      { type: "link", url: "https://x.com/_agson_/status/2134289889420365839", title: "エジソン 官方 X 合照" },
+      { type: "link", url: "https://x.com/anisama/status/2134305145894891560", title: "Animelo Summer Live 官方 X链接" },
+      { type: "link", url: "https://www.joqr.co.jp/qr/program/agson/blog/187926/", title: "文化放送节目回顾" }
     ]
   },
   {
@@ -5371,9 +5402,15 @@ var timelineData = [
     date: "2026/12/26",
     title: "渡濑结月 出演 「~BanG Dream! Our Notes~ だんらんTV！」第2回",
     category: "organization",
-    description: "",
+    description: "与 橘芽衣 & 远野光 & 立石凛 & 峰月律 & 药师寺李有 & 凉泉樱花 共同出演",
     tag: "program",
-    media: []
+    media: [
+      { type: "image", src: "../images/节目20261226-01.webp" },
+      { type: "image", src: "../images/节目20261226-02.webp" },
+      { type: "image", src: "../images/节目20261226-03.webp" },
+      { type: "link", url: "https://x.com/Watase_Yuzuki/status/2136830053959045354", title: "渡濑结月 X链接" },
+      { type: "link", url: "https://x.com/bang_dream_on/status/2136809976471675180", title: "Our Notes 官方 X链接" }
+    ]
   },
   {
     hash_id: "fRXVT5rkRZF",
@@ -5414,6 +5451,317 @@ var timelineData = [
     description: "MC 渡濑结月、青木阳菜",
     tag: "program",
     media: []
+  },
+  {
+    hash_id: "f1eI9eLkjuL",
+    date: "2026/12/25",
+    title: "メガミマガジン 2027年2月号 发售",
+    category: "organization",
+    description: "别册附录大海报②的一面为电影「BanG Dream! Ave Mujica prima aurora」的三角初华与丰川祥子双人海报。",
+    tag: "book",
+    media: [
+      { type: "image", src: "../images/1225メガミマガジン2027年2月号.webp", caption: "2027年2月号封面" },
+      { type: "image", src: "../images/1225メガミマガジン2027年2月号附录.webp", caption: "附录一览，右下角为三角初华与丰川祥子的双人海报" },
+      { type: "link", url: "https://animeanime.jp/article/2026/12/23/105892.html", title: "出处：メガミマガジン编辑部" }
+    ]
+  },
+  {
+    hash_id: "bTkusNL1TKr",
+    date: "2026/12/29",
+    title: "Cover曲「潜在表明」Game ver. 公开",
+    category: "organization",
+    description: "Ave Mujica 翻唱 MyGO!!!!! 的「潜在表明」。作为新春挑战 Live 课题曲，12 月 29 日 15:00（日本时间）在「BanG Dream! Our Notes」上线。同期 MyGO!!!!! 翻唱「黒のバースデイ」。",
+    tag: "single",
+    media: [
+      { type: "image", src: "../images/潜在表明-乐曲公告.webp", caption: "「潜在表明（Ave Mujica ver.）」制作名单" },
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-20", title: "出处：BanG Dream! Our Notes" }
+    ]
+  },
+  {
+    hash_id: "WtioxYQBgBF",
+    date: "2026/12/29",
+    title: "BanG Dream! Our Notes「Miracle Star Fes」",
+    category: "organization",
+    description: "首次 Miracle Star Fes 于 2026 年 12 月 29 日 14:00 至 2027 年 1 月 2 日 13:59（北京时间）开放。SSR 成员出现概率为平时的两倍。\n本期限定 SSR 成员为 Oblivionis（丰川祥子）和高松灯，限定 SSR 留影为 Amoris（祐天寺若麦）和椎名立希。",
+    tag: "game",
+    media: [
+      { type: "image", src: "../images/Miracle Star Fes-01.webp", caption: "首次 Miracle Star Fes 招募时间及规则" },
+      { type: "image", src: "../images/Miracle Star Fes-02.webp", caption: "限定招募成员 SSR Oblivionis" },
+      { type: "image", src: "../images/Miracle Star Fes-03.webp", caption: "限定招募留影 SSR Amoris" },
+      { type: "image", src: "../images/Miracle Star Fes-04.webp", caption: "限定招募成员 SSR 高松灯" },
+      { type: "image", src: "../images/Miracle Star Fes-05.webp", caption: "限定招募留影 SSR 椎名立希" },
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-20", title: "出处：BanG Dream! Our Notes" },
+      { type: "link", url: "https://www.bilibili.com/opus/1286139984896589833", title: "国际服新年版本活动日历" }
+    ]
+  },
+  {
+    hash_id: "KVjGZAKzUCR",
+    date: "2027/1/2",
+    title: "Cover曲「モエチャッカファイア」配信开始",
+    category: "organization",
+    description: "Ave Mujica 翻唱弌誠的「モエチャッカファイア」。1 月 2 日 0:00 开始数字配信，15:00 在「BanG Dream! Our Notes」新春翻唱活动中上线（均为日本时间）。",
+    tag: "single",
+    media: [
+      { type: "image", src: "../images/モエチャッカファイアcover.webp", caption: "数字单曲封面" },
+      { type: "link", url: "https://bushiroad-music.com/musics/moechakkafire/", title: "出处：ブシロードミュージック" },
+      { type: "link", url: "https://bmu.lnk.to/AveMujica_MoeChakkaFirewe", title: "收听与下载" },
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-20", title: "游戏上线公告" }
+    ]
+  },
+  {
+    hash_id: "inpAw7MWhI4",
+    date: "2027/1/8",
+    title: "佐佐木李子 出演 「バンドリ！アワーノーツオンエアー！」第1回",
+    category: "organization",
+    description: "主持：佐佐木李子（三角初华役）\n首期嘉宾：药师寺李有（汐见萤役）\n\n1 月 8 日 20:00～20:30 在 TOKYO FM 播出，1 月 9 日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。",
+    tag: "program",
+    media: [
+      { type: "image", src: "../images/programs/ournotes-onair-0001-guest.webp", caption: "首期宣传图｜主持：佐佐木李子　嘉宾：药师寺李有" },
+      { type: "image", src: "../images/programs/ournotes-onair-0001.webp", caption: "节目主视觉" },
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "出处：首期出演名单及播出公告" }
+    ]
+  },
+  {
+    hash_id: "4XPi7cVSfwt",
+    date: "2027/1/15",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "1IQ46kZ3Hpj",
+    date: "2027/1/22",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "MelrmhTwbUO",
+    date: "2027/1/29",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "cJjibVA8xsI",
+    date: "2027/2/5",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "sUQAb13wx8X",
+    date: "2027/2/12",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "VxG2ZccPhiI",
+    date: "2027/2/19",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "9xbiNrLDRcq",
+    date: "2027/2/26",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "bG4KsUhz0Ta",
+    date: "2027/3/5",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "YTt0TkklpZz",
+    date: "2027/3/12",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "z326LGr2p8p",
+    date: "2027/3/19",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "fZxYYHUbauL",
+    date: "2027/3/26",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "2KDTc4qUFPM",
+    date: "2027/4/2",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "hsDExkJzvHa",
+    date: "2027/4/9",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "2b2stKII6V9",
+    date: "2027/4/16",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "Wq72kWGrmQB",
+    date: "2027/4/23",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "5LEHJehc2ZB",
+    date: "2027/4/30",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "g5yzrmhQ2mY",
+    date: "2027/5/7",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "wQul0MR3VVi",
+    date: "2027/5/14",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "IG06XgtYaGZ",
+    date: "2027/5/21",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "v0rPUCorHN1",
+    date: "2027/5/28",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "IggJAy1yzlR",
+    date: "2027/6/4",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "TP7gtQf1H85",
+    date: "2027/6/11",
+    title: "佐佐木李子 主持 「バンドリ！アワーノーツオンエアー！」预定播出",
+    category: "organization",
+    description: "TOKYO FM 每周五 20:00～20:30 播出，次日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。具体安排以当周公告为准。",
+    tag: "program",
+    media: [
+      { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
   },
   {
     hash_id: "Fw4d2gH0TMY",
@@ -5552,9 +5900,13 @@ var timelineData = [
     date: "2026/11/23 ~ 2026/11/27",
     title: "高尾奏音 出演 「望月理恵のエンタメ☆カフェ」",
     category: "organization",
-    description: "与 林鼓子 一同出演 ，介绍MyGO!!!!!、Ave Mujica特集",
+    description: "与林鼓子共同出演，介绍 MyGO!!!!! 和 Ave Mujica。\n11/23 两人饰演的角色\n11/24 两支乐队的魅力\n11/25 走近林鼓子\n11/26 走近高尾奏音\n11/27 演出计划与动画续篇看点",
     tag: "program",
-    media: []
+    media: [
+      { type: "image", src: "../images/节目20261123-01.webp" },
+      { type: "link", url: "https://www.ntv.co.jp/mochicafe/articles/4770z6i8w9lylejrutsb.html", title: "日本电视台节目回顾" },
+      { type: "link", url: "https://x.com/bang_dream_info/status/2124080384644431935", title: "BanG Dream! 官推播出公告" }
+    ]
   },
   {
     hash_id: "LiqkmSDCXEf",
