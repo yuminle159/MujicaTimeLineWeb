@@ -291,11 +291,16 @@ https://player.bilibili.com/player.html?bvid=BVxxxxxx
 | `arranger` | 否 | 编曲 | `長谷川大介` |
 | `first_stage` | 否 | 首次登台 | `2023/6/4 0th LIVE` |
 | `mv_url` | 否 | MV 链接 | `https://...` |
-| `lyrics_jp` | 否 | 日文歌词（`\n` 换行） | `壊れてしまう...` |
-| `lyrics_cn` | 否 | 中文歌词（`\n` 换行） | `崩坏殆尽...` |
 | `appearances` | 否 | 收录履历（逗号分隔） | `1st Single, ELEMENTS` |
 
-歌词对照行只由字面 `\n` 标记划分：`\n\n` 空一行，`\n\n\n\n` 空三行；Excel 单元格自身的 Alt+Enter 换行不增加对照行。
+
+### 独立歌词表 `_data/lyrics.xlsx`
+
+每首歌一页。B1 填写与 songs.song_name 完全一致的歌名，工作表标签可以缩写。新歌复制一个空歌页，修改标签和 B1。第二行保留表头。
+
+从第三行开始，B 列日文，C 列中文，同一行左右对照。A 列序号供阅读，D 列备注不公开。按实际行顺序生成，分段空几行就保留几行，插入或删除请操作整行。Alt+Enter 只在同一句内换行，不要手写反斜杠 n。末尾无内容的行默认忽略。若需保留尾换行，在最后空行 A 列填「日文尾空行」「中文尾空行」或「双语尾空行」。Sophie 的日文末尾已有此标记。
+
+词频规则在最后的 lyrics_atlas_rules 页。两个工作簿保存后照常完整更新。
 
 #### Sheet 2 — "comments"（制作人讲解）
 

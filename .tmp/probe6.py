@@ -1,0 +1,8 @@
+﻿exec(open('.tmp/probe4.py',encoding='utf-8-sig').read().split("load('live")[0])
+load('',1600,1000)
+print(t.evaluate('document.getAnimations().slice(0,12).map(a=>[a.animationName,a.effect.target.className,a.effect.getTiming().duration])'))
+snap(20)
+load('#n0',1440,1180)
+print(t.locator('body').inner_text()[:110].encode('unicode_escape'))
+snap(21)
+preview([20,21])

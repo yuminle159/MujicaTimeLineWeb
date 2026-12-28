@@ -1,0 +1,12 @@
+﻿from pathlib import Path
+s=Path('.tmp/wb2.py').read_text('utf-8-sig')
+s=s.replace("head(1080,2875,1080,'Timeline','时间线')","""label(1130,3047,510,'Timeline',116,'Reg')
+star(1680,3117,28)
+label(1710,3080,343,'时间线',60,space=13,c=gold)""").replace("crop(1250,2620,740,0,113,410,565,124)","crop(1140,2620,960,10,61,342,1238,492)")
+s=s.replace("for j in range(9):","""t.set_content('<body style="margin:0"><img src="/outputs/Weibo-Wiji-II/poster.png"></body>')
+t.evaluate("document.images[0].decode()")
+for j in range(9):""")
+Path('.tmp/wb3.py').write_text(s,'utf8')
+exec(Path('.tmp/tltest.py').read_text('utf-8-sig').split('t.screenshot')[0])
+t.screenshot(path='.tmp/s10.png')
+b.close()

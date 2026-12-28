@@ -1,0 +1,7 @@
+﻿exec(open('.tmp/take.py',encoding='utf-8-sig').read().split('pages=')[0])
+t.goto('http://127.0.0.1:8029/timeline/',wait_until='domcontentloaded')
+t.wait_for_timeout(600)
+t.evaluate('window.scrollTo(0,950)')
+t.wait_for_timeout(500)
+t.screenshot(path='.tmp/tl.jpg',quality=95)
+print(t.evaluate("Array.from(document.querySelectorAll('button')).slice(0,16).map(e=>e.innerText)").__repr__().encode('unicode_escape'))

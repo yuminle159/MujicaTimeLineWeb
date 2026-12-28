@@ -632,7 +632,7 @@ class App:
 
         # 数据源状态
         self.modules = discover_sheets()
-        data_status = "已读取 data.xlsx" if self.modules else "未找到 _data/data.xlsx"
+        data_status = "data.xlsx + lyrics.xlsx" if self.modules else "未找到 _data/data.xlsx"
         tk.Label(root, text=data_status, font=("Microsoft YaHei", 9),
                  fg="#777" if self.modules else "#ff8080", bg="#0d0d0d").pack(pady=(0, 8))
 

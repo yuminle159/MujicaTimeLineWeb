@@ -18,6 +18,7 @@ from typing import Callable
 
 import openpyxl
 from timeline_checks import check_timeline
+from lyrics_workbook import load_lyrics, read_lyrics
 
 
 ROOT = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
@@ -179,6 +180,18 @@ def check_project(root: Path | str = ROOT, log_func: Callable[[str], None] | Non
                 add(severity, location, message)
 
         songs = {_text(row.get("song_name")) for _, row in cached_rows.get("songs", [])}
+        if songs:
+            try:
+                lyrics_book = load_lyrics(root / "_data")
+                try:
+                    lyrics, warnings = read_lyrics(lyrics_book, songs)
+                    report.counts["lyrics"] = len(lyrics)
+                    for message in warnings:
+                        add("WARN", "lyrics.xlsx", message)
+                finally:
+                    lyrics_book.close()
+            except Exception as exc:
+                add("ERROR", "lyrics.xlsx", str(exc))
         lives = {_text(row.get("live_name")) for _, row in cached_rows.get("lives", [])}
         releases = {_text(row.get("release_id")) for _, row in cached_rows.get("discography_releases", [])}
         references = (
@@ -374,6 +387,9 @@ def create_backup(root: Path | str = ROOT) -> Path:
     destination = root / "_backups" / stamp
     destination.mkdir(parents=True, exist_ok=False)
     shutil.copy2(root / "_data" / "data.xlsx", destination / "data.xlsx")
+    lyrics = root / "_data" / "lyrics.xlsx"
+    if lyrics.exists():
+        shutil.copy2(lyrics, destination / lyrics.name)
     return destination
 
 

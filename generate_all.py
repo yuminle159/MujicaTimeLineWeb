@@ -704,13 +704,35 @@ def generate_lyrics_atlas_data(songs, lexicon_rules):
     return {language: len(data[language]["terms"]) for language in ("jp", "cn")}
 
 
+def read_songs_with_lyrics(wb):
+    from lyrics_workbook import load_lyrics, read_lyrics
+    rows = read_sheet(wb, "songs")
+    if not rows:
+        return rows
+    book = load_lyrics(DATA_DIR)
+    try:
+        lyrics, warnings = read_lyrics(book, {row["song_name"] for row in rows})
+    finally:
+        book.close()
+    for warning in warnings:
+        print(f"  ⚠ lyrics.xlsx: {warning}")
+    for row in rows:
+        row.update(lyrics.get(row["song_name"], {}))
+    return rows
+
+
 def generate_songs(wb):
-    songs_raw = read_sheet(wb, "songs")
+    songs_raw = read_songs_with_lyrics(wb)
     comments_raw = read_sheet(wb, "song_comments")
     live_raw = read_sheet(wb, "song_live_history")
     require_lexicon_nlp()
     japanese_tokenizer = Dictionary(dict="small").create()
-    lexicon_rules = parse_lyrics_atlas_rules(wb, japanese_tokenizer)
+    from lyrics_workbook import load_lyrics
+    lyrics_book = load_lyrics(DATA_DIR)
+    try:
+        lexicon_rules = parse_lyrics_atlas_rules(lyrics_book, japanese_tokenizer)
+    finally:
+        lyrics_book.close()
 
     # 合并 comments
     comments_map = {}
@@ -1737,7 +1759,7 @@ def generate_search_indexes(wb):
         name = row.get("song_name", "")
         if name:
             comments_by_song.setdefault(name, []).append(row.get("comment_text", ""))
-    for row in read_sheet(wb, "songs"):
+    for row in read_songs_with_lyrics(wb):
         name = row.get("song_name", "")
         if not name:
             continue
