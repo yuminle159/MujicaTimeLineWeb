@@ -1048,7 +1048,7 @@ function performer(k){
  '<div class="collage"><div class="argent"><img alt="'+n+' · 6th LIVE" src="'+sixPictures[photo]+'"></div>'+
  '<div class="sky-arc"><img src="'+engraving+'" alt=""></div><div class="figure-cut"><img src="'+portrait+'" alt="'+n+' · 动画演出服"><img src="'+mask+'" alt=""></div>'+
  '<h1>'+n+'</h1><img class="sign" src="'+signature+'" alt="'+n+' 签名"></div>'+
- '<div class="plate-cap"><div class="plate-tools"><div class="reframe" role="group" aria-label="主图"><button data-do="portrait:animation" aria-pressed="true">Animation</button><i></i><button data-do="portrait:stage" aria-pressed="false">Stage</button></div>'+act('mask',sectionSeal('band'),'戴上面具','masks').replace('<button ','<button aria-pressed="false" ')+'</div>'+
+ '<div class="plate-cap"><div class="plate-tools"><div class="reframe" role="group" aria-label="主图"><button data-do="portrait:animation" aria-pressed="true">Anime</button><i></i><button data-do="portrait:stage" aria-pressed="false">Stage</button></div>'+act('mask',sectionSeal('band'),'戴上面具','masks').replace('<button ','<button aria-pressed="false" ')+'</div>'+
  go('voices'+i,'<span>相关访谈</span><em>Interviews</em>'+icon('arrow',24),'voice-link')+
  act('sixphoto:'+photo,'6th LIVE　/　ハタサトシ '+icon('expand',18),'放大现场照片','stage-zoom')+'</div></div>'+
  '</section></main>'
