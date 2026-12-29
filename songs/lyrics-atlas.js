@@ -264,14 +264,16 @@
   }
 
   function close() {
-    if (!overlay) return;
+    OverlayManager.close("atlas", "main");
+  }
+
+  function hideAtlas() {
     if (introUnlockTimer) window.clearTimeout(introUnlockTimer);
     introUnlockTimer = null;
     atlasIntroLocked = false;
     overlay.classList.remove("active");
     overlay.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    trigger.focus();
+    trigger.focus({preventScroll:true});
   }
 
   function open() {
@@ -320,10 +322,12 @@
       });
     }
     render();
-    overlay.classList.add("active");
-    overlay.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    overlay.querySelector(".lyrics-atlas-close").focus();
+    OverlayManager.open({
+      type: "atlas", id: "main", manageHash: false,
+      getElement: () => overlay,
+      activate: () => overlay.classList.add("active"),
+      deactivate: hideAtlas
+    });
   }
 
   trigger.addEventListener("click", function () {
@@ -341,6 +345,8 @@
     if (overlay && overlay.classList.contains("active")) layoutWordCloud({ animate: false });
   });
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && overlay && overlay.classList.contains("active")) close();
+    if (event.defaultPrevented || !OverlayManager.isTop("atlas") || document.querySelector('#pop[open]')) return;
+    if (event.key === "Escape") close();
+    else window.cycleDetailFocus(event, overlay);
   });
 })();

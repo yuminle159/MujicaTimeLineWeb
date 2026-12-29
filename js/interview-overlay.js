@@ -102,11 +102,14 @@
           '<span class="shared-interview-interviewee"></span>' +
         '</div>' +
         '<div class="shared-interview-actions">' +
+          '<button class="reader-back" type="button"></button>' +
           '<button class="shared-interview-section-btn" type="button" aria-expanded="false" hidden>章节</button>' +
-          '<button class="shared-interview-restart-btn" type="button" hidden>从头阅读</button>' +
           '<select class="shared-interview-original-btn" aria-label="阅读模式">' +
             '<option value="both">双语对照</option><option value="translation">仅译文</option><option value="original">仅原文</option>' +
           '</select>' +
+          '<details class="reader-more"><summary aria-label="更多阅读操作">⋯</summary><div>' +
+            '<button class="shared-interview-restart-btn" type="button" hidden>从头阅读</button>' +
+            '<button class="reader-cover" type="button">封面原图</button></div></details>' +
           '<button class="shared-interview-close" type="button" aria-label="关闭">&times;</button>' +
           '<div class="shared-interview-section-popover" hidden>' +
             '<span class="shared-interview-section-kicker">CONTENTS / 章节</span>' +
@@ -160,6 +163,14 @@
     overlay.addEventListener("click", function (event) {
       if (event.target === overlay) close();
     });
+    const more = overlay.querySelector(".reader-more");
+    const back = overlay.querySelector(".reader-back");
+    back.innerHTML = window.getSymbol("left", 17) + "返回";
+    back.addEventListener("click", close);
+    overlay.querySelector(".reader-cover").addEventListener("click", () => openLightbox([activeItem.poster], 0));
+    more.addEventListener("toggle", () => { if (more.open) setSectionPopover(false); });
+    more.addEventListener("click", e => { if (e.target.closest("button")) more.open = false; });
+    document.addEventListener("pointerdown", e => { if (!more.contains(e.target)) more.open = false; });
     sectionButton.addEventListener("click", function () {
       setSectionPopover(sectionPopover.hidden);
     });
@@ -370,6 +381,7 @@
 
   function updateReadingProgress() {
     if (!overlay || !overlay.classList.contains("active") || !body || !readingProgress) return;
+    overlay.classList.toggle("is-reading", body.scrollTop > 36 && body.scrollHeight > window.innerHeight + 120);
     const ratio = articleProgress();
     readingProgress.querySelector("span").style.transform = `scaleX(${ratio})`;
     readingProgress.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
@@ -400,7 +412,7 @@
     const manageHash = activeManageHash;
     setSectionPopover(false);
     persistActiveReadingState();
-    open(targetIndex, { data: data, manageHash: manageHash });
+    open(targetIndex, { data, manageHash, replaceTop: true });
   }
 
   function makeRelatedCard(target, reason) {
@@ -409,18 +421,7 @@
     button.type = "button";
     button.addEventListener("click", function () { navigateToInterview(target.hash_id); });
 
-    const visual = document.createElement("span");
-    visual.className = "shared-interview-related-visual";
-    if (target.poster) {
-      const image = document.createElement("img");
-      image.src = target.poster;
-      image.alt = "";
-      image.loading = "lazy";
-      visual.appendChild(image);
-    } else {
-      visual.classList.add("is-placeholder");
-      visual.textContent = "INTERVIEW";
-    }
+    const visual = InterviewCovers.frame(target.hash_id, target.poster, formatDate(target.date), true);
 
     const copy = document.createElement("span");
     copy.className = "shared-interview-related-copy";
@@ -550,6 +551,8 @@
       activeItem = item;
       activeItemIndex = index;
       activeManageHash = manageHash;
+      overlay.querySelector(".reader-more").open = false;
+      overlay.querySelector(".reader-cover").hidden = !item.poster;
       dateEl.textContent = formatDate(item.date);
       titleEl.textContent = item.title || "";
       intervieweeEl.textContent = item.interviewee || "";
@@ -630,7 +633,7 @@
             activeManageHash = false;
           }
         }
-      });
+      }, { replaceTop: options.replaceTop });
     }
 
     if (!overlay.classList.contains("active")) previousBodyOverflow = document.body.style.overflow;
@@ -822,6 +825,11 @@
   function handleKeydown(event) {
     if (global.OverlayManager && overlay && overlay.classList.contains("active") &&
         !global.OverlayManager.isTop("interview", activeItem && (activeItem.hash_id || activeItem.title))) return;
+    if (event.key === "Escape" && overlay?.querySelector(".reader-more[open]")) {
+      overlay.querySelector(".reader-more").open = false;
+      event.stopImmediatePropagation();
+      return;
+    }
     if (event.key === "Escape" && sectionPopover && !sectionPopover.hidden) {
       event.preventDefault();
       event.stopImmediatePropagation();

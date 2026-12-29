@@ -30,10 +30,43 @@ class ProgramsTests(unittest.TestCase):
         self.assertIsInstance(item['performers'][0]['order'], int)
         self.assertEqual(item['performers'][1]['bands'], [])
         self.assertEqual(item['date'], '2026-09-21')
+        self.assertEqual((item['program_type'], item['regular_hosts'], item['roles']), ('other', [], {}))
         self.assertEqual(len(item['clips']), 2)
         self.assertEqual(item['cover'], '../images/programs/a.webp')
         self.assertEqual(sheet['I2'].value, 'https://example.com/a|https://example.com/b')
         wb.close()
+
+    def test_series_defaults_and_per_episode_roles(self):
+        wb = openpyxl.Workbook()
+        sheet = wb.create_sheet("program_series")
+        sheet.append(["program", "type", "regular_hosts", None, "program_id", "hosts", "guests", "participants"])
+        sheet.append(["Radio", "radio", "Alias|Absent", None, "first", "", "Guest", "Third"])
+        sheet.append([None, None, None, None, "second", "Third", "Alias"])
+        sheet.append([None, None, None, None, "third", "-"])
+        people = [{"name": n} for n in ("Host", "Guest", "Third")]
+        rows = [dict(program="Radio", program_id=k, performers=people) for k in ("first", "second", "third")]
+        generate_all.program_roles(wb, rows, {"Alias": "Host"})
+        self.assertEqual(rows[0]["regular_hosts"], ["Host", "Absent"])
+        self.assertEqual(rows[0]["program_type"], "radio")
+        self.assertEqual(rows[0]["roles"], {"Host": "fixed", "Guest": "guest", "Third": "participant"})
+        self.assertEqual(rows[1]["roles"], {"Third": "host", "Host": "guest"})
+        self.assertEqual(rows[2]["roles"], {})
+        self.assertEqual(len(people), 3)
+        wb.close()
+
+    def test_series_rejects_invalid_data(self):
+        for kind, key, hosts, guests in [
+            ("typo", "a", "", ""), ("radio", "missing", "", ""), ("radio", "a", "X", "X"),
+            ("radio", "a", "", "Unknown"), ("radio", "", "", "X"),
+        ]:
+            with self.subTest(kind=kind, key=key, hosts=hosts, guests=guests):
+                wb = openpyxl.Workbook()
+                sheet = wb.create_sheet("program_series")
+                sheet.append(["program", "type", "regular_hosts", None, "program_id", "hosts", "guests"])
+                sheet.append(["Radio", kind, None, None, key, hosts, guests])
+                with self.assertRaisesRegex(ValueError, "program_series"):
+                    generate_all.program_roles(wb, [dict(program="Radio", program_id="a", performers=[{"name": "X"}])], {})
+                wb.close()
 
     def test_save_preserves_empty_and_user_clip_cells(self):
         from hashlib import sha256

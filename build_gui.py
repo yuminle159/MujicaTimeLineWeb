@@ -99,7 +99,7 @@ def run_change_report(log_func):
 # 模块名称映射
 MODULE_NAMES = {
     "announcements":     "公告",
-    "something_new":     "首页精选（Something New）",
+    "something_new":     "最新收录（Something New）",
     "songs":             "歌曲（Songs）",
     "lives":             "演唱会（Live）",
     "timeline":          "时间线（Timeline）",
@@ -538,7 +538,7 @@ def run_update(selected_modules, do_webp, log_func):
                     if mod_id == "announcements" and "announcements" in sheets:
                         return f"announcements.js · {generate_all.generate_announcements(wb)} 条公告"
                     if mod_id == "something_new" and "something_new" in sheets:
-                        return f"something-new.js · {generate_all.generate_something_new(wb)} 条精选内容"
+                        return f"something-new.js · {generate_all.generate_something_new(wb)} 条最新收录"
                     if mod_id == "songs" and "songs" in sheets:
                         return f"songs/data.js · {generate_all.generate_songs(wb)} 首歌曲"
                     if mod_id == "lives" and "lives" in sheets:
@@ -1199,6 +1199,8 @@ def main():
             for path in generate_all.OUTPUTS.values():
                 os.makedirs(os.path.dirname(path), exist_ok=True)
             modules = [m["id"] for m in discover_sheets()]
+            if not modules:
+                raise RuntimeError("无法读取 _data/data.xlsx 或未发现可更新的工作表")
             result = run_update(modules, False, lambda msg: None)
             for name in ("Ser.woff2", "Zh.woff2", "JaSer.woff2", "JaSans.woff2"):
                 if not (theme / name).is_file():
@@ -1215,6 +1217,14 @@ def main():
                 timeline_js = file.read()
             with open(generate_all.OUTPUTS["upcoming_events"], encoding="utf-8") as file:
                 upcoming_events = json.loads(file.read().split(" = ", 1)[1].rstrip(";\n"))
+            if "something_new" in modules:
+                with open(generate_all.OUTPUTS["something_new"], encoding="utf-8") as file:
+                    additions = json.loads(file.read().split(" = ", 1)[1].rstrip(";\n"))
+                for entry in additions:
+                    if "update_note" not in entry:
+                        raise RuntimeError("最新收录缺少更新说明字段")
+                    if entry["type"] == "timeline" and entry["href"].split("#timeline=")[-1] not in timeline_js:
+                        raise RuntimeError("最新收录链接与时间线不匹配")
             if 'tag: "business"' in timeline_js:
                 raise RuntimeError("时间线仍使用已迁移的 business 标签")
             for event in upcoming_events:

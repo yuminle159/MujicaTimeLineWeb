@@ -37,23 +37,43 @@
     indicator.hidden = !indicator.innerHTML;
   }
 
-  function recoverPoster(card) {
-    const image = card.querySelector(".card-image img");
-    if (!image) return;
-    const originalSrc = image.getAttribute("src");
-    let retried = false;
-    image.addEventListener("error", function () {
-      if (!retried) {
-        retried = true;
-        const retryUrl = new URL(originalSrc, document.baseURI);
-        retryUrl.searchParams.set("retry", String(Date.now()));
-        image.src = retryUrl.href;
-        return;
-      }
-      const placeholder = document.createElement("div");
-      placeholder.className = "card-placeholder";
-      image.replaceWith(placeholder);
+  const { covers, series, frame } = InterviewCovers;
+
+  function articleLink(item, group) {
+    const link = document.createElement("a");
+    const index = interviewData.indexOf(item);
+    const spec = covers[item.hash_id];
+    link.href = "#" + encodeURIComponent(item.hash_id);
+    link.dataset.interviewKey = item.hash_id;
+    link.className = group ? "iv-part" : "interview-card";
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      InterviewOverlay.open(index);
     });
+    const photo = frame(item.hash_id, item.poster, formatDate(item.date));
+    if (InterviewSpoilers.has(item)) photo.insertAdjacentHTML("beforeend", InterviewSpoilers.markup);
+    if (group) {
+      const show = () => {
+        group.querySelector(".iv-picture").replaceChildren(photo);
+        group.querySelectorAll(".iv-part").forEach(a => a.classList.toggle("is-shown", a === link));
+      };
+      if (!group.querySelector(".iv-part")) {
+        show();
+        link.classList.add("is-shown");
+      }
+      link.addEventListener("focus", show);
+      link.addEventListener("mouseenter", show);
+    } else link.append(photo);
+
+    const status = item.if_translated === "yes" ? "有中译" : "暂无中译";
+    link.insertAdjacentHTML("beforeend",
+      (group ? '<span class="iv-number">' + spec.part + '<time>' + formatDate(item.date) + '</time></span>' : '') +
+      '<span class="card-info"><span class="card-title">' + escapeHTML(item.title) + '</span>' +
+      '<span class="card-interviewee">' + escapeHTML(item.interviewee) + '<span class="iv-status">' + status + '</span></span>' +
+      '<span class="card-reading-state" hidden></span></span>');
+    updateReadingIndicator(link, InterviewOverlay.getReadingState(item, index));
+    return link;
   }
 
   function renderCards(data) {
@@ -61,42 +81,39 @@
       const comparison = (a.date || "").localeCompare(b.date || "");
       return interviewSortReverse ? -comparison : comparison;
     });
-    const query = searchQuery.toLowerCase();
-    const filtered = sorted.filter(function (item) {
-      const matchesTranslation = !showTranslatedOnly || String(item.if_translated || "").toLowerCase() === "yes";
-      const matchesSearch = !query ||
-        (item.title && item.title.toLowerCase().includes(query)) ||
-        (item.interviewee && item.interviewee.toLowerCase().includes(query));
-      return matchesTranslation && matchesSearch && (!window.duoOnly || (item.interviewee.includes('佐佐木李子')&&item.interviewee.includes('高尾奏音')));
+    const terms = searchQuery.split(/\s+/).map(window.wiSearchKey).filter(Boolean);
+    const matches = sorted.filter(item => {
+      if (window.duoOnly && !(item.interviewee.includes("佐佐木李子") && item.interviewee.includes("高尾奏音"))) return false;
+      const spec = covers[item.hash_id];
+      const text = window.wiSearchKey([item.title, item.interviewee, spec?.label, spec?.part, series[spec?.series_id]?.name].join(" "));
+      return terms.every(word => window.wiIncludes(text, word));
     });
-
-    resultCount.textContent = filtered.length + " 条结果";
+    const filtered = matches.filter(item => !showTranslatedOnly || item.if_translated === "yes");
+    resultCount.textContent = filtered.length + " 篇";
+    noResults.textContent = matches.length ? "匹配的访谈暂无中译，取消「仅显示已翻译」可查看 " + matches.length + " 篇" : "没有找到匹配的访谈";
     noResults.style.display = filtered.length ? "none" : "block";
-    gallery.innerHTML = "";
-
-    filtered.forEach(function (item, visibleIndex) {
-      const originalIndex = data.indexOf(item);
-      const card = document.createElement("div");
-      card.className = "interview-card";
-      card.dataset.interviewKey = item.hash_id || item.title || String(originalIndex);
-      card.style.cursor = "pointer";
-      card.addEventListener("click", function () { InterviewOverlay.open(originalIndex); });
-      card.innerHTML =
-        '<div class="card-image">' +
-          (item.poster ? '<img src="' + escapeHTML(item.poster) + '" alt="' + escapeHTML(item.title) + '" loading="' + (visibleIndex < 4 ? 'eager' : 'lazy') + '">' : '<div class="card-placeholder"></div>') +
-          (String(item.if_translated || "").toLowerCase() === "yes" ? '<span class="interview-status">CN</span>' : '') +
-          (InterviewSpoilers.has(item) ? InterviewSpoilers.markup : '') +
-        '</div>' +
-        '<div class="card-info">' +
-          '<div class="card-date">' + formatDate(item.date) + '</div>' +
-          '<div class="card-title">' + escapeHTML(item.title) + '</div>' +
-          '<div class="card-interviewee">' + escapeHTML(item.interviewee) + '</div>' +
-          '<div class="card-reading-state" hidden></div>' +
-        '</div>';
-      recoverPoster(card);
-      updateReadingIndicator(card, InterviewOverlay.getReadingState(item, originalIndex));
-      gallery.appendChild(card);
-    });
+    gallery.replaceChildren();
+    gallery.classList.toggle("iv-single", filtered.length === 1);
+    const groups = new Map();
+    for (const item of filtered) {
+      const key = covers[item.hash_id]?.series_id || item.hash_id;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    }
+    for (const [key, parts] of groups) {
+      const info = series[key];
+      if (!info) {
+        gallery.append(articleLink(parts[0]));
+        continue;
+      }
+      const group = document.createElement("section");
+      group.className = "iv-series";
+      group.innerHTML = '<div class="iv-picture"></div><div class="iv-source">' + escapeHTML(info.source) +
+        (info.partial ? " · 本站收录两篇" : "") + '</div><h2>' + escapeHTML(info.name) + '</h2>';
+      parts.sort((a, b) => covers[a.hash_id].part_order - covers[b.hash_id].part_order);
+      for (const part of parts) group.append(articleLink(part, group));
+      gallery.append(group);
+    }
   }
 
   document.getElementById("searchInput").addEventListener("input", function () {
@@ -113,19 +130,19 @@
 
   sortButton.addEventListener("click", function () {
     interviewSortReverse = !interviewSortReverse;
-    sortButton.innerHTML = interviewSortReverse ? "<span>时间正序</span>" : "<span>时间倒序</span>";
+    sortButton.innerHTML = interviewSortReverse ? "<span>最新在前</span>" : "<span>最早在前</span>";
     renderCards(interviewData);
   });
 
   InterviewOverlay.configure({ data: interviewData, manageHash: true });
   document.addEventListener("interviewreadingchange", function (event) {
-    gallery.querySelectorAll(".interview-card").forEach(function (card) {
+    gallery.querySelectorAll("[data-interview-key]").forEach(function (card) {
       if (card.dataset.interviewKey === event.detail.key) updateReadingIndicator(card, event.detail.state);
     });
   });
   window.addEventListener("storage", function (event) {
     if (event.key && !event.key.startsWith("wijipedia:interview-reading:v1:")) return;
-    gallery.querySelectorAll(".interview-card").forEach(function (card) {
+    gallery.querySelectorAll("[data-interview-key]").forEach(function (card) {
       const index = interviewData.findIndex(function (item) { return (item.hash_id || item.title) === card.dataset.interviewKey; });
       if (index >= 0) updateReadingIndicator(card, InterviewOverlay.getReadingState(interviewData[index], index));
     });

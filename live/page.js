@@ -68,19 +68,22 @@
     const countdownStyle = today ? "" : ` style="--upcoming-countdown-color: ${countdownColor}; --upcoming-countdown-glow: ${countdownGlow};"`;
     const visual = live.kv || live.poster;
     const poster = live.poster && live.poster !== live.kv ? live.poster : "";
-    const pager = lives.length > 1
-      ? `<span class="upcoming-live-pager" aria-hidden="true">${String(activeIndex + 1).padStart(2, "0")} / ${String(lives.length).padStart(2, "0")}</span>`
-      : "";
+    const date = new Date(liveDay(live)).toISOString().slice(0,10).replaceAll("-", ".");
+    const pager = lives.length > 1 ? '<span class="spot-position">' +
+      String(activeIndex + 1).padStart(2,"0") + '　/　' + String(lives.length).padStart(2,"0") +
+      '</span><button type="button" data-step="-1" aria-label="上一则演出预告">←</button>' +
+      '<button type="button" data-step="1" aria-label="下一则演出预告">→</button>' : "";
     upcomingLiveSpotlight.innerHTML = `
+      <div class="spot-controls"><span class="upcoming-live-kicker"><i></i>${today ? '今日演出' : '即将上演'}</span>${pager}</div>
       <button class="upcoming-live-card is-rotating${today ? ' is-live-today' : ''}${days >= 100 ? ' is-long-countdown' : ''}" type="button" data-live-index="${livesData.indexOf(live)}" aria-label="查看 ${escapeHTML(live.name).replace(/"/g, '&quot;')} 的演出详情">
         <span class="upcoming-live-visual" aria-hidden="true">
           ${visual ? `<img src="${escapeHTML(visual).replace(/"/g, '&quot;')}" alt="">` : `<span class="upcoming-live-visual-placeholder"><i></i><strong>${escapeHTML(live.name)}</strong><small>UNKNOWN</small></span>`}
         </span>
         <span class="upcoming-live-content">
-          <span class="upcoming-live-kicker"><i></i> ${today ? 'LIVE TODAY' : 'UPCOMING LIVE'} · ${escapeHTML(stripTime(live.date))}</span>
           <strong class="upcoming-live-title"${window.hasKana(live.name) ? ' lang="ja"' : ""}>${escapeHTML(live.name)}</strong>
           ${live.tag || live.venue || live.description || poster ? `<span class="upcoming-live-details">
             <span class="upcoming-live-meta">
+              <span class="spot-phase">${date} ${window.concertPhase(liveDay(live))}</span>
               ${live.tag ? `<span class="upcoming-live-tag">${escapeHTML(live.tag)}</span>` : ''}
               ${live.venue ? `<span class="upcoming-live-venue"${window.hasKana(live.venue) ? ' lang="ja"' : ""}>⌖ ${escapeHTML(live.venue)}</span>` : ''}
               ${live.description ? `<span class="upcoming-live-description">${escapeHTML(live.description)}</span>` : ''}
@@ -92,7 +95,6 @@
         <span class="upcoming-live-countdown"${countdownStyle} aria-label="${today ? '演出就在今天' : `距离演出还有 ${days} 天`}">
           ${today ? '<strong>LIVE<br>TODAY</strong><small>THE STAGE IS READY</small>' : `<small>COUNTDOWN</small><strong>${days}</strong><small>DAYS TO GO</small>`}
         </span>
-        ${pager}
       </button>`;
   }
 
@@ -115,6 +117,16 @@
     upcomingLiveSpotlight.hidden = false;
     let activeIndex = 0;
     renderUpcomingLiveCard(lives, activeIndex);
+    upcomingLiveSpotlight.onclick = event => {
+      const step = event.target.closest("[data-step]")?.dataset.step;
+      if (!step) return;
+      pauseRotation();
+      activeIndex = (activeIndex + Number(step) + lives.length) % lives.length;
+      renderUpcomingLiveCard(lives, activeIndex);
+      upcomingLiveSpotlight.querySelector('[data-step="' + step + '"]').focus({preventScroll:true});
+    };
+    upcomingLiveSpotlight.onfocusin = pauseRotation;
+    upcomingLiveSpotlight.onfocusout = () => requestAnimationFrame(resumeRotation);
     function rotateLive() {
       const card = upcomingLiveSpotlight.querySelector(".upcoming-live-card");
       const showNext = function() {
@@ -131,7 +143,7 @@
       upcomingLiveSpotlight.querySelector(".upcoming-live-card")?.classList.remove("is-leaving");
     }
     function resumeRotation() {
-      if (lives.length < 2) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || lives.length < 2 || upcomingLiveSpotlight.matches(":focus-within,:hover")) return;
       window.clearInterval(upcomingRotationTimer);
       upcomingRotationTimer = window.setInterval(rotateLive, 6000);
     }
@@ -188,17 +200,17 @@
     // 数据统计按钮（放在排序按钮左边，紧靠）
     const statsBtn = document.createElement("button");
     statsBtn.className = "live-stats-trigger";
-    statsBtn.textContent = "Live Statistics";
+    statsBtn.textContent = "演出统计";
     statsBtn.addEventListener("click", openStats);
 
     // 排序按钮
     const sortBtn = document.createElement("button");
     sortBtn.className = "sort-btn";
     sortBtn.style.marginLeft = "0";
-    sortBtn.innerHTML = '<span>时间倒序</span>';
+    sortBtn.innerHTML = '<span>最早在前</span>';
     sortBtn.addEventListener("click", () => {
       liveSortReverse = !liveSortReverse;
-      sortBtn.innerHTML = liveSortReverse ? '<span>时间正序</span>' : '<span>时间倒序</span>';
+      sortBtn.innerHTML = liveSortReverse ? '<span>最新在前</span>' : '<span>最早在前</span>';
       renderGallery();
     });
     const filterActions = document.createElement("div");
@@ -227,10 +239,10 @@
       filtered = filtered.filter(l => l.tag === activeLiveTag);
     }
     if (liveSearchQuery) {
-      filtered = filtered.filter(live => [
+      filtered = filtered.filter(live => window.wiIncludes(window.wiSearchKey([
         live.name, live.date, live.venue, live.tag, live.description,
         ...(live.setlist || []).map(track => track.title)
-      ].join(" ").toLocaleLowerCase().includes(liveSearchQuery));
+      ].join(" ")), window.wiSearchKey(liveSearchQuery)));
     }
     const liveResultCount = document.getElementById("liveResultCount");
     if (liveResultCount) liveResultCount.textContent = filtered.length + " 条结果";
@@ -254,6 +266,14 @@
       const days = daysUntilLive(live);
       const isUpcoming = days !== null && days > 0;
       const card = document.createElement("article");
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openDrawer(origIdx);
+        }
+      });
       card.className = "live-card" + (isUpcoming ? " is-upcoming" : "");
       card.innerHTML = `
         <div class="card-image${live.tag ? ' tag-' + live.tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '') : ''}" onclick="openDrawer(${origIdx})">

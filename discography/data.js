@@ -4545,11 +4545,11 @@ var discographyData = [
     "cover": "../images/电影bdcover.webp",
     "search_keywords": "电影",
     "chart": {
-      "first_day_rank": "",
-      "first_week_sales": "",
-      "first_week_rank": "",
-      "total_sales": "",
-      "source": ""
+      "first_day_rank": "#4",
+      "first_week_sales": "2,208",
+      "first_week_rank": "#4",
+      "total_sales": "2,208",
+      "source": "截至 2026.12.29"
     },
     "contents": [],
     "bonus_contents": [],

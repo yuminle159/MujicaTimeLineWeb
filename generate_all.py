@@ -398,22 +398,45 @@ def something_new_date_key(value):
     return parts
 
 
-def generate_something_new(wb):
-    """把人工选择的内容引用解析为首页卡片数据，不使用 hash_id。"""
-    raw = read_sheet(wb, "something_new")
+NEW_CONTENT_TYPES = ("song", "live", "interview", "discography", "timeline", "program", "gallery")
+
+
+def new_timeline_sources(wb):
+    events = collect_timeline_events(wb)
+    for event, item_id in timeline_entries(events):
+        date, title, category, _, _ = event
+        if not title:
+            continue
+        image = next((m["src"] for m in events[event] if m["type"] == "image"), "")
+        row = {"title": title, "date": date, "category": category, "image": image, "id": item_id}
+        # 支持无歧义的短标题和按事件起始日限定的同名标题。
+        yield dict(row, ref=title)
+        if date:
+            yield dict(row, ref=date.split(" ~ ")[0] + " | " + title)
+
+
+def resolve_something_new(wb, raw):
+    """从工作簿解析最新收录，详情链接与全站索引共用同一编号。"""
+    truthy = ("1", "true", "yes", "y", "是", "有")
+    active = {row.get("content_type", "").lower() for row in raw if row.get("show", "").lower() in truthy}
     source_rows = {
-        "song": (read_sheet(wb, "songs"), "song_name"),
-        "live": (read_sheet(wb, "lives"), "live_name"),
-        "interview": (read_sheet(wb, "interview"), "title"),
-        "discography": (read_sheet(wb, "discography_releases"), "release_id"),
+        "song": (lambda: read_sheet(wb, "songs"), "song_name"),
+        "live": (lambda: read_sheet(wb, "lives"), "live_name"),
+        "interview": (lambda: read_sheet(wb, "interview"), "title"),
+        "discography": (lambda: read_sheet(wb, "discography_releases"), "release_id"),
+        "timeline": (lambda: new_timeline_sources(wb), "ref"),
+        "program": (lambda: (r for r in read_sheet(wb, "programs") if r.get("program")), "program_id"),
+        "gallery": (lambda: gallery_rows(wb), "filename"),
     }
     indexes = {}
     duplicates = {}
 
-    for content_type, (rows, key_name) in source_rows.items():
+    for content_type, (load, key_name) in source_rows.items():
+        if content_type not in active:
+            continue
         index = {}
         duplicate_keys = set()
-        for row in rows:
+        for row in load():
             key = row.get(key_name, "").strip()
             if not key:
                 continue
@@ -426,7 +449,6 @@ def generate_something_new(wb):
 
     items = []
     seen_entries = set()
-    truthy = ("1", "true", "yes", "y", "是", "有")
     for row_number, row in enumerate(raw, start=2):
         if str(row.get("show", "")).strip().lower() not in truthy:
             continue
@@ -444,42 +466,63 @@ def generate_something_new(wb):
             print(f"  ⚠ something_new 第 {row_number} 行: update_date 无法识别 '{update_date}'")
             continue
         if content_ref in duplicates[content_type]:
-            print(f"  ⚠ something_new 第 {row_number} 行: {content_type} 名称重复，无法唯一关联 '{content_ref}'")
+            hint = "，可用 事件起始日 | 标题 区分" if content_type == "timeline" else ""
+            print(f"  ⚠ something_new 第 {row_number} 行: {content_type} 名称重复，无法唯一关联 '{content_ref}'{hint}")
             continue
         source = indexes[content_type].get(content_ref)
         if not source:
             print(f"  ⚠ something_new 第 {row_number} 行: 找不到 {content_type} '{content_ref}'")
             continue
-        entry_key = (content_type, content_ref, update_date)
-        if entry_key in seen_entries:
-            print(f"  ⚠ something_new 第 {row_number} 行: 重复条目 '{content_ref}'")
-            continue
-        seen_entries.add(entry_key)
-
         if content_type == "song":
             title = source.get("song_name_jp", "").strip() or content_ref
             meta = [source.get("album", "").strip(), source.get("album_year", "").strip()]
             image = source.get("cover", "")
-            href = "songs/index.html?song=" + quote(content_ref, safe="")
+            item_id = hash_id(content_ref, source.get("song_name_jp", ""), normalize_date(source.get("release_date", "")))
         elif content_type == "live":
             title = content_ref
             meta = [normalize_date(source.get("live_date", "")), source.get("live_venue", "").strip()]
             image = source.get("kv", "").strip() or source.get("poster", "")
-            href = "live/index.html?live=" + quote(content_ref, safe="")
+            item_id = hash_id(content_ref, *meta)
         elif content_type == "discography":
             title = source.get("title_jp", "").strip() or source.get("title", "").strip() or content_ref
             meta = [source.get("type", "").strip(), normalize_date(source.get("release_date", ""))]
             image = source.get("cover", "")
-            href = "discography/index.html?release=" + quote(content_ref, safe="")
+            item_id = hash_id(source.get("title", ""), source.get("title_jp", ""), meta[1])
+        elif content_type == "timeline":
+            title = source["title"]
+            meta = ["弄李" if source["category"] == "personal" else "乐队", source["date"]]
+            image = source["image"]
+            item_id = source["id"]
+        elif content_type == "program":
+            title = source.get("title") or " ".join(filter(None, (source["program"], source.get("episode"))))
+            meta = [source["program"], source.get("episode", ""), normalize_date(source.get("date", ""))]
+            image = source.get("cover", "")
+            item_id = content_ref
+        elif content_type == "gallery":
+            title = source.get("title") or os.path.basename(content_ref)
+            meta = [normalize_date(source.get("date", ""))]
+            image = content_ref
+            item_id = hash_id(content_ref)
         else:
             title = content_ref
             meta = [source.get("interviewee", "").strip(), normalize_date(source.get("date", ""))]
             image = source.get("poster", "")
-            href = "interview/index.html?interview=" + quote(content_ref, safe="")
+            item_id = hash_id(title, source.get("interviewee", ""), source.get("date", ""))
+
+        entry_key = (content_type, item_id, something_new_date_key(update_date))
+        if entry_key in seen_entries:
+            print(f"  ⚠ something_new 第 {row_number} 行: 重复条目 '{content_ref}'")
+            continue
+        seen_entries.add(entry_key)
+        directory = {"song": "songs", "program": "programs"}.get(content_type, content_type)
+        anchor = "" if content_type == "interview" else content_type + "="
+        href = f"{directory}/index.html#{anchor}{quote(item_id, safe='')}"
 
         items.append({
             "type": content_type,
             "ref": content_ref,
+            "key": f"{content_type}:{item_id}",
+            "update_note": row.get("update_note", ""),
             "update_date": update_date,
             "title": title,
             "subtitle": " · ".join(part for part in meta if part),
@@ -488,7 +531,12 @@ def generate_something_new(wb):
         })
 
     items.sort(key=lambda item: something_new_date_key(item["update_date"]), reverse=True)
-    js = "// 首页 Something New 数据（自动生成，请勿手动修改）\n"
+    return items
+
+
+def generate_something_new(wb):
+    items = resolve_something_new(wb, read_sheet(wb, "something_new"))
+    js = "// 最新收录 Something New 数据（自动生成，请勿手动修改）\n"
     js += "window.SOMETHING_NEW = " + json.dumps(items, ensure_ascii=False, indent=2) + ";\n"
     with open(OUTPUTS["something_new"], "w", encoding="utf-8") as file:
         file.write(js)
@@ -965,15 +1013,11 @@ def generate_live(wb):
 
 
 # =========================== 4. 时间轴 ===========================
-def generate_timeline(wb, media_root=None):
-    from timeline_checks import check_timeline
-    if 'timeline' in wb.sheetnames:
-        errors = [f'{location} · {message}' for level, location, message in check_timeline(wb['timeline'], media_root or ROOT) if level == 'ERROR']
-        if errors:
-            raise ValueError('Timeline 体检未通过：\n' + '\n'.join(errors))
+def collect_timeline_events(wb):
+    """合并时间线媒体，保留页面顺序和分组日期。"""
     raw = read_sheet(wb, "timeline")
     if not raw:
-        return 0
+        return OrderedDict()
 
     unknown_tags = sorted({row.get("tag", "") for row in raw if row.get("tag", "") and row["tag"] not in TIMELINE_TAGS})
     if unknown_tags:
@@ -1066,19 +1110,38 @@ def generate_timeline(wb, media_root=None):
             if media:
                 events[key].append(media)
 
+    return events
+
+
+def timeline_entries(events):
+    """同日同名事件按时间线顺序分配分享链接，补图不影响编号。"""
+    counts = {}
+    for event in events:
+        date, title, category, _, tag = event
+        key = date, title, category, tag
+        counts[key] = counts.get(key, 0) + 1
+        item_id = hash_id(*key) if counts[key] == 1 else hash_id(*key, counts[key])
+        yield event, item_id
+
+
+def generate_timeline(wb, media_root=None):
+    from timeline_checks import check_timeline
+    if 'timeline' in wb.sheetnames:
+        errors = [f'{location} · {message}' for level, location, message in check_timeline(wb['timeline'], media_root or ROOT) if level == 'ERROR']
+        if errors:
+            raise ValueError('Timeline 体检未通过：\n' + '\n'.join(errors))
+    events = collect_timeline_events(wb)
+    if not events:
+        return 0
+
     lines = []
     lines.append("// 时间轴数据")
     lines.append("// 由 generate_all.py 自动生成，请勿手动修改")
     lines.append("")
     lines.append("var timelineData = [")
-    event_items = list(events.items())
-    timeline_ids = {}
-    for i, (key, media_list) in enumerate(event_items):
+    for i, (key, event_id) in enumerate(timeline_entries(events)):
         date, title, category, desc, tag = key
-        id_key = (date, title, category, tag)
-        occurrence = timeline_ids.get(id_key, 0)
-        timeline_ids[id_key] = occurrence + 1
-        event_id = hash_id(*id_key, occurrence + 1) if occurrence else hash_id(*id_key)
+        media_list = events[key]
         lines.append("  {")
         lines.append(f'    hash_id: "{event_id}",')
         lines.append(f'    date: "{js_str(date)}",')
@@ -1101,7 +1164,7 @@ def generate_timeline(wb, media_root=None):
             lines.append("    ]")
         else:
             lines.append("    media: []")
-        lines.append("  }" + ("," if i < len(event_items) - 1 else ""))
+        lines.append("  }" + ("," if i < len(events) - 1 else ""))
     lines.append("];")
     lines.append("")
     lines.append("const timelineConfig = {")
@@ -1113,7 +1176,7 @@ def generate_timeline(wb, media_root=None):
 
     with open(OUTPUTS["timeline"], "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    return len(event_items)
+    return len(events)
 
 
 # =========================== 5. 画廊 ===========================
@@ -1614,25 +1677,52 @@ def search_root_path(path):
     return value
 
 
-def collect_timeline_events(wb):
-    """按时间线页面的分组合并规则取得事件键。"""
-    timeline_events = OrderedDict()
-    timeline_groups = OrderedDict()
-    for row in read_sheet(wb, "timeline"):
-        group = row.get("group", "")
-        date = normalize_date(row.get("date", ""))
-        event = (date, row.get("title", ""), row.get("category", ""),
-                 row.get("description", ""), row.get("tag", ""))
-        if group:
-            timeline_groups.setdefault(group, []).append(event)
-        else:
-            timeline_events.setdefault(event, None)
-    for rows in timeline_groups.values():
-        dates = sorted(set(row[0] for row in rows if row[0]))
-        first = rows[0]
-        merged_date = dates[0] if len(dates) == 1 else f"{dates[0]} ~ {dates[-1]}"
-        timeline_events[(merged_date, first[1], first[2], first[3], first[4])] = None
-    return timeline_events
+def program_roles(wb, episodes, aliases):
+    """Series defaults and per-episode overrides are independent tables on one sheet."""
+    def names(value):
+        return list(dict.fromkeys(aliases.get(n, n) for n in split_list(value, "|")))
+
+    series, overrides = {}, {}
+    for row in read_sheet(wb, "program_series"):
+        program = row.get("program")
+        if program:
+            if program in series:
+                raise ValueError(f"program_series 节目系列重复：{program}")
+            kind = row.get("type") or "other"
+            if kind not in {"livestream", "special", "radio", "other"}:
+                raise ValueError(f"program_series 未识别的节目类型：{kind}")
+            series[program] = (kind, names(row.get("regular_hosts", "")))
+        elif row.get("type") or row.get("regular_hosts"):
+            raise ValueError("program_series 缺少节目系列")
+        key = row.get("program_id")
+        if key:
+            if key in overrides:
+                raise ValueError(f"program_series 单期配置重复：{key}")
+            overrides[key] = row
+        elif any(row.get(k) for k in ("hosts", "guests", "participants")):
+            raise ValueError("program_series 单期配置缺少 program_id")
+
+    for item in episodes:
+        kind, fixed = series.get(item["program"], ("other", []))
+        key = item["program_id"]
+        row = overrides.pop(key, {})
+        cast = {p["name"] for p in item["performers"]}
+        roles = {}
+        for column, role in (("hosts", "host"), ("guests", "guest"), ("participants", "participant")):
+            value = row.get(column, "")
+            if column == "hosts" and value == "-":
+                continue
+            for name in names(value):
+                if name not in cast or name in roles:
+                    raise ValueError(f"program_series {key} 出演者未列入当期或身份冲突：{name}")
+                roles[name] = "fixed" if role == "host" and name in fixed else role
+        if not row.get("hosts"):
+            for name in fixed:
+                if name in cast:
+                    roles.setdefault(name, "fixed")
+        item.update(program_type=kind, regular_hosts=fixed, roles=roles)
+    if overrides:
+        raise ValueError("program_series 未找到节目：" + ", ".join(overrides))
 
 
 def generate_programs(wb):
@@ -1667,10 +1757,11 @@ def generate_programs(wb):
         item["clips"] = split_list(row.get("clips", ""), "|")
         item["cover"] = fix_path(item["cover"], "programs")
         episodes.append(item)
+    program_roles(wb, episodes, aliases)
     episodes.sort(key=lambda item: (item["date"], item["episode"]), reverse=True)
     os.makedirs(os.path.dirname(OUTPUTS["programs"]), exist_ok=True)
     with open(OUTPUTS["programs"], "w", encoding="utf-8") as file:
-        file.write("// 由 generate_all.py 自动生成，请在 data.xlsx 的 programs 表维护。\n")
+        file.write("// 由 generate_all.py 自动生成，请在 data.xlsx 的 programs 和 program_series 表维护。\n")
         file.write("window.programsData = " + json.dumps(episodes, ensure_ascii=False, indent=2) + ";\n")
     return len(episodes)
 
@@ -1701,19 +1792,14 @@ def generate_upcoming_events(wb, timeline_events=None):
 
     timeline_types = {"anime": "animation", "game": "animation", "book": "animation",
                       "program": "activity", "offline": "activity"}
-    timeline_ids = {}
     if timeline_events is None:
         timeline_events = collect_timeline_events(wb)
-    for date, title, category, description, tag in timeline_events.keys():
-        id_key = (date, title, category, tag)
-        occurrence = timeline_ids.get(id_key, 0)
-        timeline_ids[id_key] = occurrence + 1
+    for (date, title, category, description, tag), item_id in timeline_entries(timeline_events):
         item_type = timeline_types.get(tag) if category == "organization" else None
         if category == "personal" and tag == "business_mjc":
             item_type = "activity"
         if not item_type or not date or not title:
             continue
-        item_id = hash_id(*id_key, occurrence + 1) if occurrence else hash_id(*id_key)
         start_date, _, end_date = date.partition(" ~ ")
         event = {"type": item_type, "date": start_date, "title": title,
                  "url": f"../timeline/index.html#timeline={quote(item_id)}"}
@@ -1820,12 +1906,7 @@ def generate_search_indexes(wb):
 
     # 时间线：完全复用页面生成时的合并和 hash 规则。
     timeline_events = collect_timeline_events(wb)
-    timeline_ids = {}
-    for date, title, category, description, tag in timeline_events.keys():
-        id_key = (date, title, category, tag)
-        occurrence = timeline_ids.get(id_key, 0)
-        timeline_ids[id_key] = occurrence + 1
-        item_id = hash_id(*id_key, occurrence + 1) if occurrence else hash_id(*id_key)
+    for (date, title, category, description, tag), item_id in timeline_entries(timeline_events):
         add_record("timeline", item_id, title, " · ".join(value for value in [date, tag] if value), date, "",
                    f"timeline/index.html#timeline={quote(item_id)}",
                    [title, category, description, tag, date])
@@ -1943,7 +2024,13 @@ def init_merged_xlsx():
 
     if "something_new" not in wb.sheetnames:
         ws_new = wb.create_sheet("something_new")
-        ws_new.append(["content_type", "content_ref", "update_date", "show"])
+        ws_new.append(["content_type", "content_ref", "update_date", "show", "update_note"])
+        for col, options in (("A", NEW_CONTENT_TYPES), ("D", ("1", "0", "yes", "no"))):
+            validation = openpyxl.worksheet.datavalidation.DataValidation(
+                type="list", formula1='"' + ",".join(options) + '"', allow_blank=True)
+            ws_new.add_data_validation(validation)
+            validation.add(f"{col}2:{col}1048576")
+        ws_new.column_dimensions["E"].width = 64
         print("  [OK] 创建 something_new 模板表")
 
     add_timeline_tag_validation(wb)

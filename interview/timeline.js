@@ -41,15 +41,10 @@
     overlay.querySelector(".it-search input").addEventListener("input", function () { query = this.value; render(); });
     overlay.querySelector(".it-filter input").addEventListener("change", function () { translatedOnly = this.checked; render(); });
     scroll.addEventListener("scroll", updateYear, { passive: true });
-    overlay.addEventListener("keydown", function (event) {
-      if (!OverlayManager.isTop("interview-timeline", "main") || event.defaultPrevented) return;
-      if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); }
-      if (event.key === "Tab") {
-        const nodes = Array.from(overlay.querySelectorAll('button, input, [tabindex="0"]')).filter(function (node) { return !node.disabled && node.getClientRects().length; });
-        const first = nodes[0], last = nodes[nodes.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-      }
+    document.addEventListener("keydown", function (event) {
+      if (!OverlayManager.isTop("interview-timeline", "main") || event.defaultPrevented || document.querySelector("#pop[open]")) return;
+      if (event.key === "Escape") { event.preventDefault(); close(); }
+      else window.cycleDetailFocus(event, overlay);
     });
     document.addEventListener("interviewreadingchange", function () {
       content.querySelectorAll(".it-card").forEach(function (card) { updateReading(card, Number(card.dataset.index)); });

@@ -1,30 +1,47 @@
-// 首页 Something New 数据（自动生成，请勿手动修改）
+// 最新收录 Something New 数据（自动生成，请勿手动修改）
 window.SOMETHING_NEW = [
   {
     "type": "interview",
-    "ref": "2026年6月 Animate 佐佐木李子 x 冈田梦以访谈",
-    "update_date": "2026/12/25",
-    "title": "2026年6月 Animate 佐佐木李子 x 冈田梦以访谈",
-    "subtitle": "佐佐木李子 x 冈田梦以 · 2026/6/19",
-    "image": "images/260619animate李梅访谈-00.webp",
-    "href": "interview/index.html?interview=2026%E5%B9%B46%E6%9C%88%20Animate%20%E4%BD%90%E4%BD%90%E6%9C%A8%E6%9D%8E%E5%AD%90%20x%20%E5%86%88%E7%94%B0%E6%A2%A6%E4%BB%A5%E8%AE%BF%E8%B0%88"
+    "ref": "Animage 2025年2月号「两人的归属之处」高尾奏音 × 渡濑结月访谈",
+    "key": "interview:IkCzVTtVY2g",
+    "update_note": "新增高尾奏音与渡濑结月的双人访谈中译。",
+    "update_date": "2026/12/29",
+    "title": "Animage 2025年2月号「两人的归属之处」高尾奏音 × 渡濑结月访谈",
+    "subtitle": "高尾奏音 x 渡濑结月 · 2025/1/9",
+    "image": "images/galleryless/0109アニメージュ2月号cover.webp",
+    "href": "interview/index.html#IkCzVTtVY2g"
   },
   {
-    "type": "interview",
-    "ref": "Sound & Recording Magazine 2026年2月号「夢ノ結唱 AVER」特集",
-    "update_date": "2026/12/25",
-    "title": "Sound & Recording Magazine 2026年2月号「夢ノ結唱 AVER」特集",
-    "subtitle": "佐佐木李子、Diggy-MO' · 2025/12/25",
-    "image": "images/1225サウンド＆レコーディング・マガジン2月号.webp",
-    "href": "interview/index.html?interview=Sound%20%26%20Recording%20Magazine%202026%E5%B9%B42%E6%9C%88%E5%8F%B7%E3%80%8C%E5%A4%A2%E3%83%8E%E7%B5%90%E5%94%B1%20AVER%E3%80%8D%E7%89%B9%E9%9B%86"
+    "type": "discography",
+    "ref": "电影bd",
+    "key": "discography:rkDz36O6etV",
+    "update_note": "补充销量与排名。",
+    "update_date": "2026/12/29",
+    "title": "映画「BanG Dream! Ave Mujica prima aurora」Blu-ray",
+    "subtitle": "Blu-ray · 2026/12/23",
+    "image": "images/电影bdcover.webp",
+    "href": "discography/index.html#discography=rkDz36O6etV"
   },
   {
-    "type": "live",
-    "ref": "Ave Mujica 0th LIVE「Primo die in scaena」",
-    "update_date": "2026/12/21",
-    "title": "Ave Mujica 0th LIVE「Primo die in scaena」",
-    "subtitle": "2023/6/4 · 中野サンプラザホール",
-    "image": "images/0th kv假.webp",
-    "href": "live/index.html?live=Ave%20Mujica%200th%20LIVE%E3%80%8CPrimo%20die%20in%20scaena%E3%80%8D"
+    "type": "timeline",
+    "ref": "佐佐木李子 观看 高尾奏音首次出演的音乐剧「灰姑娘」",
+    "key": "timeline:TrYzDouk9jq",
+    "update_note": "",
+    "update_date": "2026/12/29",
+    "title": "佐佐木李子 观看 高尾奏音首次出演的音乐剧「灰姑娘」",
+    "subtitle": "弄李 · 2026/12/25",
+    "image": "images/20261225-cinderella-01.webp",
+    "href": "timeline/index.html#timeline=TrYzDouk9jq"
+  },
+  {
+    "type": "timeline",
+    "ref": "メガミマガジン 2027年2月号 发售",
+    "key": "timeline:f1eI9eLkjuL",
+    "update_note": "将第二张配图换为三角初华与丰川祥子的双人海报。",
+    "update_date": "2026/12/29",
+    "title": "メガミマガジン 2027年2月号 发售",
+    "subtitle": "乐队 · 2026/12/25",
+    "image": "images/1225メガミマガジン2027年2月号.webp",
+    "href": "timeline/index.html#timeline=f1eI9eLkjuL"
   }
 ];

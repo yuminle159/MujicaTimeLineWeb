@@ -1,5 +1,5 @@
-/* MC 与 Interview 共用的文字颜色。 */
-:is(.shared-live-mc-modal, .shared-interview-overlay) {
+/* MC、Interview 与节目统计共用的角色色。 */
+:is(.shared-live-mc-modal, .shared-interview-overlay, .ps) {
   --mc-fallback: #bfbfbf;
   --mc-c1: #BB9955;
   --mc-c2: #779977;

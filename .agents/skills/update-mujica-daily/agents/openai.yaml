@@ -1,4 +1,4 @@
 interface:
   display_name: "唯鸡百科每日更新"
-  short_description: "收录已确认的 Ave Mujica 消息，同步相关栏目并复查历史占位"
-  default_prompt: "用 $update-mujica-daily 更新我列出的 MJC 消息，并复查以前的待补项。"
+  short_description: "更新乐队与弄李时间线，同步相关栏目，复查待补项并汇总最新收录"
+  default_prompt: "用 $update-mujica-daily 更新我列出的消息，复查待补项，最后把本批变更写入最新收录。"

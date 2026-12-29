@@ -61,23 +61,11 @@
 - 每次修改工作簿前自动备份至 `_backups/programs-时间戳/`。运行时若检测到工作簿被其他程序修改，会停止覆盖。
 - 首次导入命令：`python sync_programs.py --import-source "原始文件.xlsx" --import-only`。重复导入仅追加未收录期目，保留已编辑的节目、切片和封面。
 
-### 首页 Something New
+### 首页最新收录（Something New）
 
-首页精选内容由 `_data/data.xlsx` 中的 `something_new` 工作表维护。每行只填写四列：
+在 `_data/data.xlsx` 的 `something_new` 表依次填 `content_type`、`content_ref`、`update_date`、`show` 和 `update_note`。支持歌曲、演出、访谈、唱片、时间线、节目和画廊。说明写清本次具体改动。完成全部更新后把旧批次 show 置 0，本批置 1，保留历史行。仅重新生成时不切换展示。
 
-| content_type | content_ref | update_date | show |
-| --- | --- | --- | --- |
-| song | 对应 `songs.song_name` | 2026/9/12 | yes |
-| live | 对应 `lives.live_name` | 2026/9/12 | yes |
-| interview | 对应 `interview.title` | 2026/9/12 | yes |
-| discography | 对应 `discography_releases.release_id` | 2026/9/12 | yes |
-
-- `content_type` 只能填写 `song`、`live`、`interview` 或 `discography`。
-- `content_ref` 必须与对应来源表中的可读名称完全一致；此功能不使用 `hash_id`。
-- `update_date` 决定首页排序，也决定已经看过的内容在改日期后是否重新标记为 NEW。
-- 只有 `show=yes` 的行会展示；标题、封面、副信息和目标组件链接均由生成器自动补齐。
-- Song 使用 `cover`，Interview 使用 `poster`，Live 优先使用 `kv`、缺失时使用 `poster`，Discography 使用发行物的 `cover`。
-- 如果名称不存在或重复，生成器会报告具体行号并跳过该条，避免打开错误内容。
+各类型的引用、同名时间线的区分方法和批次操作见[数据更新规则详解](数据更新规则详解.md)的 `something_new` 一节。
 
 ---
 

@@ -5461,7 +5461,7 @@ var timelineData = [
     tag: "book",
     media: [
       { type: "image", src: "../images/1225メガミマガジン2027年2月号.webp", caption: "2027年2月号封面" },
-      { type: "image", src: "../images/1225メガミマガジン2027年2月号附录.webp", caption: "附录一览，右下角为三角初华与丰川祥子的双人海报" },
+      { type: "image", src: "../images/1225メガミマガジン2027年2月号双人海报.webp", caption: "三角初华与丰川祥子双人海报（局部）" },
       { type: "link", url: "https://animeanime.jp/article/2026/12/23/105892.html", title: "出处：メガミマガジン编辑部" }
     ]
   },
@@ -5761,6 +5761,21 @@ var timelineData = [
     tag: "program",
     media: [
       { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-21", title: "节目官方公告" }
+    ]
+  },
+  {
+    hash_id: "TrYzDouk9jq",
+    date: "2026/12/25",
+    title: "佐佐木李子 观看 高尾奏音首次出演的音乐剧「灰姑娘」",
+    category: "personal",
+    description: "佐佐木李子：圣诞节那天，我去看了音乐剧『灰姑娘』🏰✨\n那段时光好温柔、好温暖，闪闪发光的。。无论是表演、歌声还是舞蹈都特别棒，一下子就被带进了童话世界！\nのん演的灰姑娘，又可爱又漂亮，让我完全移不开眼。。!!👑\n成了一段难忘的回忆！\n回复|高尾奏音：真的太谢谢你啦～（ ;  ; ）！✨\n译注：原文为「ありがぴほんとに〜（ ;  ; ）！✨」。\n「ありがぴ」是「ありがとう」（谢谢）的可爱变体，语气亲昵，带点撒娇的感觉。",
+    tag: "private",
+    media: [
+      { type: "image", src: "../images/20261225-cinderella-01.webp" },
+      { type: "image", src: "../images/20261225-cinderella-02.webp", caption: "高尾奏音的妆造展示&结月、梦以也去观看了" },
+      { type: "link", url: "https://x.com/sasakirico/status/2137747291633238407", title: "佐佐木李子 X链接" },
+      { type: "link", url: "https://x.com/Kanon_Takao/status/2137766682752176410", title: "高尾奏音 X回复" },
+      { type: "link", url: "https://x.com/Kanon_Takao/status/2137736378431746444", title: "高尾奏音 X链接（合照）" }
     ]
   },
   {

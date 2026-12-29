@@ -11,6 +11,11 @@ window.ANNOUNCEMENTS = [
     "pinned": true
   },
   {
+    "date": "2026.12.29",
+    "msg": "优化访谈封面、连载目录和详情页返回操作。节目统计新增分类筛选和出演月历。最新收录按日期展示更新说明，可直达时间线等详情。",
+    "pinned": false
+  },
+  {
     "date": "2026.12.21",
     "msg": "songs & live 小剧场样式更新",
     "pinned": false

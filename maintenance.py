@@ -354,7 +354,7 @@ def generate_all_content(root: Path | str = ROOT, log_func: Callable[[str], None
     try:
         steps = (
             ("announcements", "公告", lambda: f"{generator.generate_announcements(workbook)} 条"),
-            ("something_new", "首页精选", lambda: f"{generator.generate_something_new(workbook)} 条"),
+            ("something_new", "最新收录", lambda: f"{generator.generate_something_new(workbook)} 条"),
             ("songs", "歌曲", lambda: f"{generator.generate_songs(workbook)} 首"),
             ("lives", "演唱会", lambda: f"{generator.generate_live(workbook)[0]} 场"),
             ("timeline", "时间轴", lambda: f"{generator.generate_timeline(workbook)} 条"),

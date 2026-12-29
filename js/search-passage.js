@@ -30,7 +30,8 @@
     return { snippet: subtitle || "" };
   }
 
-  let pending;
+  let pending = global.wiPassage;
+  delete global.wiPassage;
   if (global.document) {
     const url = new URL(location.href);
     if (url.searchParams.has("hit")) {

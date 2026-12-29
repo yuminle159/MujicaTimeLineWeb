@@ -1,4 +1,4 @@
-// 由 generate_all.py 自动生成，请在 data.xlsx 的 programs 表维护。
+// 由 generate_all.py 自动生成，请在 data.xlsx 的 programs 和 program_series 表维护。
 window.programsData = [
   {
     "program_id": "ournotes-onair-0001",
@@ -35,7 +35,15 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "radio",
+    "regular_hosts": [
+      "佐佐木李子"
+    ],
+    "roles": {
+      "药师寺李有": "guest",
+      "佐佐木李子": "fixed"
+    }
   },
   {
     "program_id": "program-20270108-62b8e76c",
@@ -116,7 +124,12 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {
+      "ラルフ鈴木": "host"
+    }
   },
   {
     "program_id": "bdtv-0347",
@@ -169,7 +182,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20261226-6a5bb701",
@@ -257,7 +273,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0346",
@@ -292,7 +311,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0345",
@@ -336,7 +358,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0344",
@@ -382,7 +407,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0343",
@@ -415,7 +443,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0342",
@@ -461,7 +492,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0341",
@@ -512,7 +546,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0340",
@@ -569,7 +606,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20261105-493a0e03",
@@ -624,7 +664,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0338",
@@ -697,7 +740,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】贴 脸 开 大 邦TV#338切片=>https://www.bilibili.com/video/BV1Bhxx6METm"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20261026-695fc346",
@@ -763,7 +809,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0337",
@@ -800,7 +849,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0336",
@@ -855,7 +907,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0335",
@@ -903,7 +958,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0334",
@@ -951,7 +1009,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0333",
@@ -1015,7 +1076,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20260921-a91e9d9a",
@@ -1085,7 +1149,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0332",
@@ -1140,7 +1207,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20260913-88249212",
@@ -1208,7 +1278,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0331",
@@ -1274,7 +1347,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20260910-4e8b4384",
@@ -1340,7 +1416,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0330",
@@ -1428,7 +1507,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0329",
@@ -1485,7 +1567,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20260825-fbc12841",
@@ -1553,7 +1638,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0328",
@@ -1608,7 +1696,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0327",
@@ -1665,7 +1756,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0326",
@@ -1738,7 +1832,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0325",
@@ -1800,7 +1897,10 @@ window.programsData = [
       "【奏李组】关于相方不管做什么都显得帅呆了这件事 邦TV#325切片=>https://www.bilibili.com/video/BV1XR3X6vEco",
       "【奏李组】《女生如何发出女生无法拒绝的邀约》 邦TV#325切片=>https://www.bilibili.com/video/BV1zK3o6REQa",
       "【奏李组】无法忍受在秀恩爱辣眼程度上低人一等的吃瓜情侣 邦TV#325切片=>https://www.bilibili.com/video/BV1EzMR6CEXo"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0324",
@@ -1856,7 +1956,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0323",
@@ -1900,7 +2003,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0322",
@@ -1964,7 +2070,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0321",
@@ -2052,7 +2161,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20260626-a9f7384d",
@@ -2176,7 +2288,10 @@ window.programsData = [
       "【奏李组】桃李不言 momo被吃=>https://www.bilibili.com/video/BV14iTe6wEfp",
       "【奏李组】ObDo超经意展示=>https://www.bilibili.com/video/BV1WXT46TEuw",
       "【奏李组】新游戏太好玩了我看看看看看看=>https://www.bilibili.com/video/BV1y3Mc6AEMm"
-    ]
+    ],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0320",
@@ -2246,7 +2361,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0319",
@@ -2301,7 +2419,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0318",
@@ -2360,7 +2481,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】妖艳而耽美的主唱家里那位会被尖叫着抓回家吗 邦TV#318切片=>https://www.bilibili.com/video/BV1RpjN6SEkJ"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0317",
@@ -2404,7 +2528,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0316",
@@ -2448,7 +2575,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0315",
@@ -2494,7 +2624,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0314",
@@ -2547,7 +2680,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0313",
@@ -2593,7 +2729,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0312",
@@ -2652,7 +2791,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0311",
@@ -2700,7 +2842,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0310",
@@ -2753,7 +2898,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0309",
@@ -2803,7 +2951,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】6th BD Reaction但看到键盘会发出奇妙叫声的主唱 邦TV#309切片=>https://www.bilibili.com/video/BV1zGDyBSEU7"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0308",
@@ -2853,7 +3004,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】黄馒头：❤️ob大人❤️ 邦TV#308切片=>https://www.bilibili.com/video/BV1Kz9MBTEog"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0307",
@@ -2910,7 +3064,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0306",
@@ -2969,7 +3126,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0305",
@@ -3024,7 +3184,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0304",
@@ -3070,7 +3233,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0303",
@@ -3125,7 +3291,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0302",
@@ -3171,7 +3340,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0301",
@@ -3204,7 +3376,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0300",
@@ -3261,7 +3436,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0299",
@@ -3330,7 +3508,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0298",
@@ -3378,7 +3559,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0297",
@@ -3411,7 +3595,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20260112-b6f4e904",
@@ -3488,7 +3675,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0296",
@@ -3545,7 +3735,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20260102-29c6c5f6",
@@ -3620,7 +3813,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0295",
@@ -3662,7 +3858,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0294",
@@ -3719,7 +3918,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0293",
@@ -3765,7 +3967,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0292",
@@ -3822,7 +4027,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0291",
@@ -3857,7 +4065,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0290",
@@ -3903,7 +4114,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0289",
@@ -3947,7 +4161,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0288",
@@ -3993,7 +4210,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0287",
@@ -4039,7 +4259,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0286",
@@ -4094,7 +4317,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0285",
@@ -4138,7 +4364,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0284",
@@ -4175,7 +4404,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0283",
@@ -4212,7 +4444,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0282",
@@ -4267,7 +4502,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0281",
@@ -4322,7 +4560,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0280",
@@ -4370,7 +4611,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0279",
@@ -4416,7 +4660,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0278",
@@ -4469,7 +4716,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0277",
@@ -4515,7 +4765,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】办公室恋爱的危害ep03 主演：青木警官 邦TV#277切片=>https://www.bilibili.com/video/BV1cUbi67EBg"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20250814-cbcdb3e1",
@@ -4592,7 +4845,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0276",
@@ -4647,7 +4903,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0275",
@@ -4709,7 +4968,10 @@ window.programsData = [
     "clips": [
       "【奏李组】双向奔赴：mjc核心是虐待主唱而主唱正好是抖M 邦TV#275切片=>https://www.bilibili.com/video/BV13h426XEF5",
       "【奏李组】《史诗级牛马主唱的福报：最爱大钢琴的她拥有了世界级的她》 邦TV#275切片=>https://www.bilibili.com/video/BV1xMKa6SE3e"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0274",
@@ -4777,7 +5039,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0273",
@@ -4834,7 +5099,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0272",
@@ -4878,7 +5146,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0271",
@@ -4933,7 +5204,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0270",
@@ -4981,7 +5255,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0269",
@@ -5045,7 +5322,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0268",
@@ -5111,7 +5391,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0267",
@@ -5155,7 +5438,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0266",
@@ -5223,7 +5509,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0265",
@@ -5271,7 +5560,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0264",
@@ -5335,7 +5627,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0263",
@@ -5392,7 +5687,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0262",
@@ -5452,7 +5750,10 @@ window.programsData = [
       "【奏李组】颜首演reaction：很love弄大人hate并开始狂喜乱舞的主唱 邦TV#262切片=>https://www.bilibili.com/video/BV1qP3u6DEG2",
       "【奏李组】擅长吃10个饭团的高尾同学 邦TV#262切片=>https://www.bilibili.com/video/BV12v3w6jETC",
       "【奏李组】办公室恋爱的危害ep02 主演：青木警官 邦TV#262切片=>https://www.bilibili.com/video/BV1Y2gH62Ei1"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0261",
@@ -5509,7 +5810,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0260",
@@ -5551,7 +5855,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0259",
@@ -5619,7 +5926,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0258",
@@ -5665,7 +5975,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】🙇 工 伤 致 歉 🙇  邦TV#255 #258切片=>https://www.bilibili.com/video/BV1QhV866EaJ"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0257",
@@ -5733,7 +6046,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0256",
@@ -5792,7 +6108,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】面具之下的真实：佐佐木李子诉说的关于三角初华的一切 邦TV#256切片=>https://www.bilibili.com/video/BV1QfdUBaE5u"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0255",
@@ -5847,7 +6166,10 @@ window.programsData = [
       "【奏李组】mjc秘闻：顶天立地大主唱有个小五岁的萝莉妈妈 邦TV#255切片=>https://www.bilibili.com/video/BV13qNx6rEcr",
       "【奏李组】史上最！@#￥%…&*的工商环节 邦TV#255切片=>https://www.bilibili.com/video/BV1KEKB6TEgq",
       "【奏李组】是萝莉妈妈是调皮年下也是绿袖子情人 邦TV#255切片=>https://www.bilibili.com/video/BV1XRKH6iEf6"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0254",
@@ -5895,7 +6217,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0253",
@@ -5954,7 +6279,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0252",
@@ -6018,7 +6346,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0251",
@@ -6106,7 +6437,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0250",
@@ -6165,7 +6499,10 @@ window.programsData = [
       "【奏李组】神降临：Oblivionis首谈入侵Doloris领域 邦TV#250切片=>https://www.bilibili.com/video/BV1zsAbzzEQ6",
       "【奏李组】主唱键盘的二人世界小讲堂：听着她的呼吸声我就能做到… 邦TV#250切片=>https://www.bilibili.com/video/BV1CrArzjEK4",
       "【奏李组】无法想象李子拉雪橇但拉的不是自己的高尾奏音选择变成雪橇 邦TV#250切片=>https://www.bilibili.com/video/BV1C9PHz8EL7"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0249",
@@ -6233,7 +6570,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0248",
@@ -6301,7 +6641,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0247",
@@ -6345,7 +6688,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20250113-2e40a7a8",
@@ -6433,7 +6779,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0246",
@@ -6501,7 +6850,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0245",
@@ -6560,7 +6912,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】办公室恋爱的危害ep01 主演：青木警官 邦TV#245切片=>https://www.bilibili.com/video/BV1dCuB6fEXQ"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0244",
@@ -6619,7 +6974,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0243",
@@ -6667,7 +7025,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0242",
@@ -6720,7 +7081,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0241",
@@ -6766,7 +7130,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0240",
@@ -6814,7 +7181,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0239",
@@ -6860,7 +7230,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0238",
@@ -6897,7 +7270,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0237",
@@ -6943,7 +7319,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0236",
@@ -6978,7 +7357,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20241017-9a990838",
@@ -7055,7 +7437,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0235",
@@ -7101,7 +7486,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0234",
@@ -7145,7 +7533,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0233",
@@ -7191,7 +7582,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0232",
@@ -7235,7 +7629,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0231",
@@ -7290,7 +7687,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20240905-5b1a799e",
@@ -7327,7 +7727,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0230",
@@ -7373,7 +7776,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0229",
@@ -7417,7 +7823,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0228",
@@ -7465,7 +7874,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0227",
@@ -7500,7 +7912,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0226",
@@ -7564,7 +7979,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0225",
@@ -7597,7 +8015,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0224",
@@ -7654,7 +8075,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0223",
@@ -7724,7 +8148,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】于当台被键盘手摁怀里擦泪的当下忆主唱第一次流Water：2nd爱知水元素首演 邦TV#223切片=>https://www.bilibili.com/video/BV1Pd5J6qEXy"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "program-20240704-0169f741",
@@ -7794,7 +8221,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "special",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0222",
@@ -7829,7 +8259,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0221",
@@ -7893,7 +8326,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0220",
@@ -7939,7 +8375,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0219",
@@ -7983,7 +8422,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0218",
@@ -8051,7 +8493,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0217",
@@ -8097,7 +8542,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0216",
@@ -8150,7 +8598,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0215",
@@ -8220,7 +8671,10 @@ window.programsData = [
     ],
     "clips": [
       "【奏李组】关于李子担心弄坏弄弄柔弱的身体的那些时候 邦TV#215 #203切片=>https://www.bilibili.com/video/BV1uacQzjEFR"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0214",
@@ -8266,7 +8720,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0213",
@@ -8330,7 +8787,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0212",
@@ -8365,7 +8825,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0211",
@@ -8407,7 +8870,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0210",
@@ -8444,7 +8910,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0209",
@@ -8477,7 +8946,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0208",
@@ -8547,7 +9019,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0207",
@@ -8591,7 +9066,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0206",
@@ -8628,7 +9106,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0205",
@@ -8685,7 +9166,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0204",
@@ -8729,7 +9213,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0203",
@@ -8779,7 +9266,10 @@ window.programsData = [
       "【奏李组】同队恋爱的危险分子潜伏期人物介绍by受害者 邦TV#203切片=>https://www.bilibili.com/video/BV14H5q69E4H",
       "【奏李组】已经在live上演杂技的爱吃醋的佐佐木李子 邦TV#203切片=>https://www.bilibili.com/video/BV1aoLV6iEe2",
       "【奏李组】后脑勺长着头发的福尔图娜（幸运女神） 邦TV#203切片=>https://www.bilibili.com/video/BV18mLz6BECd"
-    ]
+    ],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0202",
@@ -8823,7 +9313,10 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0201",
@@ -8869,7 +9362,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0200",
@@ -8906,7 +9402,10 @@ window.programsData = [
         ]
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   },
   {
     "program_id": "bdtv-0199",
@@ -8941,6 +9440,9 @@ window.programsData = [
         "aliases": []
       }
     ],
-    "clips": []
+    "clips": [],
+    "program_type": "livestream",
+    "regular_hosts": [],
+    "roles": {}
   }
 ];

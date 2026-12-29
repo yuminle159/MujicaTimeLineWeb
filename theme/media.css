@@ -112,21 +112,21 @@ body[data-book="interview"] .card-spoiler-warning strong{font:22px/1.5 var(--zh)
 }
 
 /* Interview timeline. The source distinguishes releases, performances, films and animation. */
-body[data-book="interview"] .it-overlay,body[data-book="programs"] .program-stats{
+body[data-book="interview"] .it-overlay{
  --it-red:var(--gold);--it-muted:var(--muted);--it-mono:var(--ui);--it-line:var(--line);
  background:radial-gradient(ellipse at 45% -20%,#24212a59,transparent 65%),#0e1012;
  color:var(--paper);height:100vh;height:100dvh;
  font:14px/1.65 var(--ui);font-variant-numeric:lining-nums tabular-nums;
 }
 .it-overlay .it-header .it-file,.it-overlay .it-header .it-subtitle,body[data-book="programs"] .file-id,body[data-book="programs"] .subtitle{display:none}
-.it-overlay .it-header h2,.program-stats .program-stats-header h2{
+.it-overlay .it-header h2{
  color:var(--paper);font:clamp(35px,4vw,60px)/1.08 var(--display);letter-spacing:-.022em;text-shadow:none;margin:0;text-transform:none;
 }
 .it-overlay .it-header,.it-overlay .it-controls{border-color:var(--line)}
-.it-overlay .it-close,.program-stats #programStatsClose,.shared-interview-overlay .shared-interview-close,.excerpt-header button{
+.it-overlay .it-close,.shared-interview-overlay .shared-interview-close,.excerpt-header button{
  margin-top:0;min-width:42px;min-height:42px;font:30px/1 var(--ui);color:var(--muted);
 }
-.it-overlay .it-close:hover,.program-stats #programStatsClose:hover,.shared-interview-overlay .shared-interview-close:hover,.excerpt-header button:hover{color:var(--gold)}
+.it-overlay .it-close:hover,.shared-interview-overlay .shared-interview-close:hover,.excerpt-header button:hover{color:var(--gold)}
 .it-overlay .it-years button{font:14px/1.35 var(--ui);border:0;border-bottom:1px solid transparent;padding:9px 12px;letter-spacing:.06em}
 .it-overlay .it-years button:hover,.it-overlay .it-years button[aria-current="true"]{color:var(--gold);border-color:var(--gold);background:transparent}
 .it-overlay .it-search input{background:none;border-width:0 0 1px;font:13px/1.5 var(--ui);padding-left:0;color:var(--paper)}
@@ -153,7 +153,7 @@ body[data-book="interview"] .it-overlay,body[data-book="programs"] .program-stat
 body[data-book="interview"] .it-overlay :focus-visible{outline:1px solid var(--gold)}
 @supports not (aspect-ratio:16/10){.it-overlay .it-cover{height:68px}}
 @media(max-width:600px){
- .it-overlay .it-header h2,.program-stats .program-stats-header h2{font-size:clamp(29px,8.8vw,38px)}
+ .it-overlay .it-header h2{font-size:clamp(29px,8.8vw,38px)}
  .it-overlay .it-event[data-kind="live"]{background:linear-gradient(90deg,#cca1640d,transparent)}
  .it-overlay .it-years button{padding:10px 9px;font-size:13px}
  .it-overlay .it-search input{font-size:13px}
@@ -350,13 +350,12 @@ body[data-book="programs"] .programs-page{padding-top:0}
 .programs-page .filter-fields{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.75fr) minmax(0,1fr) minmax(0,.77fr) auto;gap:12px clamp(15px,1.6vw,28px);margin-top:21px}
 .programs-page .filter-fields>label,.programs-page .performer-field{min-width:0;grid-template-columns:minmax(0,1fr)}
 .programs-page .filter-fields>label,.programs-page .field-label{font:12px/1.6 var(--ui);letter-spacing:.075em}
-.programs-page .filter-fields select,.programs-page .multi-filter summary,.programs-page .filter-fields #reset,
-.program-stats .stats-shell select{
+.programs-page .filter-fields select,.programs-page .multi-filter summary,.programs-page .filter-fields #reset{
  min-height:42px;min-width:0;padding:8px 11px;border:1px solid var(--line);border-radius:0;
  background:#15161a;color:var(--paper);font:13px/1.55 var(--ui);letter-spacing:.02em;
 }
 .programs-page .filter-fields select:hover,.programs-page .multi-filter summary:hover,.programs-page .multi-filter[open] summary,.programs-page .filter-fields #reset:hover{border-color:#cfb082af;color:var(--gold)}
-.programs-page .filter-fields select,.program-stats .stats-shell select{overflow:hidden;text-overflow:ellipsis}
+.programs-page .filter-fields select{overflow:hidden;text-overflow:ellipsis}
 .programs-page .multi-filter summary span{font-size:13px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:var(--paper)}
 .programs-page .filter-fields #reset{color:var(--gold);background:none;padding:8px 15px}
 .programs-page .multi-filter .multi-panel{border-radius:0;background:#191a1e;width:max(100%,275px);border-color:#594b3a;box-shadow:0 12px 36px #0007}
@@ -444,83 +443,13 @@ body[data-book="programs"] .program-date span{color:var(--muted);font-size:12px;
  .programs-page .program-card h3{font-size:18px}
 }
 
-/* Programme statistics. Keep the identity colour and weight encodings of each plot. */
-.program-stats .stats-shell{max-width:var(--book-width)}
-.program-stats .program-stats-header{margin-bottom:24px}
-.program-stats .stats-controls,.program-stats .stats-tabs,.program-stats .stats-records,.program-stats .stats-footnote{border-color:var(--line)}
-.program-stats #statsScopeNote,.program-stats .stats-description,.program-stats .stats-footnote,
-.program-stats .stats-inline-field,.program-stats .stats-matrix caption,.program-stats .stats-empty,.program-stats .stats-records h3 span{
- font:12px/1.72 var(--ui);color:var(--muted);
-}
-.program-stats .stats-tabs{gap:0}
-.program-stats .stats-tabs button{
- font:14px/1.6 var(--zh);letter-spacing:.045em;color:var(--muted);margin-right:clamp(24px,3vw,55px);border-bottom-width:1px;min-height:43px;
-}
-.program-stats .stats-tabs button[aria-pressed=true],.program-stats .stats-tabs button:hover{
- color:var(--gold);border-color:var(--gold);text-shadow:none;
-}
-.program-stats .stats-subtabs,.program-stats .trend-legend{gap:0}
-.program-stats .stats-subtabs button,.program-stats .trend-legend button{
- border-radius:0;color:var(--muted);font:13px/1.5 var(--ui);background:transparent;border-color:var(--line);
- padding:8px 14px;margin:0 9px 9px 0;
-}
-.program-stats .trend-legend button{font-size:12px;padding:8px 11px;gap:0}
-.program-stats .trend-legend i{margin-right:9px}
-.program-stats .trend-legend small{font:12px/1.35 var(--ui);color:var(--muted);margin-left:10px}
-.program-stats .stats-subtabs button:hover,.program-stats .stats-subtabs button[aria-pressed=true]{
- background:#d9b4770d;border-color:#c0a37799;color:var(--paper);
-}
-.program-stats .stats-subtabs [data-profile]{border-top:2px solid var(--band-color)}
-.program-stats .stats-subtabs [data-profile][aria-pressed=true]{color:var(--paper);border-top-color:var(--band-color)}
-.program-stats .stats-inline-field{flex-wrap:wrap}
-.program-stats .stats-inline-field select{margin-left:10px}
-.program-stats .stats-shell select:focus-visible{outline-color:var(--gold)}
-.program-stats .stats-shell h3{font:clamp(19px,1.7vw,24px)/1.5 var(--zh);padding:0;letter-spacing:.04em;border:none;color:var(--paper)}
-.program-stats .stats-shell h4{color:var(--gold);font:16px/1.6 var(--zh)}
-.program-stats .stats-bars,.program-stats .stats-line-scroll,.program-stats .stats-profile-facts{background:#141519;border-color:var(--line);border-radius:0}
-.program-stats .stats-bar-row,.program-stats .stats-episode-list li{border-color:#d4b48a17}
-.program-stats .stats-bar-row:last-child{border:0}
-.program-stats .stats-bar-name,.program-stats .stats-episode-list li{color:var(--paper);font-size:13px}
-.program-stats .stats-bar-name{border-left-width:2px}
-.program-stats .stats-bar-track{background:#ede0b912;border-radius:0;height:6px}
-.program-stats .stats-bar-track>span{background:var(--band-color,#ccb082);background:linear-gradient(to right,color-mix(in srgb,var(--band-color,#ccb082) 68%,#121316),color-mix(in srgb,var(--band-color,#ccb082) 78%,#e6d3be));box-shadow:none;border-radius:0}
-.program-stats .stats-bar-number,.program-stats .stats-profile-facts b,.program-stats .stats-matrix td button{
- font:18px/1.5 var(--ui);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.03em;color:var(--paper);
-}
-.program-stats .stats-bar-number small,.program-stats .stats-profile-facts span,.program-stats .stats-episode-list small,.program-stats .stats-bar-name small,.program-stats .stats-matrix th small{
- font:11px/1.6 var(--ui);color:var(--muted);
-}
-.program-stats .stats-profile-facts{border-top-color:var(--band-color,var(--gold))}
-.program-stats .stats-record-date,.program-stats .stats-episode-list a{font:12px/1.7 var(--ui);color:var(--gold)}
-.program-stats .stats-matrix th,.program-stats .stats-matrix tbody th,.program-stats .stats-matrix td{border-color:var(--line)}
-.program-stats .stats-matrix th,.program-stats .stats-matrix tbody th{background:#1b1b1f;color:var(--paper);font-size:12px}
-.program-stats .stats-matrix td button{background:#231f21;background:color-mix(in srgb,var(--band-color,#bf834d) var(--cell-tint,0%),#151518)}
-.program-stats .stats-matrix td button:disabled,.program-stats .stats-matrix .matrix-self{background:#101214;color:#8f877e}
-.program-stats .stats-matrix td button:hover{outline-color:var(--gold)}
-.program-stats .trend-grid text,.program-stats .trend-axis-label,.program-stats .trend-axis-title{fill:var(--muted);font:11px var(--ui)}
-.program-stats .trend-grid line{stroke:#cfb48522}
-@supports not (color:color-mix(in srgb,red 50%,white)){
- .program-stats .trend-curve{stroke:var(--band-color,var(--gold))}
- .program-stats .trend-point{fill:var(--band-color,var(--gold))}
- .program-stats .stats-matrix td button:enabled{background:#31262a;background:linear-gradient(0deg,#17181ad0,#17181ad0),var(--band-color,#cbaf7e)}
-}
-@media(max-width:760px){
- .program-stats .stats-tabs button{font-size:13px;letter-spacing:0;margin:0}
- .program-stats .stats-subtabs button{padding:8px 10px;margin-right:6px}
- .program-stats .stats-bar-row{grid-template-columns:104px minmax(0,1fr) 53px;gap:9px}
- .program-stats .stats-bar-row .stats-bar-number{font-size:15px;white-space:nowrap}
- .program-stats .stats-bar-name{font-size:12px}
- .program-stats .stats-episode-list li{grid-template-columns:88px minmax(0,1fr)}
- .program-stats .stats-inline-field select{margin-left:0}
-}
-body[data-book="programs"] .program-stats,body[data-book="programs"] .stats-matrix-scroll,
-body[data-book="programs"] .stats-line-scroll,body[data-book="programs"] .clip-links,
+/* Shared scrollbars. */
+body[data-book="programs"] .clip-links,
 .shared-interview-overlay .shared-interview-body,.shared-interview-overlay .shared-interview-section-nav,
 body .excerpt-dialog,body .excerpt-editor,body .excerpt-preview,body .excerpt-workspace,body .excerpt-editor textarea{
  scrollbar-width:thin;scrollbar-color:#796249 transparent;
 }
-body[data-book="programs"] .program-stats::-webkit-scrollbar-thumb,body[data-book="programs"] .stats-matrix-scroll::-webkit-scrollbar-thumb,
-body[data-book="programs"] .stats-line-scroll::-webkit-scrollbar-thumb,body[data-book="programs"] .clip-links::-webkit-scrollbar-thumb,
+body[data-book="programs"] .clip-links::-webkit-scrollbar-thumb,
 .shared-interview-overlay .shared-interview-body::-webkit-scrollbar-thumb,.shared-interview-overlay .shared-interview-section-nav::-webkit-scrollbar-thumb,
 body .excerpt-dialog::-webkit-scrollbar-thumb,body .excerpt-editor::-webkit-scrollbar-thumb,body .excerpt-preview::-webkit-scrollbar-thumb,
 body .excerpt-workspace::-webkit-scrollbar-thumb,body .excerpt-editor textarea::-webkit-scrollbar-thumb{background:#987f5c99}
@@ -529,13 +458,10 @@ body .excerpt-workspace::-webkit-scrollbar-thumb,body .excerpt-editor textarea::
  .shared-interview-overlay,.shared-interview-lightbox,.shared-interview-lightbox-images,
  body[data-book="gallery"] .lightbox-loader,body[data-book="gallery"] .masonry-item:before,
  body[data-book="interview"] .card-image:before,body[data-book="interview"] .card-image:after,
- body[data-book="interview"] .it-overlay,body[data-book="interview"] .it-cover:after,
- body[data-book="programs"] .program-stats{top:0;right:0;bottom:0;left:0}
+ body[data-book="interview"] .it-overlay,body[data-book="interview"] .it-cover:after{top:0;right:0;bottom:0;left:0}
  body[data-book="interview"] .it-overlay .it-header{align-items:center}
  body[data-book="interview"] .it-overlay .it-filter{margin-left:10px}
  .programs-page .filter-top .search{padding-left:12px}
- .programs-page .stats-shell .stats-profile-facts p{margin-right:18px}
- .program-stats .stats-profile-facts p{margin:0 20px 5px 0}
  body[data-book="programs"] .program-card .program-date{word-spacing:.04em}
  @media(min-width:826px){
   body[data-book="interview"] .toolbar .separator{margin:0 18px}
@@ -549,4 +475,32 @@ body .excerpt-workspace::-webkit-scrollbar-thumb,body .excerpt-editor textarea::
 }
 @media(prefers-reduced-motion:reduce){
  body[data-book="interview"] .interview-card .card-image img,body[data-book="gallery"] .masonry-item.loaded img,body[data-book="programs"] .cover-link img,.shared-interview-overlay{transition:none}
+}
+
+body[data-book="interview"] #gallery{align-items:start}
+body[data-book="interview"] #gallery.iv-single{grid-template-columns:minmax(0,533px)}
+#gallery :is(.interview-card,.iv-part){display:block;min-width:0;text-decoration:none;color:inherit}
+#gallery :is(.card-info,.card-title,.card-reading-state:not([hidden])){display:block}
+#gallery .card-interviewee,.iv-source,.iv-number{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
+.iv-source,.iv-number,.iv-status{font:13px/1.55 var(--ui);color:var(--gold);letter-spacing:.05em}
+.iv-status{white-space:nowrap;font-size:12px}
+.iv-source{margin:18px 0 4px}
+.iv-series h2{font:clamp(19px,1.6vw,26px)/1.5 var(--zh);color:var(--paper);margin:0 0 14px}
+#gallery .iv-part{border-top:1px solid var(--line);padding:12px 0}
+#gallery .iv-part .card-info{padding-top:4px}
+#gallery .iv-part .card-title{font-size:15px;text-wrap:pretty;margin-bottom:5px}
+.iv-number time{color:var(--muted);font-size:12px}
+#gallery .iv-part.is-shown .card-title{color:#e4c795}
+#gallery a:focus-visible{outline:1px solid var(--gold);outline-offset:5px}
+
+/* Allow enlarged text to use a second line without moving the cover frame. */
+body[data-book=interview] .wi-heading h1{flex-wrap:wrap;row-gap:5px;overflow-wrap:anywhere}
+#gallery .card-interviewee,.iv-number,.iv-caption{flex-wrap:wrap;row-gap:3px;overflow-wrap:anywhere}
+#gallery .iv-caption time{white-space:nowrap}
+#gallery .iv-series{min-width:0;overflow-wrap:anywhere}
+body[data-book=interview] .toolbar .interview-timeline-trigger{white-space:normal;text-align:left}
+@media(max-width:605px){
+ body[data-book=interview] .toolbar{grid-template-columns:minmax(0,1fr) auto}
+ body[data-book=interview] .toolbar :is(.filter-group,.interview-timeline-trigger){grid-column:1;min-width:0;overflow-wrap:anywhere}
+ body[data-book=interview] .toolbar :is(.result-count,.sort-btn){grid-column:2}
 }

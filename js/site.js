@@ -66,7 +66,14 @@ function loadBodies(){
  const script=document.createElement('script')
  script.id='search-text'
  script.src=new URL('search-bodies.js'+version,base)
- script.onload=()=>{if(view==='search')refreshSearch(false)}
+ script.onload=()=>{
+   if(view!=='search')return
+   const focus=document.activeElement?.dataset.route
+   refreshSearch(false)
+   if(focus)restoreFocus({focus,y:scrollY})
+   else if(document.activeElement===document.body&&history.state?.position?.focus&&history.state.position.state.q===state.q)
+     restoreFocus(history.state.position)
+ }
  document.head.append(script)
 }
 
@@ -173,9 +180,10 @@ function newMusic(){
  return `<section class="vissue"><div class="wrap">
  ${print5()}
  <div class="vbody">
- ${mark5(go('music','最新音乐'),go('single',enc(feature.label)))}
+ ${mark5(go('music','最新音乐'),go('single',enc(feature.label)+' · 唱片档案'))}
  <h1><a href="#vertigo"><i>${enc(feature.title[0])}</i>${enc(feature.title.slice(1))}</a></h1>
  <div class="vmeta"><p>${enc(feature.usage[0])}<em>${enc(feature.usage[1])}</em>${enc(feature.usage[2])}</p><div>作词 / 作曲 / 编曲<span>${enc(feature.credit)}</span></div></div>
+ <div class="vdates">${go('vertigo','曲目首发　'+feature.debut)}${go('single','唱片发行　'+feature.issue)}</div>
  <div class="vrelated"><h2>相关影像与日程</h2>${dir5('vertigo','曲目档案')}</div>
  ${progression()}
  </div></div></section>`
@@ -700,7 +708,12 @@ function layout(k){
  return archive(k)
 }
 const valid=k=>Object.hasOwn(items,k)||Object.hasOwn(pages,k)||Object.hasOwn(Book.routes,k)
-function closeDialog(){clearTimeout(menuTimer);if(pop.open)pop.close();pop.innerHTML='';document.body.style.overflow=''}
+function closeDialog(){
+ clearTimeout(menuTimer)
+ if(pop.open)pop.close()
+ pop.innerHTML=''
+ document.body.style.overflow=window.OverlayManager?.depth()?'hidden':''
+}
 function modal(title,content,cls=''){
  closeDialog()
  pop.className=cls
@@ -713,7 +726,7 @@ function render(){
  app.className=view==='home'?'isfront':'';app.innerHTML=header(view)+layout(view)+foot()
  document.title=view==='home'?'WIJI PEDIA · 唯鸡百科 · Ave Mujica':lbl(view)+' · WIJI PEDIA 唯鸡百科'
 }
-const snapshot=()=>{positions[stack]={state:JSON.parse(JSON.stringify(state)),y:scrollY,show:selectedShow}}
+const snapshot=()=>{positions[stack]={state:JSON.parse(JSON.stringify(state)),y:scrollY,show:selectedShow,focus:document.activeElement?.dataset.route}}
 const stash=()=>{try{localStorage.setItem('wiji-library',JSON.stringify({recent,notes}))}catch(e){}}
 function start(k,back=false){
  closeDialog()
@@ -723,16 +736,17 @@ function start(k,back=false){
  view=k;state=old?.state||{asc:k==='schedule'||k==='venues'||k==='live',only:k==='programs'}
  if(!back&&(items[k]||/^n[0-4]$/.test(k))){recent=unique([k,...recent]).slice(0,60);stash()}
  render();scrollTo(0,old?.y||0)
+ if(old?.focus)restoreFocus(old)
  if(k==='search')loadBodies();if(k==='search'&&!back)$('#q').focus({preventScroll:true})
 }
 function visit(k,source){
  if(bookPage||Object.hasOwn(Book.routes,k)){
    if(!bookPage){
      snapshot()
-     history.replaceState({stack,position:positions[stack]},'')
+     history.replaceState({...history.state,stack,position:positions[stack]},'')
    }
-   const dest=target(k,nextMatch)
-   location.assign(source?scheduleDestination(dest,source):dest);nextMatch=null;return
+   const dest=target(k)
+   rememberSource(dest,source||view,nextMatch);nextMatch=null;location.assign(dest);return
  }
  if(view===k){closeDialog();scrollTo(0,0);return}
  snapshot()
@@ -853,7 +867,16 @@ const defaultRoutes=Object.fromEntries(Object.entries(shelf).map(([name,val])=>[
 const categories={all:'全部',song:'歌曲',discography:'唱片',live:'演出',interview:'访谈',program:'节目',gallery:'画廊',timeline:'时间线'}
 const bookPics=new Map()
 const searchEntries=[],searchById={}
-const normSearch=q=>String(q??'').normalize('NFKC').toLocaleLowerCase().replace(/[\s·・,，。.!！?？:：;；'"“”‘’()（）\[\]【】《》<>/\\|_~–-]+/g,'')
+const normSearch=q=>String(q??'').normalize('NFKC').toLocaleLowerCase().replace(/读卖|\u8b80\u8ce3|読売|yomiuri/g,'読売').replace(/[\s·・,，。.!！?？:：;；'"“”‘’()（）\[\]【】《》<>/\\|_~–-]+/g,'')
+// Do not match the trailing digits of another concert number.
+function wiIncludes(text,word){
+ if(!/^\d+(st|nd|rd|th)/.test(word))return text.includes(word)
+ for(let at=text.indexOf(word);at>=0;at=text.indexOf(word,at+1)){
+   if(!at||!/\d/.test(text[at-1]))return true
+ }
+ return false
+}
+Object.assign(window,{wiSearchKey:normSearch,wiIncludes})
 for(const record of records){
  const key=Book.index[record.key]
  if(!key)continue
@@ -864,7 +887,9 @@ for(const record of records){
 }
 for(const i of searchEntries){
  i.titleNorm=normSearch(i.title)
- i.fold=normSearch([i.title,i.subtitle,i.terms,i.date,items[i.id]?.tags].join(' '))
+ const cover=i.type==='interview'&&InterviewCovers.covers[i.key.split(':')[1]]
+ i.alias=normSearch(i.type==='song'?i.subtitle:cover?.label)
+ i.fold=normSearch([i.title,i.subtitle,i.terms,i.date,items[i.id]?.tags,i.alias,cover?.part].join(' '))
 }
 const allTitles=Object.fromEntries(Object.entries(shelf).map(([k,v])=>[v[0],v]))
 const getSymbol=(key,n)=>icon(key,n)
@@ -914,6 +939,29 @@ function getSearchMatch(k){
 
 
 // office.js
+function newAdditions(rows){
+ if(!rows.length)return bare('暂无最新收录')
+ const days=new Map()
+ for(const row of rows){
+   const date=civil(row.update_date)
+   if(!days.has(date))days.set(date,[])
+   days.get(date).push(row)
+ }
+ function entry(row){
+   const id=Book.index[row.key]
+   const image=row.image?`<img loading="lazy" decoding="async" alt="" src="${enc(bookImage(row.image))}">`:''
+   const note=row.update_note?`<small>${enc(row.update_note)}</small>`:''
+   const content=`<span class="addition-type">${enc(categories[row.type]||row.type)}</span>
+     <span class="addition-image">${image}</span>
+     <span class="addition-text"><strong>${enc(row.title)}</strong>${note}</span>${icon('arrow',20)}`
+   return id?go(id,content,'addition'):`<a class="addition" href="${enc(row.href)}">${content}</a>`
+ }
+ return [...days].map(([date,entries])=>{
+   const [year,month,day]=date.split('.')
+   return `<section class="addition-day"><h2><time datetime="${enc(date.replaceAll('.','-'))}"><span>${enc(year)}</span> ${enc(month+'.'+day)}</time></h2>
+     <div>${entries.map(entry).join('')}</div></section>`
+ }).join('')
+}
 function office(k){
  const heading=(title,text)=>`<div class="wi-plain"><div class="wi-back">${act('back:home',icon('left',15)+'返回')}</div><h1>${text}<span>${title}</span></h1></div>`
  const start='<main class="wrap station">'
@@ -924,24 +972,67 @@ function office(k){
  if(k==='recent')body=heading('浏览记录','History')+(recent.length?'<div class="wl-line">'+act('clear','清空记录')+'</div>'+recent.map(i=>wiResult(i)).join(''):bare('尚无浏览记录'))
  if(k==='notes')body=heading('我的摘录','Excerpts')+'<div class="wi-notes">'+(notes.length?notes.map((v,i)=>'<div class="note">'+go(v.id,enc(v.title||lbl(v.id)))+'<p>'+enc(v.text)+'</p>'+act('delete:'+i,'删除摘录','','minor')+'</div>').join(''):bare('在歌词或访谈中选中文字，点击「摘录」即可收藏。'))+'</div>'
  if(k==='logs')body=heading('站务日志','Journal')+window.ANNOUNCEMENTS.map(log=>'<div class="wl-row"><time>'+enc(log.date)+'</time><span>'+enc(log.msg)+'</span></div>').join('')
- if(k==='new')body=heading('最新收录','New additions')+window.SOMETHING_NEW.map(row=>'<a class="wl-row" href="'+enc(row.href)+'"><time>'+enc(row.update_date)+'</time><span>'+enc(row.title)+'</span></a>').join('')
+ if(k==='new')body=heading('最新收录','New additions')+newAdditions(window.SOMETHING_NEW||[])
  if(k==='analyse')body=heading('资料统计','Statistics')+[['liveStats','演出统计','曲序演变、场次对照、曲目分布'],['venues','演出足迹','场馆地图'],['atlas','歌词图谱','词频与词语检索'],['inttime','访谈时间轴','按年份检索'],['programStats','节目统计','出演次数、趋势与共同出演']].map(([k,title,sub])=>go(k,'<span>'+title+'</span><em>'+sub+'</em>'+icon('arrow',22),'wl-stat')).join('')
  return start+body+'</main>'
 }
 
 
 // search.js
-function wiResult(k,snippet=''){
+function wiResult(k,snippet='',lead=false){
  const data=searchById[k],a=items[k]
  if(!a&&!pages[k])return ''
- const img=data?.image?enc(bookImage(data.image)):''
+ const img=lead&&k==='zero'?files.ave:data?.image?enc(bookImage(data.image)):''
+ const visual=data?.type==='interview'
+    ?InterviewCovers.frame(data.key.split(':')[1],data.image?bookImage(data.image):'',data.date,true).outerHTML
+    :img?'<img loading="lazy" alt="" src="'+img+'">':''
  const category=categories[data?.type]||a?.cat||(/^n[0-4]$/.test(k)?'舞台名':'栏目')
  const name=data?.title||lbl(k)
- let date=(data?.date||a?.date||'').replaceAll('/','.').split(' ')[0].replace(/\.(\d)(?=\.|$)/g,'.0$1')
+ const date=civil(data?.date||a?.date||'')
  const info=(data?.subtitle||a?.sub||'').split(' · ').filter(x=>!/^\d{4}[-/]/.test(x)&&x!==name).join(' · ')
- return go(k,'<time>'+enc(date)+'</time><span class="res-type">'+category+'</span><div>'+(img?'<img loading="lazy" alt="" src="'+img+'">':'')+'<div class="wi-hit"><strong>'+enc(name)+'</strong>'+(snippet?'<small>'+enc(snippet)+'</small>':info?'<small>'+enc(info)+'</small>':'')+'</div></div>'+icon('right',16),'ref wi-result')
+ if(lead&&img){
+   return go(k,'<div class="wi-scene"><img alt="" src="'+img+'"></div><div class="wi-hit"><strong>'+enc(name)+'</strong>'+
+     '<small><time>'+enc(date)+'</time>　'+enc(info)+'</small></div>'+icon('arrow',22),'ref wi-result wi-lead')
+ }
+ return go(k,'<time>'+enc(date)+'</time><span class="res-type">'+category+'</span><div>'+visual+'<div class="wi-hit"><strong>'+enc(name)+'</strong>'+(snippet?'<small>'+enc(snippet)+'</small>':info?'<small>'+enc(info)+'</small>':'')+'</div></div>'+icon('right',16),'ref wi-result')
 }
 function searchTabs(){return Object.entries(categories).map(([k,name])=>act('catpick:'+k,name,'',(state.searchCat||'all')===k?'wi-on':'')).join('')}
+function groupedResults(hits){
+ const key=i=>i.titleNorm+'|'+civil(i.date||'')
+ const entities=new Map(hits.filter(({i})=>['live','song','discography'].includes(i.type)).map(h=>[key(h.i),h]))
+ const posters=new Map(), interviews=new Map()
+ for(const hit of hits){
+   const i=hit.i
+   if(i.type==='gallery'&&i.image&&/\bkv\b/i.test(i.subtitle))posters.set(i.image,hit)
+   if(i.type==='interview'){
+     const number=i.titleNorm.match(/\d+(?:st|nd|rd|th)live/)?.[0]
+     if(number&&!interviews.has(number))interviews.set(number,i)
+   }
+ }
+ for(const hit of hits){
+   const i=hit.i
+   if(i.type==='timeline'){
+     const entity=entities.get(key(i))
+     if(entity){entity.timeline=i;hit.joined=true}
+   }
+   if(i.type==='live'){
+     const visual=posters.get(i.image)
+     if(visual){hit.visual=visual.i;visual.joined=true}
+     hit.interview=interviews.get(i.titleNorm.match(/\d+(?:st|nd|rd|th)live/)?.[0])
+   }
+ }
+ return hits.filter(h=>!h.joined)
+}
+function resultRow(hit,index){
+ const {i,snippet,timeline,visual,interview}=hit
+ const links=[]
+ if(i.tracks?.length)links.push(go(i.id,'演出歌单'))
+ if(visual)links.push(go(visual.id,'主视觉'))
+ if(interview)links.push(go(interview.id,'相关访谈'))
+ if(timeline)links.push(go(timeline.id,'时间线'))
+ const lead=index===0&&i.type==='live'&&hit.rank<=1
+ return wiResult(i.id,snippet,lead)+(links.length?'<div class="wi-linked">'+links.join('')+'</div>':'')
+}
 function fullSearch(){
  const q=(state.q||'').trim(),cat=state.searchCat||'all',limit=state.limit||40
  const words=q.split(/\s+/).map(normSearch).filter(Boolean)
@@ -954,22 +1045,31 @@ function fullSearch(){
  for(const i of searchEntries){
   if(cat!=='all'&&i.type!==cat)continue
   let snippet=''
-  if(!words.every(w=>i.fold.includes(w))){
+  if(!words.every(w=>wiIncludes(i.fold,w))){
     if(!i.key||!WIJIPEDIA_SEARCH_BODIES[i.key])continue
     if(!i.full){
      const raw=WIJIPEDIA_SEARCH_BODIES[i.key]
      i.raw=Array.isArray(raw)?raw.map(t=>Array.isArray(t)?t[1]:t).join(' '):String(raw)
      i.full=normSearch(i.raw)
     }
-    if(!words.every(w=>i.fold.includes(w)||i.full.includes(w)))continue
+    if(!words.every(w=>wiIncludes(i.fold,w)||wiIncludes(i.full,w)))continue
     const idx=i.raw.toLowerCase().indexOf(q.toLowerCase())
     snippet=idx<0?'正文匹配':(idx>28?'…':'')+i.raw.slice(Math.max(idx-28,0),idx+52).replace(/\\n|\s+/g,' ')+'…'
   }
-  const rank=i.titleNorm===normSearch(q)?0:words.every(w=>i.titleNorm.includes(w))?1:snippet?3:2
+  const exact=i.titleNorm===normSearch(q)||i.alias===normSearch(q)
+  const ordinal=i.type==='live'&&words.some(w=>/^\d+(st|nd|rd|th)(live)?$/.test(w)&&wiIncludes(i.titleNorm,w))
+  let rank=3
+  if(!words.length)rank=2
+  else if(ordinal)rank=0
+  else if(exact)rank=1
+  else if(i.type==='gallery')rank=4
+  else if(words.every(w=>wiIncludes(i.titleNorm,w)))rank=2
+  else if(snippet)rank=5
   hits.push({i,snippet,rank})
  }
  hits.sort((a,b)=>a.rank-b.rank)
- return '<div class="wl-line" role="status">'+hits.length+' 条结果</div>'+(hits.length?hits.slice(0,limit).map(t=>wiResult(t.i.id,t.snippet)).join(''):bare('没有匹配结果，试试其他关键词'))+(hits.length>limit?act('morebook','加载更多','','wi-more'):'')
+ const results=cat==='all'?groupedResults(hits):hits
+ return '<div class="wl-line" role="status">'+results.length+' 条结果</div>'+(results.length?results.slice(0,limit).map(resultRow).join(''):bare('没有匹配结果，试试其他关键词'))+(results.length>limit?act('morebook','加载更多','','wi-more'):'')
 }
 function refreshSearch(tabs){if(tabs)$('#wi-cats').innerHTML=searchTabs();$('#results').innerHTML=fullSearch()}
 
@@ -1039,6 +1139,11 @@ members.forEach(([name],i)=>{
  Book.routes[key]=['interview','']
  pages[key]=name+' · 相关访谈'
 })
+if(bookPage==='programs'){
+ window.programStages=members.map(([stage])=>stage)
+ // Use the same lunar artwork as the site calendar, with illuminated area proportional to the count.
+ window.programMoon=(fraction,fullCast)=>moonFace({p:Math.acos(1-2*fraction)/(2*Math.PI)},fullCast)
+}
 function performer(k){
  const i=k==='band'?0:+k.at(-1),n=members[i][0],photo=[8,12,10,11,9][i]
  const [portrait,signature,mask]=portraitArt[n]
@@ -1068,47 +1173,143 @@ function folioMoon(date){
 }
 function openLunarEntry(hash){location.href=new URL('index.html?moon='+encodeURIComponent(hash)+'#calendar',base)}
 
-function target(id,match){
+function target(id){
  const route=Object.hasOwn(Book.routes,id)&&Book.routes[id]
  const url=new URL(route?route[0]+'/index.html':'index.html',base)
  if(route){
    if((!route[1]&&defaultRoutes[route[0]]!==id)||id==='intro')url.searchParams.set('view',id)
-   if(match?.k===id){url.searchParams.set('hit',match.needle);url.searchParams.set('part',match.part||'')}
    url.hash=route[1]
  }else if(id!=='home')url.hash=id
  return url.href
 }
-// 仅标记本标签页从日程或月历点击的详情。原始 href 仍可直接分享、另开。
-const scheduleTypes=['timeline','live','song','discography']
-function scheduleDestination(url,source){
- const dest=new URL(url,location.href)
- const type=dest.hash.slice(1).split('=')[0]
- if(scheduleTypes.includes(type)&&dest.href.split('#')[0]===new URL(sectionNames[type]+'/index.html',base).href){
-   dest.searchParams.set('scheduleFrom',source)
- }
- return dest.href
+// Keep private queries in the originating history entry. Consume the handoff once.
+const handoff='wiji:detail-origin'
+const origins={songDetail:'歌曲详情',releaseDetail:'唱片详情',liveDetail:'演出详情',eventDetail:'事件详情',imageDetail:'画廊图片',search:'搜索结果',home:'首页',calendar:'月历',schedule:'近期日程',recent:'浏览记录',new:'最新收录',notes:'我的摘录',analyse:'资料统计',
+ music:'曲目目录',media:'访谈目录',live:'全部演出',records:'唱片目录',duoint:'双人访谈',chronicle:'时间线',nonrico:'弄李时间线',
+ gallery:'画廊',duopic:'弄李影像',programs:'节目档案',duotv:'共同出演',programStats:'节目统计',liveStats:'演出统计',inttime:'访谈时间轴',atlas:'歌词图谱',venues:'演出足迹'}
+const parents={live:'live',song:'music',interview:'media',discography:'records',timeline:'chronicle',gallery:'gallery',program:'programs',
+ stats:'live','interview-timeline':'media',atlas:'music',programStats:'programs'}
+const toolViews=new Set(['liveStats','venues','inttime','atlas','programStats'])
+function restoreFocus(position){
+ if(!position?.focus)return
+ const selector='[data-route="'+CSS.escape(position.focus)+'"]'
+ const el=app.querySelector('#results '+selector)||app.querySelector(selector)
+ el?.focus({preventScroll:true})
+ scrollTo(0,position.y)
 }
-function setupScheduleReturn(){
- const url=new URL(location.href)
- const source=url.searchParams.get('scheduleFrom')
- const type=scheduleTypes.find(t=>sectionNames[t]===bookPage)
- if(!type||!url.hash.startsWith('#'+type+'='))return
- if(source==='schedule'||source==='calendar'){
-   url.searchParams.delete('scheduleFrom')
-   const expected=new URL(source==='schedule'?'upcoming/index.html':'index.html',base)
-   const nav=window.navigation
-   const previous=nav?.entries()[nav.currentEntry?.index-1]?.url||document.referrer
-   const valid=location.protocol==='file:'||previous&&[expected.href,new URL('./',expected).href].includes(previous.split(/[?#]/)[0])
-   history.replaceState({...history.state,scheduleFrom:valid?source:null},'',url.href)
+document.addEventListener('keydown',e=>{
+ const menu=app.querySelector('.detail-tools details[open]')
+ if(e.key==='Escape'&&menu){
+   e.preventDefault()
+   e.stopImmediatePropagation()
+   menu.open=false
+   menu.querySelector('summary').focus()
  }
- if(!['schedule','calendar'].includes(history.state?.scheduleFrom)||history.length<2)return
- let leaving=false
- window.addEventListener('pageshow',()=>{leaving=false})
- window.returnToSchedule=kind=>{
-   if(kind!==type||!history.state?.scheduleFrom||!location.hash.startsWith('#'+type+'='))return false
-   if(!leaving){leaving=true;history.back()}
+},true)
+document.addEventListener('pointerdown',e=>{
+ const menu=app.querySelector('.detail-tools details[open]')
+ if(menu&&!menu.contains(e.target))menu.open=false
+})
+function rememberSource(dest,source,match){
+ const url=new URL(dest)
+ if(!url.hash&&!toolViews.has(url.searchParams.get('view')))return
+ if(!Object.keys(shelf).some(dir=>url.href.split(/[?#]/)[0]===new URL(dir+'/index.html',base).href))return
+ const from=location.href
+ const key=window.navigation?.currentEntry?.key
+ if(window.readState)history.replaceState({...history.state,reading:window.readState()},'')
+ try{sessionStorage.setItem(handoff,JSON.stringify({from,source,key,dest,match,at:Date.now()}))}catch{}
+}
+function previousIs(origin){
+ const nav=window.navigation
+ if(!origin||!origin.from?.startsWith(base.href))return false
+ if(!nav?.currentEntry){
+   // Older browsers expose no entry keys. Accept only our own local push
+   // or an immediate same-site handoff with a matching referrer.
+   if(history.length<2)return false
+   if(origin.local||origin.verified)return true
+   return Date.now()-origin.at<30000&&!!document.referrer&&document.referrer===origin.from.split('#')[0]
+ }
+ const previous=nav.entries()[nav.currentEntry.index-1]
+ return !!previous&&previous.key===origin.key&&previous.url===origin.from
+}
+function setupOrigin(){
+ let saved
+ try{
+   saved=JSON.parse(sessionStorage.getItem(handoff))
+   sessionStorage.removeItem(handoff)
+ }catch{}
+ if(saved?.dest!==location.href)return
+ if(!previousIs(saved))return
+ if(saved.match)window.wiPassage={...saved.match,hash:location.hash}
+ const {from,key,source}=saved
+ history.replaceState({...history.state,origin:{from,key,source,verified:true}},'')
+}
+let leaving=false
+function returnToOrigin(){
+ if(!previousIs(history.state?.origin)){
+   if(!toolViews.has(bookKey))return false
+   location.replace(target(defaultRoutes[bookPage]))
    return true
  }
+ if(!leaving){leaving=true;history.back()}
+ return true
+}
+window.addEventListener('pageshow',()=>{leaving=false})
+window.addEventListener('popstate',()=>{leaving=false})
+window.returnToOrigin=returnToOrigin
+window.pushDetail=hash=>{
+ const key=window.navigation?.currentEntry?.key
+ if(location.hash)return false
+ const from=location.href
+ const reading=window.readState?.()
+ history.replaceState({...history.state,reading},'')
+ history.pushState({reading,origin:{from,key,source:bookKey,local:true}},'',hash)
+ return true
+}
+// Each reader owns its media and history. All use the same visible back target.
+window.detailNavigation=(type,nested=false,onBack)=>{
+ const header=app.querySelector('.fronthead')
+ if(!header)return
+ header.querySelector('.detail-bar')?.remove()
+ header.classList.toggle('in-detail',!!type)
+ document.body.classList.toggle('detail-active',!!type)
+ if(!type)return
+ const parent=parents[type]
+ const origin=previousIs(history.state?.origin)?history.state.origin:null
+ const local=duoViews.includes(bookKey)||/^voices[0-4]$/.test(bookKey)
+ const directory=local?bookKey:parent
+ const from=!origin||origin.local?directory:origin.source
+ const label=nested?'返回上一级':origins[from]||pages[from]||'返回上一级'
+ const bar=document.createElement('nav')
+ bar.className='detail-bar wrap'
+ bar.setAttribute('aria-label','详情导航')
+ bar.innerHTML='<a class="detail-back">'+icon('left',17)+enc(label)+'</a>'+brand+
+   '<div class="detail-tools">'+(!nested&&(origin||local)&&label!==origins[parent]?go(parent,origins[parent]):'')+
+   '<details><summary aria-label="更多导航">⋯</summary><div>'+act('menu','探索')+go('calendar','月历')+go('search','搜索')+'</div></details></div>'
+ const back=bar.querySelector('a')
+ back.href=nested?location.href:origin?.from||target(directory)
+ back.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+   e.preventDefault();e.stopPropagation()
+   if(onBack)onBack()
+   else OverlayManager.close()
+ }
+ bar.addEventListener('click',e=>{if(e.target.closest('a,button'))bar.querySelector('details').open=false})
+ header.append(bar)
+ if(!nested&&!document.activeElement?.closest('[role=dialog]')&&(!initialHash||origin))
+   back.focus({preventScroll:true})
+ return back
+}
+// The shared bar is outside the modal in the DOM, but part of its tab order.
+window.cycleDetailFocus=(event,content,includeBar=true)=>{
+ if(event.key!=='Tab'||event.defaultPrevented||pop.open)return
+ const roots=[includeBar&&app.querySelector('.detail-bar'),content].filter(Boolean)
+ const controls=roots.flatMap(root=>[...root.querySelectorAll('a[href],button,summary,input,select,textarea,iframe,[tabindex]')])
+   .filter(el=>el.tabIndex>=0&&!el.disabled&&!el.closest('[inert]')&&el.getClientRects().length)
+ if(!controls.length)return
+ const i=controls.indexOf(document.activeElement)
+ event.preventDefault()
+ controls[i<0?0:(i+(event.shiftKey?-1:1)+controls.length)%controls.length].focus()
 }
 function restoreLibrary(){
  try{
@@ -1123,14 +1324,16 @@ window.addEventListener('pageshow',e=>{
  restoreLibrary()
  if(pop.open)closeDialog()
  if(!bookPage&&['recent','notes'].includes(view))edit()
+ if(!bookPage)restoreFocus(history.state?.position)
 })
 if(bookPage){
- setupScheduleReturn()
+ setupOrigin()
  const query=new URLSearchParams(location.search).get('view')
  const bookKey=Book.routes[query]?.[0]===bookPage?query:defaultRoutes[bookPage]
  const initialHash=location.hash.slice(1)
  window.addEventListener('hashchange',()=>{if(location.hash)window.bookRecord(location.hash)})
- Object.assign(window,{bookPage,bookKey,initialHash,bookImage,folioMoon,scorePosition,openLunarEntry,saveExcerpt,projectMedia,
+ Object.assign(window,{bookPage,bookKey,initialHash,bookImage,folioMoon,scorePosition,
+   concertPhase:day=>{const phase=moonAt(day/86400000);return moonFace(phase,true)+phase.label},openLunarEntry,saveExcerpt,projectMedia,
    // 只用于没有独立日文栏的标题。双语正文和曲名按原始字段分别标记。
    hasKana:text=>/[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text||''),
    duoOnly:['duoint','duopic'].includes(bookKey),
@@ -1150,7 +1353,9 @@ if(bookPage){
    if(!b)return
    if(b.hasAttribute('data-section'))visit(b.dataset.section)
    if(b.hasAttribute('data-prev')){
-     if(history.length>1&&(document.referrer.startsWith(base.href)||location.protocol==='file:'))history.back()
+     const nav=window.navigation
+     const prev=nav?.currentEntry&&nav.entries()[nav.currentEntry.index-1]
+     if(prev?.url?.startsWith(base.href))history.back()
      else visit('home')
    }
    if(b.hasAttribute('data-up'))scrollTo(0,0)
@@ -1165,10 +1370,11 @@ if(bookPage){
 document.addEventListener('click',e=>{
  const b=e.target.closest('a,button')
  if(!b){if(e.target===pop&&(!pop.classList.contains('frontdrawer')||e.clientX>pop.getBoundingClientRect().right))leavePanel();return}
- if(bookPage==='upcoming'&&b.matches('a.upcoming-row:not([target])')&&!e.defaultPrevented&&
-    e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
-   const dest=scheduleDestination(b.href,'schedule')
-   if(dest!==b.href){e.preventDefault();location.assign(dest);return}
+ if(bookPage&&b.matches('a[href]:not([target]):not([data-route]):not(.detail-back)')&&!e.defaultPrevented&&
+    e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&b.href.split('#')[0]!==location.href.split('#')[0]){
+   const active=location.hash.split('=')[0]
+   const source=({'#song':'songDetail','#discography':'releaseDetail','#live':'liveDetail','#timeline':'eventDetail','#gallery':'imageDetail'})[active]
+   rememberSource(b.href,source||bookKey)
  }
  if(bookPage&&!b.closest('.wi-shell'))return
  if(b.dataset.do){e.preventDefault();return action(b.dataset.do,String(window.getSelection()).trim())}
@@ -1176,6 +1382,7 @@ document.addEventListener('click',e=>{
    e.preventDefault()
    const id=b.dataset.route
    if(view==='search'&&b.matches('.wi-result'))nextMatch=getSearchMatch(id)
+   b.focus({preventScroll:true})
    return visit(id,view==='calendar'&&b.matches('.calwrap a.row')?'calendar':null)
  }
  if(b.matches('a[href^="#"]')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();visit(b.getAttribute('href').slice(1))}
