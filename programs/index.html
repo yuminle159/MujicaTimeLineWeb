@@ -6,16 +6,17 @@
   <title>Programs 节目档案 · 唯鸡百科</title>
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../theme/fonts.css?v=8998c42baa265730">
-  <link rel="stylesheet" href="../programs/style.css?v=202612281648">
-  <link rel="stylesheet" href="../programs/statistics.css?v=202612281648">
-  <link rel="stylesheet" href="../css/emoji.css?v=202612281648">
-  <link rel="stylesheet" href="../theme/design-tokens.css?v=202612281648">
-  <link rel="stylesheet" href="../theme/common.css?v=202612281648">
-  <link rel="stylesheet" href="../theme/media.css?v=202612281648">
-  <link rel="stylesheet" href="../theme/shell.css?v=202612281648">
-  <script src="../js/resource-error.js?v=202612281648"></script>
-  <script defer src="../js/vendor/twemoji/twemoji.min.js?v=202612281648"></script>
-  <script defer src="../js/emoji.js?v=202612281648"></script>
+  <link rel="stylesheet" href="../programs/style.css?v=202612291638">
+  <link rel="stylesheet" href="../css/emoji.css?v=202612291638">
+  <link rel="stylesheet" href="../theme/design-tokens.css?v=202612291638">
+  <link rel="stylesheet" href="../theme/common.css?v=202612291638">
+  <link rel="stylesheet" href="../theme/media.css?v=202612291638">
+  <link rel="stylesheet" href="../theme/shell.css?v=202612291638">
+  <script src="../js/resource-error.js?v=202612291638"></script>
+  <script defer src="../js/vendor/twemoji/twemoji.min.js?v=202612291638"></script>
+  <script defer src="../js/emoji.js?v=202612291638"></script>
+  <link rel="stylesheet" href="../css/markdown-colors.css?v=202612291638">
+  <link rel="stylesheet" href="../programs/statistics.css?v=202612291638">
 </head>
 <body data-book="programs">
 <div class="wi-shell"><div id="app"></div><dialog id="pop"></dialog><div id="msg" role="status"></div></div>
@@ -24,7 +25,7 @@
 
     <section class="filters" aria-label="节目筛选">
       <div class="filter-top">
-        <label class="ave-toggle"><input id="aveOnly" type="checkbox" checked>只看 Ave Mujica</label>
+        <div class="program-scope"><label class="ave-toggle"><input id="aveOnly" type="checkbox" checked>只看 Ave Mujica</label><span id="resultCount" role="status"></span></div>
         <label class="search"><span class="sr-only">搜索节目、期数或出演者</span><input id="search" type="search" placeholder="搜索节目 / 期数 / 出演者" autocomplete="off"></label>
       </div>
       <div class="filter-fields">
@@ -44,7 +45,7 @@
     </section>
     <div class="archive-layout">
       <section aria-label="节目列表">
-        <div class="list-meta"><p id="resultCount" role="status" aria-live="polite"></p><button id="programStatsTrigger" class="program-stats-trigger" type="button">Program Statistics</button></div>
+        <div class="list-meta"><a id="programStatsTrigger" class="program-stats-trigger" href="?view=programStats">Program Statistics</a></div>
         <div id="programList" class="program-grid"></div>
         <button id="loadMore" class="load-more" type="button" hidden>加载更多</button>
       </section>
@@ -52,27 +53,29 @@
     <footer>时间按所标注时区显示 · 未确认的开播时刻留空</footer>
     <noscript>请启用 JavaScript 查看节目档案与筛选。</noscript>
   </main>
-  <dialog id="programStats" class="program-stats" aria-labelledby="programStatsTitle">
-    <div class="stats-shell">
-      <header class="program-stats-header"><div><p class="file-id">FILE // PROGRAM_STATISTICS</p><h2 id="programStatsTitle">Program Statistics</h2><p class="subtitle">CAST, BROADCASTS &amp; CONNECTIONS</p></div><button id="programStatsClose" type="button" aria-label="关闭统计">×</button></header>
-      <div class="stats-controls"><p id="statsScopeNote" role="status"></p></div>
-      <nav class="stats-tabs" aria-label="分析视图"><button type="button" data-stats-view="counts" aria-pressed="true">出演次数</button><button type="button" data-stats-view="trend" aria-pressed="false">出演趋势</button><button type="button" data-stats-view="together" aria-pressed="false">共同出演</button><button type="button" data-stats-view="profile" aria-pressed="false">个人档案</button></nav>
-      <section id="programStatsBody" class="program-stats-body" aria-label="统计内容"></section>
-      <section id="statsRecords" class="stats-records" aria-label="对应节目" hidden></section>
-      <p class="stats-footnote">仅统计已收录节目，未来预告暂不计入。每人／每乐队在同一期只计一次，姓名别名已归一。点击图表数字或条目查看期目。</p>
-    </div>
-  </dialog>
+  <main id="programStats" class="ps" hidden>
+    <header class="ps-head">
+      <button type="button" id="statsShare">复制统计链接</button>
+    </header>
+    <h1>Program Statistics <small>节目统计</small></h1>
+    <nav id="statsTabs" aria-label="统计栏目"></nav>
+    <section id="statsFilters" aria-label="统计范围"></section>
+    <div id="statsScopeNote" role="status"></div>
+    <div id="programStatsBody"></div>
+    <dialog id="statsRecords" aria-labelledby="recordTitle"></dialog>
+  </main>
 
 <div class="wi-end"><button data-section="home">唯鸡百科</button><button data-up>返回顶部 ↑</button></div>
-  <script src="../js/featured.js?v=202612281648"></script>
-  <script src="../js/curation.js?v=202612281648"></script>
-  <script src="../js/site.js?v=202612281648"></script>
-  <script src="../js/page-top.js?v=202612281648"></script>
-  <script src="../programs/data.js?v=202612281648"></script>
-  <script src="../programs/page.js?v=202612281648"></script>
-  <script src="../programs/statistics.js?v=202612281648"></script>
-  <script src="../js/image-zoom.js?v=202612281648"></script>
-  <script src="../js/section.js?v=202612281648"></script>
-  <script async src="../js/cloudflare-analytics.js?v=202612281648"></script>
+  <script src="../js/featured.js?v=202612291638"></script>
+  <script src="../js/curation.js?v=202612291638"></script>
+  <script src="../js/site.js?v=202612291638"></script>
+  <script src="../js/page-top.js?v=202612291638"></script>
+  <script src="../programs/data.js?v=202612291638"></script>
+  <script src="../programs/page.js?v=202612291638"></script>
+  <script src="../js/program-analysis.js?v=202612291638"></script>
+  <script src="../programs/statistics.js?v=202612291638"></script>
+  <script src="../js/image-zoom.js?v=202612291638"></script>
+  <script src="../js/section.js?v=202612291638"></script>
+  <script async src="../js/cloudflare-analytics.js?v=202612291638"></script>
 </body>
 </html>

@@ -4,6 +4,8 @@ window.WI_FEATURE = {
   song: 'iMBAe0PzTYV',
   release: 'aZ6RTwAfLRz',
   title: 'Vertigo',
+  debut: '2026.12.18',
+  issue: '2027.01.27',
   label: '4th Single',
   cover: 'assets/site/vertigo.webp',
   usage: ['TV 动画','《BanG Dream! MyGO!!!!! // Ave Mujica》','片头曲'],

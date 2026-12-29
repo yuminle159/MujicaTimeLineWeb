@@ -2,6 +2,8 @@
   'use strict';
   const data = Array.isArray(window.programsData) ? window.programsData : [];
   const $ = id => document.getElementById(id);
+  window.ProgramArchive = { isUpcoming };
+  if (window.bookKey === 'programStats') return;
   const fields = ['aveOnly', 'search', 'series', 'year', 'sort'];
   const selectedPerformers = new Set();
   let limit = 20;
@@ -33,9 +35,9 @@
     if ($('year').value && !item.date.startsWith($('year').value)) return false;
     const query = $('search').value.trim().toLocaleLowerCase();
     const haystack = [item.program, item.episode, item.title, item.date, ...item.performers.flatMap(person => [person.name, ...person.aliases, ...person.bands])].join(' ').toLocaleLowerCase();
-    return !query || haystack.includes(query);
+    return !query || item.program_id.toLocaleLowerCase() === query || haystack.includes(query);
   }
-  window.ProgramArchive = { current: () => data.filter(baseMatches) };
+  window.ProgramArchive.current = () => data.filter(baseMatches);
   function isUpcoming(item, now = Date.now()) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date)) return false;
     if (/^\d{2}:\d{2}$/.test(item.time) && /^[+-]\d{2}:\d{2}$/.test(item.timezone)) {
@@ -77,7 +79,7 @@
       if (!a.date || !b.date) return Number(!a.date) - Number(!b.date);
       return $('sort').value === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
     });
-    $('resultCount').textContent = `找到 ${filtered.length} 期 · 全部收录 ${data.length} 期`;
+    $('resultCount').textContent = `${filtered.length} / ${data.length} 期`;
     $('programList').innerHTML = filtered.slice(0, limit).map(card).join('') || '<div class="empty">没有符合条件的节目。<br>可以取消「只看 Ave Mujica」或调整筛选。</div>';
     $('loadMore').hidden = filtered.length <= limit;
     $('loadMore').textContent = `加载更多（还有 ${Math.max(0, filtered.length - limit)} 期）`;

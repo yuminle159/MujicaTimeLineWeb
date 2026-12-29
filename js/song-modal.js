@@ -134,7 +134,7 @@
     if (turn) return turnPage(Number(turn.dataset.turn));
     const metaToggle = event.target.closest("[data-song-meta-toggle]");
     if (metaToggle) {
-      const meta = overlay.querySelector(".shared-song-meta");
+      const meta = overlay.querySelector("#sharedSongMeta");
       if (!meta) return;
       const expanded = meta.classList.toggle("is-expanded");
       metaToggle.setAttribute("aria-expanded", String(expanded));
@@ -195,12 +195,15 @@
     left.innerHTML = '<div class="shared-song-sleeve"><div class="shared-song-face">' + artwork + '</div></div>' +
       '<div class="shared-song-title" id="sharedSongModalTitle" lang="' + (song.name_jp ? 'ja' : 'zh-CN') + '">' + escapeHTML(song.name_jp || song.name) + '</div>' + cnTitle +
       (song.type ? '<span class="shared-song-type">' + escapeHTML(song.type) + '</span>' : "") +
-      '<button class="shared-song-meta-toggle" type="button" data-song-meta-toggle aria-expanded="false" aria-controls="sharedSongMeta">展开详细信息</button>' +
-      '<div class="shared-song-meta" id="sharedSongMeta">' +
-      (song.release_date ? '<div><span class="shared-song-meta-label">首发日期</span><span>' + escapeHTML(song.release_date) + '</span></div>' : "") +
-      (song.album ? '<div><span class="shared-song-meta-label">首发形式</span><span>' + escapeHTML(song.album) + '</span></div>' : "") +
+      '<div class="shared-song-meta song-facts">' +
       credits +
       (song.arranger ? '<div><span class="shared-song-meta-label">编曲</span><span lang="ja">' + escapeHTML(song.arranger) + '</span></div>' : "") +
+      (song.release_date ? '<div><span class="shared-song-meta-label">首发日期</span><span>' + escapeHTML(song.release_date) + '</span></div>' : "") +
+      (song.hash_id === global.WI_FEATURE.song ? '<div><span class="shared-song-meta-label">唱片发行</span><a href="../discography/index.html#discography=' + global.WI_FEATURE.release + '">' + global.WI_FEATURE.issue + ' · ' + global.WI_FEATURE.label + ' ↗</a></div>' : "") +
+      '</div>' +
+      '<button class="shared-song-meta-toggle" type="button" data-song-meta-toggle aria-expanded="false" aria-controls="sharedSongMeta">展开详细信息</button>' +
+      '<div class="shared-song-meta" id="sharedSongMeta">' +
+      (song.album ? '<div><span class="shared-song-meta-label">首发形式</span><span>' + escapeHTML(song.album) + '</span></div>' : "") +
       (song.first_stage ? '<div><span class="shared-song-meta-label">首次登台</span><span>' + escapeHTML(song.first_stage) + '</span></div>' : "") +
       (song.mv_url ? '<div><span class="shared-song-meta-label">MV链接</span><a href="' + escapeHTML(song.mv_url) + '" target="_blank" rel="noopener">观看 MV <span data-native-emoji aria-hidden="true">&#8599;</span></a></div>' : "") +
       appearances + '</div>';
@@ -485,7 +488,7 @@
     const expanded = !!overlay.querySelector(".shared-song-meta.is-expanded");
     renderLeft(currentSong);
     if (expanded) {
-      const meta = overlay.querySelector(".shared-song-meta");
+      const meta = overlay.querySelector("#sharedSongMeta");
       const toggle = overlay.querySelector("[data-song-meta-toggle]");
       meta.classList.add("is-expanded");
       toggle.setAttribute("aria-expanded", "true");

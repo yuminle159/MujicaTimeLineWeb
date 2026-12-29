@@ -540,7 +540,7 @@ var interviewData = [
     date: "2025-01-09 00:00:00",
     interviewee: "高尾奏音 x 渡濑结月",
     title: "Animage 2025年2月号「两人的归属之处」高尾奏音 × 渡濑结月访谈",
-    if_translated: "no",
+    if_translated: "yes",
     hash_id: "IkCzVTtVY2g",
     sections: [{"id": "section-01", "title": "请见证到最后"}, {"id": "section-02", "title": "两人的归属之处"}],
     related: [{"id": "9TlREJoMwD0", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：渡濑结月、高尾奏音"}, {"id": "RVUjb3gBhhx", "reason": "共同受访者：渡濑结月、高尾奏音"}],

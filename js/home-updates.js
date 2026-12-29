@@ -104,7 +104,7 @@
       const body = makeElement("span", "something-new-drawer-card-body");
       body.appendChild(makeElement("span", "something-new-drawer-date", formatDate(item.update_date)));
       body.appendChild(makeElement("strong", "something-new-drawer-title", item.title));
-      body.appendChild(makeElement("span", "something-new-drawer-subtitle", item.subtitle));
+      body.appendChild(makeElement("span", "something-new-drawer-subtitle", item.update_note || item.subtitle));
       const open = makeElement("span", "something-new-drawer-open", "OPEN FILE  ");
       const arrow = makeElement("span", "", "↗");
       arrow.setAttribute("data-native-emoji", "");

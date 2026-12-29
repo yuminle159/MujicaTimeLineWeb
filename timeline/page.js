@@ -407,7 +407,7 @@
   let currentDetailIndex = -1;
   let detailOpener = null;
   let detailScroll = 0;
-  const detailHistoryKey = `timeline-${Date.now()}`;
+  const detailBack = () => document.querySelector(".detail-bar .detail-back") || tlModalClose;
 
   function highlightDetailSearch() {
     if (!timelineSearchQuery) return;
@@ -538,7 +538,7 @@
     const target = position + Number(button.dataset.step);
     if (position < 0 || target < 0 || target >= sequence.length) return;
     openTimelineModal(sequence[target]);
-    if (button.disabled) tlModalClose.focus({ preventScroll: true });
+    if (button.disabled) detailBack().focus({ preventScroll: true });
   });
 
   function openTimelineModal(index, fromHistory = false) {
@@ -553,9 +553,9 @@
     const eventStart = parseDate(ev.date);
     PageTop.hide();
     if (!fromHistory) {
-      const state = {...history.state};
-      if (!wasOpen) state.timelineDetail = detailHistoryKey;
-      window.history[wasOpen ? 'replaceState' : 'pushState'](state, '', '#timeline=' + encodeURIComponent(ev.hash_id));
+      const hash = '#timeline=' + encodeURIComponent(ev.hash_id);
+      if (wasOpen || !window.pushDetail?.(hash)) history.replaceState(history.state, '', hash);
+      window.bookRecord?.(hash);
     }
     document.body.style.overflow = "hidden";
     document.querySelector('.timeline-page').inert = true;
@@ -645,7 +645,7 @@
     const hasDetails = !!(ev.description || linkItems.length || interactionItems.length);
     const detailPanel = tlModalOverlay.querySelector('.tl-modal-container');
     detailPanel.setAttribute('role', 'dialog');
-    detailPanel.setAttribute('aria-modal', 'true');
+    detailPanel.setAttribute('aria-modal', 'false');
     detailPanel.setAttribute('aria-labelledby', 'tlDetailTitle');
     tlModalClose.setAttribute('aria-label', '关闭事件详情');
     tlModalOverlay.querySelector('.tl-modal-container').classList.toggle('has-media', hasMedia);
@@ -755,22 +755,22 @@
     }
 
     tlModalOverlay.classList.add("open");
-    if (!wasOpen) tlModalClose.focus({preventScroll:true});
-    if (!wasOpen) setTimeout(() => {
-      if (tlModalOverlay.classList.contains('open') && document.activeElement === document.body) tlModalClose.focus({preventScroll:true});
-    }, 50);
+    if (!wasOpen) {
+      window.detailNavigation?.('timeline', false, closeTimelineModal);
+      detailBack().focus({preventScroll:true});
+    }
     highlightDetailSearch();
   }
 
   function closeTimelineModal(fromHistory = false) {
-    if (!fromHistory && window.history.state?.timelineDetail === detailHistoryKey) { window.history.back(); return; }
-    if (!fromHistory && window.returnToSchedule?.("timeline")) return;
+    if (!fromHistory && window.returnToOrigin?.()) return;
     tlModalOverlay.classList.remove("open");
+    window.detailNavigation?.();
     if (document.getElementById('tlLightbox').classList.contains('active')) closeTlLightbox();
     document.body.style.overflow = "";
     document.querySelector('.timeline-page').inert = false;
     if (!fromHistory && window.location.hash.startsWith("#timeline=")) {
-      const state = {...history.state}; delete state.timelineDetail;
+      const state = {...history.state, origin:null};
       window.history.replaceState(state, "", window.location.pathname + window.location.search);
     }
     // 停止所有视频
@@ -784,14 +784,10 @@
     if (e.target === tlModalOverlay) closeTimelineModal();
   });
   document.addEventListener("keydown", function(e) {
+    if (e.defaultPrevented || document.querySelector('#pop[open]')) return;
     if (e.key === 'Tab' && tlModalOverlay.classList.contains('open')) {
-      const lightbox = document.getElementById('tlLightbox');
-      const scope = lightbox.classList.contains('active') ? lightbox : tlModalOverlay;
-      const controls = [...scope.querySelectorAll('button:not(:disabled),a[href],input,textarea,select,[tabindex="0"]')].filter(el => el.getClientRects().length);
-      const first = controls[0], last = controls[controls.length - 1];
-      if (first && (!scope.contains(document.activeElement) || (e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last))) {
-        e.preventDefault(); (e.shiftKey ? last : first).focus();
-      }
+      const lightbox = document.querySelector('#tlLightbox.active');
+      window.cycleDetailFocus?.(e, lightbox || tlModalOverlay, !lightbox);
     }
     if (e.key === "Escape" && tlModalOverlay.classList.contains("open")) {
       if (document.getElementById("tlLightbox").classList.contains("active")) {
@@ -845,7 +841,9 @@
   let tlLightboxIndex = 0;
   const tlLightboxImages = document.getElementById("tlLightboxImages");
 
+  let zoomOpener;
   window.openTlLightbox = function(src, group, index) {
+    zoomOpener = document.activeElement;
     PageTop.hide();
     tlLightboxGroup = (group && group.length > 0) ? group : null;
     tlLightboxIndex = (index !== undefined) ? index : 0;
@@ -878,6 +876,7 @@
       arrows.forEach(a => a.style.display = "none");
     }
     lb.classList.add("active");
+    lb.querySelector(".tl-lightbox-close").focus({preventScroll:true});
   };
 
   window.moveTlLightbox = function(dir) {
@@ -892,6 +891,7 @@
 
   window.closeTlLightbox = function() {
     document.getElementById("tlLightbox").classList.remove("active");
+    if (zoomOpener?.isConnected) zoomOpener.focus({preventScroll:true});
     tlLightboxGroup = null;
     tlLightboxIndex = 0;
     // 延迟清理图片，避免关闭时闪烁

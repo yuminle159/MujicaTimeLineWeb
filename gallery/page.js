@@ -311,6 +311,8 @@
       if (!lightbox.classList.contains('active')) {
         returnFocus = document.activeElement;
         previousOverflow = document.body.style.overflow;
+        window.pushDetail?.('#gallery=' + encodeURIComponent(item.hash_id));
+        window.detailNavigation?.('gallery', false, closeLightbox);
       }
       lightboxItems = filteredGalleryImages();
       lightboxIndex = lightboxItems.indexOf(item);
@@ -324,13 +326,14 @@
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       showLightboxItem();
-      lightboxClose.focus({ preventScroll: true });
+      (document.querySelector('.detail-bar .detail-back') || lightboxClose).focus({ preventScroll: true });
     }
 
     function showLightboxItem() {
       const item = lightboxItems[lightboxIndex];
       if (!item) return;
-      window.history.replaceState(null, '', '#gallery=' + encodeURIComponent(item.hash_id));
+      window.history.replaceState(history.state, '', '#gallery=' + encodeURIComponent(item.hash_id));
+      window.bookRecord?.(location.hash);
       activeItem = item;
       loadLightboxImage(item);
     }
@@ -343,6 +346,7 @@
 
     function closeLightbox() {
       if (!lightbox.classList.contains('active')) return;
+      if (location.hash.startsWith('#gallery=') && window.returnToOrigin?.()) return;
       imageRequest += 1;
       activeItem = null;
       lightboxItems = [];
@@ -351,10 +355,11 @@
       lightboxImg.removeAttribute('src');
       lightboxLoader.hidden = true;
       lightbox.classList.remove('active');
+      window.detailNavigation?.();
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = previousOverflow;
       if (window.location.hash.startsWith('#gallery=')) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        window.history.replaceState({...history.state,origin:null}, '', window.location.pathname + window.location.search);
       }
       if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
     }
@@ -386,15 +391,13 @@
     }, { passive: true });
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('active')) return;
+      if (e.defaultPrevented || document.querySelector('#pop[open]')) return;
       if (['Escape', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
         e.preventDefault();
         if (e.key === 'Escape') closeLightbox();
         else moveLightbox(e.key === 'ArrowLeft' ? -1 : 1);
       } else if (e.key === 'Tab') {
-        const controls = [...lightbox.querySelectorAll('button')].filter(button => button.getClientRects().length);
-        const next = controls[(controls.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1) + controls.length) % controls.length];
-        e.preventDefault();
-        next.focus();
+        window.cycleDetailFocus?.(e, lightbox);
       }
     });
 

@@ -14,15 +14,27 @@
  if(bookKey==='venues'||bookKey==='liveStats'){
    window.openStats();if(bookKey==='venues')click('[data-view="venues"]')
  }
- if(bookKey==='programStats')click('#programStatsTrigger,#statisticsTrigger,#statsTrigger,[aria-controls="programStats"],.statistics-trigger,.stats-trigger')
+ if(bookKey==='programStats'){
+   window.detailNavigation('programStats',false,()=>window.returnToOrigin()).id='statsBack'
+   return
+ }
  if(bookKey==='inttime')click('#interviewTimelineTrigger')
  if(bookKey==='atlas')click('#lyricsAtlasTrigger')
  if(bookKey==='duopic')get('#gallerySearchInput').dispatchEvent(new Event('input',{bubbles:true}))
  if(bookPage==='programs'&&initialHash){
-   const id=initialHash.slice(8), item=programsData.find(it=>it.program_id===id)
+   let id=''
+   if(initialHash.startsWith('program=')){
+    try{id=decodeURIComponent(initialHash.slice(8))}catch{}
+   }
+   const item=programsData.find(it=>it.program_id===id)
    if(item){
+    window.detailNavigation('program',false,()=>{
+     if(!window.returnToOrigin())location.replace('./index.html')
+    })
     if(get('#aveOnly').checked)click('#aveOnly')
     const q=get('#search');q.value=item.title||item.date||item.episode;change(q,'input')
+    // Several broadcasts may have the same title. Resolve the exact episode.
+    if(!document.getElementById(id)){q.value=id;change(q,'input')}
     setTimeout(()=>document.getElementById(id)?.scrollIntoView({block:'center'}),100)
    }
  }
