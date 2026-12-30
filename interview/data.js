@@ -579,7 +579,7 @@ var interviewData = [
     date: "2025-01-09 00:00:00",
     interviewee: "渡濑结月",
     title: "Animedia 2025年2月号「也让我看看你苦涩的那一面！」渡濑结月访谈",
-    if_translated: "no",
+    if_translated: "yes",
     hash_id: "7cN07OMmRb5",
     sections: [{"id": "section-01", "title": "不太甜也很迷人♥ 也让我看看你苦涩的那一面！"}, {"id": "section-02", "title": "情人节赠礼专访"}],
     related: [{"id": "IkCzVTtVY2g", "reason": "共同受访者：渡濑结月"}, {"id": "h1qjsxottE7", "reason": "共同受访者：渡濑结月"}, {"id": "GD4zoTUXJoV", "reason": "共同受访者：渡濑结月"}],

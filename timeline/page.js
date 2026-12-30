@@ -541,6 +541,40 @@
     if (button.disabled) detailBack().focus({ preventScroll: true });
   });
 
+  const archiveTypes = {song:'曲目', live:'演出', discography:'唱片', program:'节目', interview:'访谈'};
+  function renderArchives(items = []) {
+    if (!items.length) return '';
+    const section = document.createElement('section');
+    section.className = 'tl-archives';
+    section.innerHTML = '<h3>相关档案</h3>';
+    for (const item of items) {
+      const link = document.createElement('a');
+      link.className = 'tl-archive';
+      link.href = '../' + item.href;
+      const thumb = document.createElement('span');
+      thumb.className = 'tl-archive-thumb';
+      thumb.innerHTML = window.getSymbol('book', 21);
+      if (item.image) {
+        const img = new Image();
+        img.alt = '';
+        img.loading = 'lazy';
+        img.onerror = () => img.remove();
+        img.src = /^https?:\/\//i.test(item.image) ? item.image : '../' + item.image;
+        thumb.append(img);
+      }
+      const text = document.createElement('span');
+      const meta = document.createElement('small');
+      meta.textContent = archiveTypes[item.type] + (item.type === 'interview' ? (item.translated ? ' · 已翻译' : ' · 原文') : '');
+      const title = document.createElement('strong');
+      title.textContent = item.title;
+      text.append(meta, title);
+      link.append(thumb, text);
+      link.insertAdjacentHTML('beforeend', window.getSymbol('right', 16));
+      section.append(link);
+    }
+    return section.outerHTML;
+  }
+
   function openTimelineModal(index, fromHistory = false) {
     const ev = timelineData[index];
     if (!ev) return;
@@ -619,7 +653,7 @@
       }
     }
 
-    let linksHTML = "";
+    let linksHTML = renderArchives(ev.related);
     const escapeDetail = value => String(value || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     // 资源列表与媒体分区，长标题可以完整阅读。
     if (linkItems.length > 0) {
@@ -642,7 +676,7 @@
     }
 
     const hasMedia = imageItems.length + videoItems.length > 0;
-    const hasDetails = !!(ev.description || linkItems.length || interactionItems.length);
+    const hasDetails = !!(ev.description || linksHTML || interactionItems.length);
     const detailPanel = tlModalOverlay.querySelector('.tl-modal-container');
     detailPanel.setAttribute('role', 'dialog');
     detailPanel.setAttribute('aria-modal', 'false');
@@ -761,6 +795,17 @@
     }
     highlightDetailSearch();
   }
+
+  // Keep the reading position in this history entry, never in the shared URL.
+  tlModalBody.addEventListener('click', event => {
+    const link = event.target.closest('.tl-archive');
+    if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const archivePosition = {
+      hash: location.hash, href: link.href, scroll: tlModalBody.scrollTop,
+      image: Number(tlModalBody.querySelector('.tl-img-track img.active')?.dataset.index || 0)
+    };
+    history.replaceState({...history.state, archivePosition}, '');
+  });
 
   function closeTimelineModal(fromHistory = false) {
     if (!fromHistory && window.returnToOrigin?.()) return;
@@ -1417,5 +1462,19 @@
   window.addEventListener("hashchange", openTimelineFromHash);
   window.addEventListener("popstate", openTimelineFromHash);
   openTimelineFromHash();
+  const saved = history.state?.archivePosition;
+  if (saved && saved.hash === location.hash) {
+    const link = [...tlModalBody.querySelectorAll('.tl-archive')].find(a => a.href === saved.href);
+    if (link) {
+      if (saved.image) window.moveTlImg(saved.image);
+      const restore = () => {
+        if (!link.isConnected || saved.hash !== location.hash) return;
+        tlModalBody.scrollTop = saved.scroll;
+        link.focus({preventScroll:true});
+      };
+      document.fonts.ready.then(restore);
+      window.addEventListener('load', restore, {once:true});
+    }
+  }
 
 })();

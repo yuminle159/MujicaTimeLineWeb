@@ -20,6 +20,7 @@ def check_timeline(sheet, root):
     events, groups, media_seen, descriptions = {}, {}, {}, set()
     names = r'(?:佐佐木李子|高尾奏音)'
     speaker = re.compile(r'^(?:(?:回复|点赞)[|｜])?(?:\d{4}[./]\d{1,2}[./]\d{1,2}的)?(?:佐佐木李子|高尾奏音|李子→奏音|奏音→李子)[：:]')
+    internal = []
     for number, values in enumerate(rows, 2):
         row = dict(zip(headers, values))
         if not any(text(v) for v in values):
@@ -58,14 +59,21 @@ def check_timeline(sheet, root):
                     previous_speech = True
         kind, src = text(row.get('media_type')).lower(), text(row.get('media_src'))
         target = text(row.get('media_url')) if kind == 'link' else src
-        if kind and kind not in ('image', 'video', 'link'):
+        if kind == 'internal':
+            ref = text(row.get('media_title'))
+            if not src or not ref or text(row.get('media_url')):
+                add('ERROR', number, '站内关联须填写 media_src 类型和 media_title 引用，media_url 留空')
+            else:
+                internal.append((number, src, ref))
+            target = (src, ref)
+        elif kind and kind not in ('image', 'video', 'link'):
             add('ERROR', number, f'未知 media_type：{kind}')
         elif kind and not target:
             add('WARN' if kind == 'link' else 'ERROR', number, f'{kind} 缺少媒体地址')
         if kind and target:
             media_key = (group or identity, kind, target)
             if media_key in media_seen:
-                add('WARN', number, f'媒体与第 {media_seen[media_key]} 行重复：{target}')
+                add('ERROR' if kind == 'internal' else 'WARN', number, f'媒体与第 {media_seen[media_key]} 行重复：{target}')
             media_seen.setdefault(media_key, number)
         if kind == 'image' and src:
             if re.search(r'-(?:ins|推特回复)', src, re.I):
@@ -77,4 +85,11 @@ def check_timeline(sheet, root):
                 candidates = [Path(root)/cleaned, Path(root)/'images'/cleaned]
                 if not any(p.is_file() for p in candidates):
                     add('ERROR', number, f'图片不存在：{src}')
+    if internal:
+        from timeline_links import ArchiveLinks
+        links = ArchiveLinks(sheet.parent, {kind for _, kind, _ in internal})
+        for number, kind, ref in internal:
+            error = links.error(kind, ref)
+            if error:
+                add('ERROR', number, error)
     return issues

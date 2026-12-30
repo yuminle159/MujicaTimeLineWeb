@@ -35,7 +35,7 @@ class LatestBatchTests(unittest.TestCase):
     def shown(self):
         return gen.resolve_something_new(self.wb, gen.read_sheet(self.wb, "something_new"))
 
-    def test_only_new_batch_visible_even_on_same_day_and_retry(self):
+    def test_same_day_updates_accumulate_and_retry_reuses_rows(self):
         entries = [("timeline", "观剧", "新增互动"), ("program", "radio-2", "新增回放")]
         replace_batch(self.wb, entries, self.day)
         actual = self.shown()
@@ -47,8 +47,10 @@ class LatestBatchTests(unittest.TestCase):
         replace_batch(self.wb, entries, self.day)
         self.assertEqual(self.ws.max_row, 4)
         replace_batch(self.wb, [("gallery", "images/c.webp", "新增返图")], self.day)
-        self.assertEqual([r[3] for r in list(self.ws.values)[1:]], [0, 0, 0, 1])
-        self.assertEqual(self.shown()[0]["href"], "gallery/index.html#gallery=" + gen.hash_id("images/c.webp"))
+        self.assertEqual([r[3] for r in list(self.ws.values)[1:]], [0, 1, 1, 1])
+        self.assertEqual(self.shown()[-1]["href"], "gallery/index.html#gallery=" + gen.hash_id("images/c.webp"))
+        replace_batch(self.wb, entries, date(2026, 12, 30))
+        self.assertEqual([r[3] for r in list(self.ws.values)[1:]], [0, 0, 0, 0, 1, 1])
         self.assertEqual(self.ws["E2"].value, "旧说明")
 
     def test_no_news_or_invalid_batch_preserves_old_selection(self):

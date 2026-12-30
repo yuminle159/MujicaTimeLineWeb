@@ -54,13 +54,32 @@
     const safe = safeUrl(url);
     return safe ? `<a href="${escape(safe)}" target="_blank" rel="noopener noreferrer">${escape(title)}</a>` : '';
   }
+  function coverLabels({program, program_type, title, episode, date}) {
+    const series = program.replace(/^~BanG Dream! Our Notes~\s*/, '')
+      .replace(/^バンドリ！アワーノーツオンエアー！?$/, 'アワーノーツオンエアー');
+    const number = episode || title.match(/第\s*\d+\s*回|[#＃]\d+/)?.[0]
+      || (title === '初回放送' ? '第1回' : '');
+    if (program_type !== 'special') return [series, number];
+    if (number) return ['特番', number];
+
+    // 発表会 For 2025 等节目的主题年份可能与播出年份不同。
+    const year = title.match(/20\d{2}/)?.[0] || date.slice(0, 4);
+    if (title.includes('発表会')) return ['特番', year];
+    if (program === 'BanG Dream! Our Notes') {
+      const occasion = title.replace(/^「?(?:バンドリ！)?アワーノーツ」?\s*/, '').replace(/特番$/, '');
+      return ['特番', occasion || year];
+    }
+    const occasion = title.match(/新春|お正月|[\d.]+周年|最終回記念|リリース直前/)?.[0];
+    return ['特番', occasion || year];
+  }
   function card(item) {
     const upcoming = isUpcoming(item);
     const title = item.title || `${item.program} ${item.episode}`;
     const safeCover = /^\.\.\/images\/[a-zA-Z0-9_./\-\u0080-\uffff]+$/.test(item.cover) ? item.cover : safeUrl(item.cover);
     const image = safeCover ? `<img src="${escape(safeCover)}" alt="${escape(title)} 封面" loading="lazy" width="640" height="360">` : '<div class="cover-fallback">Programs<small>BROADCAST ARCHIVE</small></div>';
     const video = safeUrl(item.video_url);
-    const coverContent = image + `<span class="episode-label">${escape(item.episode || 'SPECIAL')}</span>` + (upcoming ? '<span class="broadcast-badge"><span aria-hidden="true">◷</span> 待播</span>' : '');
+    const [series, detail] = coverLabels(item);
+    const coverContent = image + `<span class="cover-meta" lang="ja"><span>${escape(series)}</span><span>${escape(detail)}</span></span>` + (upcoming ? '<span class="broadcast-badge"><span aria-hidden="true">◷</span> 待播</span>' : '');
     const cover = video ? `<a class="cover-link" href="${escape(video)}" target="_blank" rel="noopener noreferrer" aria-label="${upcoming ? '预约直播' : '观看'} ${escape(title)}">${coverContent}</a>` : `<div class="cover-link">${coverContent}</div>`;
     const tags = item.performers.map(person => `<button type="button" class="cast-tag" data-person="${escape(person.name)}" style="--band-color:${color(person)}" aria-pressed="${selectedPerformers.has(person.name)}" aria-label="筛选 ${escape(person.name)} 出演的节目"><span>${escape(person.name)}</span><small>${escape(band(person))}</small></button>`).join('');
     const clips = item.clips.map((value, index) => {

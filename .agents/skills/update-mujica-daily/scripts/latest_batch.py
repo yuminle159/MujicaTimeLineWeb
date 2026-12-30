@@ -1,4 +1,4 @@
-"""Select a validated batch in memory. The daily workflow owns backup and save."""
+"""Merge validated changes into the update day in memory. The daily workflow owns backup and save."""
 from datetime import date, datetime
 from pathlib import Path
 import sys
@@ -8,7 +8,7 @@ from generate_all import resolve_something_new, something_new_date_key
 
 
 def replace_batch(wb, entries, day=None):
-    """Pass (content_type, content_ref, update_note) tuples in display order."""
+    """Pass only changed (content_type, content_ref, update_note) tuples. Keep all same-day rows visible."""
     entries = list(entries)
     if not entries:
         return []
@@ -40,9 +40,10 @@ def replace_batch(wb, entries, day=None):
         kind, ref, stamp = (cell(n, key).value for key in fields[:3])
         if not (kind or ref):
             continue
-        if something_new_date_key(str(stamp)) == (day.year, day.month, day.day):
-            existing[(kind, ref)] = n
-        cell(n, "show").value = 0
+        today = something_new_date_key(str(stamp).strip()) == (day.year, day.month, day.day)
+        if today:
+            existing[(str(kind).strip().lower(), str(ref).strip())] = n
+        cell(n, "show").value = int(today)
     for row in rows:
         n = existing.get((row["content_type"], row["content_ref"]), ws.max_row + 1)
         for key in ("content_type", "content_ref", "update_note"):

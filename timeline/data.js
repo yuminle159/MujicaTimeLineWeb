@@ -9,6 +9,7 @@ var timelineData = [
     category: "organization",
     description: "「黑色生日」",
     tag: "single",
+    related: [{"type":"song","title":"黒のバースデイ","href":"songs/index.html#song=ggXANsHGOwf","image":"images/黑色生日.webp"}],
     media: [
       { type: "image", src: "../images/黑色生日.webp", caption: "黑色生日Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV16v4y1H7ZR", title: "黑色生日MV" }
@@ -21,6 +22,7 @@ var timelineData = [
     category: "organization",
     description: "「双月~Deep Into The Forest~」",
     tag: "single",
+    related: [{"type":"song","title":"ふたつの月 ~Deep Into The Forest~","href":"songs/index.html#song=PKANtSHaDMP","image":"images/双月.webp"}],
     media: [
       { type: "image", src: "../images/双月.webp", caption: "双月Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1vs4y127DJ", title: "双月MV" }
@@ -33,6 +35,7 @@ var timelineData = [
     category: "organization",
     description: "「Choir 'S' Choir」",
     tag: "single",
+    related: [{"type":"song","title":"Choir 'S' Choir","href":"songs/index.html#song=x5Da9rGYqFn","image":"images/CSC.webp"}],
     media: [
       { type: "image", src: "../images/CSC.webp", caption: "CSC Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1Xg4y1j7Lt", title: "CSC MV" }
@@ -45,6 +48,7 @@ var timelineData = [
     category: "organization",
     description: "「神明，愚蠢」",
     tag: "single",
+    related: [{"type":"song","title":"神さま、バカ","href":"songs/index.html#song=MlfAbekCuzk","image":"images/神蠢.webp"}],
     media: [
       { type: "image", src: "../images/神蠢.webp", caption: "神明，笨蛋Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1Ss4y137ML", title: "神明，笨蛋MV" }
@@ -57,6 +61,7 @@ var timelineData = [
     category: "organization",
     description: "「Mas?uerade Rhapsody Re?uest」",
     tag: "single",
+    related: [{"type":"song","title":"Mas?uerade Rhapsody Re?uest","href":"songs/index.html#song=ygD7oXIOiiI","image":"images/MRR.webp"}],
     media: [
       { type: "image", src: "../images/MRR.webp", caption: "MRR Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV13g4y1c743", title: "MRR MV" }
@@ -69,6 +74,7 @@ var timelineData = [
     category: "organization",
     description: "「初次登台」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 0th LIVE「Primo die in scaena」","href":"live/index.html#live=55U3JgpFudO","image":"images/0th kv假.webp"}],
     media: [
       { type: "image", src: "../images/logo/0th.webp", caption: "0th Live 主视图" },
       { type: "link", url: "https://www.bilibili.com/video/BV1QsnXzBEWb", title: "在线观看" }
@@ -95,6 +101,7 @@ var timelineData = [
     category: "organization",
     description: "「骰子已被掷下」",
     tag: "album",
+    related: [{"type":"discography","title":"Alea jacta est","href":"discography/index.html#discography=WwFS3dzXcn6","image":"images/骰子通常.webp"}],
     media: [
       { type: "image", src: "../images/骰子限定.webp", caption: "骰子专 Cover 限定" },
       { type: "image", src: "../images/骰子通常.webp", caption: "骰子专 Cover 通常" },
@@ -120,6 +127,7 @@ var timelineData = [
     category: "organization",
     description: "首次参与BanG Dream!企划内LIVE活动",
     tag: "bandori_fes",
+    related: [{"type":"live","title":"Roselia「Farbe」DAY2","href":"live/index.html#live=TggVuqCpHD7","image":"images/farbe kv假.webp"}],
     media: [
       { type: "image", src: "../images/farbe.webp", caption: "Roselia「Farbe」" },
       { type: "link", url: "https://www.bilibili.com/video/BV1meqBY9EjL", title: "在线观看" }
@@ -268,6 +276,7 @@ var timelineData = [
     category: "organization",
     description: "「美好的世界，但是并不存在」",
     tag: "single",
+    related: [{"type":"song","title":"素晴らしき世界 でも どこにもない場所","href":"songs/index.html#song=hDO89gBUDsA","image":"images/utopia.webp"}],
     media: [
       { type: "image", src: "../images/utopia.webp", caption: "Utopia Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1Xg4y1k7GH", title: "Utopia MV" }
@@ -310,6 +319,7 @@ var timelineData = [
     category: "organization",
     description: "「Angles」",
     tag: "single",
+    related: [{"type":"song","title":"Angles","href":"songs/index.html#song=o9sYlph4Hv5","image":"images/angles.webp"}],
     media: [
       { type: "image", src: "../images/angles.webp", caption: "Angles Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1Ai4y167MU", title: "Angles MV" }
@@ -336,6 +346,7 @@ var timelineData = [
     category: "organization",
     description: "「破坏一切」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 1st LIVE 「Perdere Omnia」","href":"live/index.html#live=bZbRdPnEto9","image":"images/1st live kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/1st live logo.webp", caption: "1st Live Logo" },
       { type: "image", src: "../images/1st live kv.webp", caption: "1st Live 主视图" },
@@ -349,6 +360,7 @@ var timelineData = [
     category: "personal",
     description: "邦TV首次登场\n高尾奏音：「BanG Dream TV LIVE」＃203\n我作为丰川祥子 / Oblivionis 的扮演者出演了这期节目⚙️🌙\n和李子亲与鼓子亲在一起度过的幸福空间🪄\n和大家聊了关于Live的各种感想…🎹\nAveMujica 今后也请大家多多关照🩵\n特意试着穿了带有 Oblivionis 风格的衣服呢🕊\n佐佐木李子：『BanG Dream TV LIVE 2024』\n非常感谢大家的收看！\n也非常感谢弄碳和鼓子亲〜✨\n实在太开心了，感觉完全没聊够！！我们甚至都已经计划好了最近还要再聚一下哦☺︎\n能收到大家的来信和留言真的好开心！\n敬请期待接下来的MyGO和AveMujica ！",
     tag: "business_mjc",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #203","href":"programs/index.html#program=bdtv-0203","image":"images/programs/bdtv-0203-5cFIZwtcvAM.webp"}],
     media: [
       { type: "image", src: "../images/20240201-1.webp" },
       { type: "image", src: "../images/20240201-2.webp" },
@@ -464,6 +476,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "fes",
+    related: [{"type":"live","title":"MEGA VEGAS 2024","href":"live/index.html#live=5kd22JxNEBm","image":"images/megavegas2024 kv.webp"}],
     media: [
       { type: "image", src: "../images/megavagas2024.webp", caption: "MEGA VEGAS 2024" }
     ]
@@ -475,6 +488,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音展示双月样式美甲\n高尾奏音：Doloris和Oblivionis的\n双月…🌙🌙\n\nMEGAVEGAS2024 还请各位多多关照…🎹⚙🩵",
     tag: "private",
+    related: [{"type":"live","title":"MEGA VEGAS 2024","href":"live/index.html#live=5kd22JxNEBm","image":"images/megavegas2024 kv.webp"}],
     media: [
       { type: "image", src: "../images/20240309-1.webp" },
       { type: "link", url: "https://x.com/Kanon_Takao/status/1766285230066036877", title: "高尾奏音 X链接" }
@@ -515,6 +529,7 @@ var timelineData = [
     category: "organization",
     description: "「元素：火」",
     tag: "single",
+    related: [{"type":"song","title":"Symbol I : 🜂","href":"songs/index.html#song=XRw6rSdEm73","image":"images/fire.webp"}],
     media: [
       { type: "image", src: "../images/fire.webp", caption: "Fire Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1GJ4m1E7F4", title: "Fire MV" }
@@ -527,6 +542,7 @@ var timelineData = [
     category: "organization",
     description: "与 进藤天音 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #212","href":"programs/index.html#program=bdtv-0212","image":"images/programs/bdtv-0212-TusyKqeKZiU.webp"}],
     media: [
       { type: "image", src: "../images/邦tv212-01.webp" },
       { type: "image", src: "../images/邦tv212-02.webp" },
@@ -542,6 +558,7 @@ var timelineData = [
     category: "organization",
     description: "「美好的世界，但是并不存在」",
     tag: "album",
+    related: [{"type":"discography","title":"素晴らしき世界 でも どこにもない場所","href":"discography/index.html#discography=XDHwzcoLuHw","image":"images/1st single通常.webp"}],
     media: [
       { type: "image", src: "../images/1st single限定.webp", caption: "1st Single Cover 限定" },
       { type: "image", src: "../images/1st single通常.webp", caption: "1st Single Cover 通常" },
@@ -567,6 +584,7 @@ var timelineData = [
     category: "organization",
     description: "与 羊宫妃那 & 青木阳菜 & 小日向美香 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #215","href":"programs/index.html#program=bdtv-0215","image":"images/programs/bdtv-0215-YlWNhPfXJt0.webp"}],
     media: [
       { type: "image", src: "../images/邦tv215-01.webp" },
       { type: "image", src: "../images/邦tv215-02.webp" },
@@ -587,6 +605,7 @@ var timelineData = [
     category: "organization",
     description: "「元素：气」",
     tag: "single",
+    related: [{"type":"song","title":"Symbol II : 🜁","href":"songs/index.html#song=Bre1fMP4Qzr","image":"images/air.webp"}],
     media: [
       { type: "image", src: "../images/air.webp", caption: "Air Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1A7421o7Di", title: "Air MV" }
@@ -599,6 +618,7 @@ var timelineData = [
     category: "organization",
     description: "「寻找着光」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 2nd LIVE「Quaerere Lumina」神奈川公演","href":"live/index.html#live=pwKWf8XfWUh","image":"images/2nd live kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/2nd live logo.webp", caption: "2nd Live Logo" },
       { type: "image", src: "../images/2nd live kv.webp", caption: "2nd Live 主视图" },
@@ -612,6 +632,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音：Ave Mujica新曲『Symbol III : ▽』\n正式发布啦🌊\n或许有的朋友之前就已经听过这首歌了也说不定…。\n这是一首仿佛歌声与钢琴在互相倾诉着彼此心意的曲子。\n我真的非常喜欢🌙🎹⚙\n佐佐木李子：Ave Mujica新曲 『Symbol III : ▽』\n细腻又宏大的钢琴声。。哪怕只是漏听一个音我都会无法歌唱。在这份紧张感之中，我如同潮起潮落的波浪一般，将心意倾注其中。\n从最开始到最后的每一声呼吸，我都赋予了它意义。",
     tag: "business_mjc",
+    related: [{"type":"song","title":"Symbol III : 🜄","href":"songs/index.html#song=VqWmmjSEUDE","image":"images/water.webp"}],
     media: [
       { type: "image", src: "../images/water.webp" },
       { type: "link", url: "https://x.com/Kanon_Takao/status/1801636846470054306", title: "高尾奏音 X链接" },
@@ -625,6 +646,7 @@ var timelineData = [
     category: "organization",
     description: "「元素：水」",
     tag: "single",
+    related: [{"type":"song","title":"Symbol III : 🜄","href":"songs/index.html#song=VqWmmjSEUDE","image":"images/water.webp"}],
     media: [
       { type: "image", src: "../images/water.webp", caption: "Water Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV17w4m1Y7kf", title: "Water MV" }
@@ -649,6 +671,7 @@ var timelineData = [
     category: "organization",
     description: "与 爱美 & 相羽爱奈 & 进藤天音 & 羊宫妃那 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"夏の大発表会2024","href":"programs/index.html#program=program-20240704-0169f741","image":"images/programs/program-20240704-0169f741-VsfpizW-s54.webp"}],
     media: [
       { type: "image", src: "../images/夏大发表2024-01.webp" },
       { type: "image", src: "../images/夏大发表2024-02.webp" },
@@ -666,6 +689,7 @@ var timelineData = [
     category: "organization",
     description: "「寻找着光」 本次演出无影像资源",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 2nd LIVE「Quaerere Lumina」爱知公演","href":"live/index.html#live=whlteE6TZyU","image":"images/2nd live kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/2nd live 爱知.webp", caption: "2nd Live 爱知" }
     ]
@@ -677,6 +701,7 @@ var timelineData = [
     category: "organization",
     description: "「元素：土」",
     tag: "single",
+    related: [{"type":"song","title":"Symbol IV : 🜃","href":"songs/index.html#song=BHwj4JvQrJL","image":"images/earth.webp"}],
     media: [
       { type: "image", src: "../images/earth.webp", caption: "Earth Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1Cz421e79N", title: "Earth MV" }
@@ -689,6 +714,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音：Symbol III : ▽… 非常感谢🌊想一直在你身边弹奏🎹🌙\n佐佐木李子：Symbol III : ▽ 我这边才是非常感谢…!! 想一直在你身边歌唱🎤🌙",
     tag: "business_mjc",
+    related: [{"type":"song","title":"Symbol III : 🜄","href":"songs/index.html#song=VqWmmjSEUDE","image":"images/water.webp"}],
     media: [
       { type: "image", src: "../images/20240708-1.webp" },
       { type: "image", src: "../images/20240708-2.webp" },
@@ -703,6 +729,7 @@ var timelineData = [
     category: "organization",
     description: "收录Ave Mujica的三首翻唱曲「暗黑天国」「KINGS」「堕天」",
     tag: "album",
+    related: [{"type":"discography","title":"バンドリ！ カバーコレクション Extra Volume","href":"discography/index.html#discography=opOerG2Fgs3","image":"images/翻唱专通常.webp"}],
     media: [
       { type: "image", src: "../images/翻唱专限定.webp", caption: "翻唱专 Cover 限定" },
       { type: "image", src: "../images/翻唱专通常.webp", caption: "翻唱专 Cover 通常" },
@@ -716,6 +743,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #223","href":"programs/index.html#program=bdtv-0223","image":"images/programs/bdtv-0223-p-amyAxVPFo.webp"}],
     media: [
       { type: "image", src: "../images/邦tv223-01.webp" },
       { type: "image", src: "../images/邦tv223-02.webp" },
@@ -768,6 +796,7 @@ var timelineData = [
     category: "organization",
     description: "与 立石凛 & 林鼓子 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #229","href":"programs/index.html#program=bdtv-0229","image":"images/programs/bdtv-0229-qjUE9j_3fwc.webp"}],
     media: [
       { type: "image", src: "../images/邦tv229-01.webp" },
       { type: "link", url: "https://x.com/Watase_Yuzuki/status/1826629108803272815", title: "渡濑结月 X链接" },
@@ -781,6 +810,7 @@ var timelineData = [
     category: "organization",
     description: "首次出演ASL",
     tag: "fes",
+    related: [{"type":"live","title":"Animelo Summer Live 2024 -Stargazer-","href":"live/index.html#live=VH1QmNswE34","image":"images/asl2024 kv.webp"}],
     media: [
       { type: "image", src: "../images/asl2024.webp", caption: "ASL 2024" },
       { type: "link", url: "https://www.acfun.cn/v/ac48796276", title: "在线观看" }
@@ -793,6 +823,7 @@ var timelineData = [
     category: "organization",
     description: "「以太」",
     tag: "single",
+    related: [{"type":"song","title":"Ether","href":"songs/index.html#song=MwmeWsIFsKd","image":"images/ether.webp"}],
     media: [
       { type: "image", src: "../images/ether.webp", caption: "Ether Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1D12BYUEXn", title: "Ether MV" }
@@ -817,6 +848,7 @@ var timelineData = [
     category: "organization",
     description: "与 西本里美 & mika & 小日向美香 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #231","href":"programs/index.html#program=bdtv-0231","image":"images/programs/bdtv-0231-2hDRUGDEPKA.webp"}],
     media: [
       { type: "image", src: "../images/邦tv231-01.webp" },
       { type: "image", src: "../images/邦tv231-02.webp" },
@@ -836,6 +868,7 @@ var timelineData = [
     category: "organization",
     description: "「元素」",
     tag: "album",
+    related: [{"type":"discography","title":"ELEMENTS","href":"discography/index.html#discography=jlT0eI6VmC5","image":"images/元素专通常.webp"}],
     media: [
       { type: "image", src: "../images/元素专特装.webp", caption: "元素专 Cover 特装" },
       { type: "image", src: "../images/元素专特装BD.webp", caption: "元素专 特装Box" },
@@ -879,6 +912,7 @@ var timelineData = [
     category: "organization",
     description: "与 大桥彩香 & 仓知玲凤 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #235","href":"programs/index.html#program=bdtv-0235","image":"images/programs/bdtv-0235-i3jMK-3GOL0.webp"}],
     media: [
       { type: "image", src: "../images/邦tv235-01.webp" },
       { type: "image", src: "../images/邦tv235-02.webp" },
@@ -894,6 +928,7 @@ var timelineData = [
     category: "organization",
     description: "「真实」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 3rd LIVE「Veritas」","href":"live/index.html#live=ouGBqqrLUX6","image":"images/3rd live kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/3rd live logo.webp", caption: "3rd Live Logo" },
       { type: "image", src: "../images/3rd live kv.webp", caption: "3rd Live 主视图" },
@@ -945,6 +980,7 @@ var timelineData = [
     category: "organization",
     description: "与 樱川惠 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #240","href":"programs/index.html#program=bdtv-0240","image":"images/programs/bdtv-0240-KYX0uHW6E-g.webp"}],
     media: [
       { type: "image", src: "../images/邦tv240-01.webp" },
       { type: "link", url: "https://x.com/AkaneY_banu/status/1859603864254808243", title: "米泽茜 X链接" }
@@ -957,6 +993,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "fes",
+    related: [{"type":"live","title":"ANIMAX MUSIX 2024 FALL","href":"live/index.html#live=EXt2Qqxs1hA","image":"images/animax2024 kv.webp"}],
     media: [
       { type: "image", src: "../images/animax2024.webp", caption: "ANIMAX 2024 FALL" },
       { type: "link", url: "https://www.acfun.cn/v/ac48796259", title: "在线观看" }
@@ -980,6 +1017,7 @@ var timelineData = [
     category: "organization",
     description: "与 樱川惠 & 志崎桦音 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #243","href":"programs/index.html#program=bdtv-0243","image":"images/programs/bdtv-0243-9oDfCJGypFo.webp"}],
     media: [
       { type: "image", src: "../images/邦tv243-01.webp" },
       { type: "image", src: "../images/邦tv243-02.webp" },
@@ -995,6 +1033,7 @@ var timelineData = [
     category: "organization",
     description: "武藏野双日 D1为Roselia的oml，D2为Ave Mujica的oml，互相作为开场嘉宾出演",
     tag: "bandori_fes",
+    related: [{"type":"live","title":"Roselia「Stille Nacht, Rosen Nacht」","href":"live/index.html#live=CpeV3O2ZxLA","image":"images/roseliasnrn kv.webp"}],
     media: [
       { type: "image", src: "../images/roselia武藏野.webp", caption: "Roselia「Stille Nacht, Rosen Nacht」" },
       { type: "link", url: "https://www.acfun.cn/v/ac48786156", title: "在线观看" }
@@ -1007,6 +1046,7 @@ var timelineData = [
     category: "organization",
     description: "「降临」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 4th LIVE「Adventus」","href":"live/index.html#live=XhSboBDdeqk","image":"images/4th live kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/4th live logo.webp", caption: "4th Live Logo" },
       { type: "image", src: "../images/4th live kv.webp", caption: "4th Live 主视图" },
@@ -1020,6 +1060,7 @@ var timelineData = [
     category: "organization",
     description: "与 相羽爱奈 & 中岛由贵 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #244","href":"programs/index.html#program=bdtv-0244","image":"images/programs/bdtv-0244-Rz6RYz2nTlQ.webp"}],
     media: [
       { type: "image", src: "../images/邦tv244-01.webp" },
       { type: "image", src: "../images/邦tv244-02.webp" },
@@ -1069,6 +1110,7 @@ var timelineData = [
     category: "personal",
     description: "X评论区甜蜜互动中\n高尾奏音：和大家一起……☺️💚💙💛🩵\n#MyGO & #AveMujica 🧭🌙\n\n佐佐木李子：弄！\n🍿、让我给你喂，谢谢你\n今天也能待在你的身边，真的太幸福啦\n\n回复|高尾奏音：被投喂搞得我好害羞…☺️🍿\n下次要换我来喂你啦——！！！✨笑\n回复|佐佐木李子：我想被弄投喂哦🫶\n随时大欢迎",
     tag: "business_mjc",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #245","href":"programs/index.html#program=bdtv-0245","image":"images/programs/bdtv-0245-ZGuvyolNQDw.webp"}],
     media: [
       { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1dCuB6fEXQ" },
       { type: "image", src: "../images/20241226-1.webp" },
@@ -1169,6 +1211,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #246","href":"programs/index.html#program=bdtv-0246","image":"images/programs/bdtv-0246-DJvBBfuzCDc.webp"}],
     media: [
       { type: "image", src: "../images/邦tv246-01.webp" },
       { type: "image", src: "../images/邦tv246-02.webp" },
@@ -1204,6 +1247,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"「ブシロード新春大発表会 2025」BanG Dream! 発表パート","href":"programs/index.html#program=program-20250113-2e40a7a8","image":"images/programs/program-20250113-2e40a7a8-D4oei9rcknw.webp"}],
     media: [
       { type: "image", src: "../images/2025新春大发表会-01.webp" },
       { type: "image", src: "../images/2025新春大发表会-02.webp" },
@@ -1228,6 +1272,7 @@ var timelineData = [
     category: "organization",
     description: "「杀吻」",
     tag: "album",
+    related: [{"type":"discography","title":"KiLLKiSS","href":"discography/index.html#discography=hw2huIpyCL5","image":"images/kk通常.webp"}],
     media: [
       { type: "image", src: "../images/kk限定.webp", caption: "KiLLKiSS Cover 限定" },
       { type: "image", src: "../images/kk限定外封.webp", caption: "KiLLKiSS 限定外封套" },
@@ -1268,6 +1313,7 @@ var timelineData = [
     category: "organization",
     description: "「DIVINE」",
     tag: "single",
+    related: [{"type":"song","title":"DIVINE","href":"songs/index.html#song=Yg4Gnpj6mW3","image":"images/DIVINE.webp"}],
     media: [
       { type: "image", src: "../images/galleryless/progress order.webp" },
       { type: "link", url: "https://www.bilibili.com/video/BV1EvcdenE9h", title: "Tie-up 游戏『PROGRESS ORDERS』OP Moive" }
@@ -1334,6 +1380,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "fes",
+    related: [{"type":"interview","title":"リスアニ!LIVE 2025 场刊 Ave Mujica部分","href":"interview/index.html#HfJYreVxg8X","image":"images/lisani2025_am10.webp","translated":true},{"type":"live","title":"リスアニ!LIVE 2025 SATURDAY STAGE","href":"live/index.html#live=nYzdhO9k4Qt","image":"images/lisani2025_am01.webp"}],
     media: [
       { type: "image", src: "../images/lisani2025_am01.webp", caption: "リスアニ!LIVE 2025" },
       { type: "link", url: "https://www.bilibili.com/video/BV1aAZYYAEEQ/", title: "在线观看" }
@@ -1372,6 +1419,7 @@ var timelineData = [
     category: "organization",
     description: "「KiLLKiSS」购入者限定Free Live",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica「KiLLKiSS」購入者限定フリーライブ","href":"live/index.html#live=GAHzTYijlb4","image":"images/kkfreelive kv.webp"}],
     media: [
       { type: "image", src: "../images/galleryless/kkfreelive宣传1.webp" },
       { type: "image", src: "../images/galleryless/kkfreelive宣传2.webp" },
@@ -1487,6 +1535,7 @@ var timelineData = [
     category: "organization",
     description: "「囚禁 12」",
     tag: "single",
+    related: [{"type":"song","title":"Imprisoned XII","href":"songs/index.html#song=7eSWmR3YWGn","image":"images/囚12.webp"}],
     media: [
       { type: "image", src: "../images/囚12.webp", caption: "Imprisoned Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1Ep91YPEQo", title: "Imprisoned MV" }
@@ -1499,6 +1548,7 @@ var timelineData = [
     category: "organization",
     description: "「十字架 10」",
     tag: "single",
+    related: [{"type":"song","title":"Crucifix X","href":"songs/index.html#song=uKi0624MMjg","image":"images/十字架.webp"}],
     media: [
       { type: "image", src: "../images/十字架.webp", caption: "十字架 Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1iEQ6YCECx", title: "十字架 MV" }
@@ -1548,6 +1598,7 @@ var timelineData = [
     category: "personal",
     description: "佐佐木李子：虽然有点晚了。。\n感谢大家收看 #バンドリTVLIVE with あまのんりこ！\n明明平时花粉症都没那么严重的，为什么偏偏这次。。🌸 今天已经没事啦！！\n下周3月20日（周四）21:30开始的加长版，我也会出演！\n有好多关于 #AveMujica动画 第11集的事情想和大家聊聊！！\n\n高尾奏音：感谢大家收看 #バンドリTVLIVE 💙💛🩵\n和あまねす、李子一起，玩得很开心☺️🌸",
     tag: "business_mjc",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #255","href":"programs/index.html#program=bdtv-0255","image":"images/programs/bdtv-0255-PUeqQPgsnOQ.webp"}],
     media: [
       { type: "image", src: "../images/20250314-1.webp" },
       { type: "image", src: "../images/20250314-2.webp" },
@@ -1702,6 +1753,7 @@ var timelineData = [
     category: "organization",
     description: "「天空的乐章」",
     tag: "single",
+    related: [{"type":"song","title":"天球（そら）のMúsica","href":"songs/index.html#song=ZD2T9yOaJvZ","image":"images/天球.webp"}],
     media: [
       { type: "image", src: "../images/天球.webp", caption: "天球 Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1RtZmYGE3a", title: "天球 MV" }
@@ -1714,6 +1766,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音：バンドリTVLIVE 感谢大家的收看🌙⚙️\n“のんここりこ”三个人在一起，情绪简直嗨到了顶点呢🌸\n只要我们三个聚在一起，就总会忍不住闹腾起来☺️\n丰川祥子的客户服务中心也……\n玩得很开心呢……！！！📞🕊️🩵笑\n\n佐佐木李子：バンドリTV 和のんここりこ一起，感谢大家的收看！\n向右看，有为我指引方向的鼓子亲\n向左看，有无论何时都会对我微笑的のん\n向前看，有角色们，还有和我们一起享受其中的各位粉丝与工作人员\n我不禁心想，我这是有多幸福啊‼️",
     tag: "business_mjc",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #258","href":"programs/index.html#program=bdtv-0258","image":"images/programs/bdtv-0258-Vmswzx-CYhY.webp"}],
     media: [
       { type: "image", src: "../images/20250403-1.webp" },
       { type: "image", src: "../images/20250403-2.webp" },
@@ -1768,6 +1821,7 @@ var timelineData = [
     category: "organization",
     description: "「颜」",
     tag: "single",
+    related: [{"type":"song","title":"顔","href":"songs/index.html#song=iscoz8RZ2TB","image":"images/颜.webp"}],
     media: [
       { type: "image", src: "../images/颜.webp", caption: "颜 Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1SjL3zNEB6", title: "颜 MV" }
@@ -1780,6 +1834,7 @@ var timelineData = [
     category: "organization",
     description: "「完全」",
     tag: "album",
+    related: [{"type":"discography","title":"Completeness","href":"discography/index.html#discography=rCxzxlWKR4j","image":"images/完满通常.webp"}],
     media: [
       { type: "image", src: "../images/完满限定.webp", caption: "完全 Cover 限定" },
       { type: "image", src: "../images/完满限定硬壳.webp", caption: "完全 限定硬壳" },
@@ -1806,6 +1861,7 @@ var timelineData = [
     category: "personal",
     description: "佐佐木李子：“初华一定能成为偶像的”\n\n小祥，还有小真奈\n谢谢你们。",
     tag: "business_mjc",
+    related: [{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」DAY1 : Petrichor","href":"live/index.html#live=yNNdfPu4f4B","image":"images/鸡狗1横k kv.webp"},{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」DAY2 : Geosmin","href":"live/index.html#live=ZY6XWwgiPC7","image":"images/鸡狗1横k kv.webp"}],
     media: [
       { type: "image", src: "../images/20250501-6.webp" },
       { type: "link", url: "https://x.com/sasakirico/status/1917827592063004902", title: "佐佐木李子 X链接" }
@@ -1818,6 +1874,7 @@ var timelineData = [
     category: "personal",
     description: "佐佐木李子：バンドリTVLIVE\nりん🌸ぴよ🐈のん🎹りこ🎤\n谢谢大家！！\n从 #わかれ道のその先へ 到 #JAPANJAM🔥\n演出接连不断，简直太棒了！！一起尽情享受吧☺︎\n\n高尾奏音：バンドリTVLIVE\n玩得很开心☺️🧭🌙🩵",
     tag: "business_mjc",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #262","href":"programs/index.html#program=bdtv-0262","image":"images/programs/bdtv-0262-avgr0b9lyl0.webp"}],
     media: [
       { type: "image", src: "../images/20250501-1.webp" },
       { type: "image", src: "../images/20250501-2.webp" },
@@ -1842,6 +1899,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "fes",
+    related: [{"type":"live","title":"JAPAN JAM 2025","href":"live/index.html#live=FjhiWd71PiS","image":"images/japanjam2025 kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/japanjam2025logo原图.webp" },
       { type: "image", src: "../images/japanjam2025kv.webp" },
@@ -1855,6 +1913,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "anime",
+    related: [{"type":"discography","title":"TVアニメ「BanG Dream! Ave Mujica」Blu-ray 上巻","href":"discography/index.html#discography=NY9MsJv2VE6","image":"images/mjc动画bd上卷.webp"},{"type":"discography","title":"TVアニメ「BanG Dream! Ave Mujica」Blu-ray 下巻","href":"discography/index.html#discography=vPOGHTHQlqG","image":"images/mjc动画bd下卷.webp"}],
     media: [
       { type: "image", src: "../images/mjc动画bd上卷.webp", caption: "上卷封面" },
       { type: "image", src: "../images/mjc动画bd下卷.webp", caption: "下卷封面" },
@@ -1869,6 +1928,7 @@ var timelineData = [
     category: "organization",
     description: "ASL在马尼拉（菲律宾首都）举行的Live",
     tag: "fes",
+    related: [{"type":"live","title":"ANISAMA WORLD 2025 in MANILA","href":"live/index.html#live=4TL4Z9kaPRf","image":"images/asl2025manlia kv.webp"}],
     media: [
       { type: "image", src: "../images/asl2025manlia kv.webp" }
     ]
@@ -1893,6 +1953,7 @@ var timelineData = [
     category: "organization",
     description: "佐佐木李子 x 冈田梦以",
     tag: "offline",
+    related: [{"type":"discography","title":"Completeness","href":"discography/index.html#discography=rCxzxlWKR4j","image":"images/完满通常.webp"}],
     media: [
       { type: "image", src: "../images/completeness手渡会1.webp" },
       { type: "image", src: "../images/offline-20250615-01.webp" },
@@ -1913,6 +1974,7 @@ var timelineData = [
     category: "organization",
     description: "米泽茜 x 高尾奏音",
     tag: "offline",
+    related: [{"type":"discography","title":"Completeness","href":"discography/index.html#discography=rCxzxlWKR4j","image":"images/完满通常.webp"}],
     media: [
       { type: "image", src: "../images/completeness手渡会2.webp" },
       { type: "image", src: "../images/offline-20250621-01.webp" },
@@ -1931,6 +1993,7 @@ var timelineData = [
     category: "organization",
     description: "冈田梦以 x 高尾奏音",
     tag: "offline",
+    related: [{"type":"discography","title":"Completeness","href":"discography/index.html#discography=rCxzxlWKR4j","image":"images/完满通常.webp"}],
     media: [
       { type: "image", src: "../images/completeness手渡会3.webp" },
       { type: "image", src: "../images/offline-20250628-01.webp" },
@@ -1969,6 +2032,7 @@ var timelineData = [
     category: "organization",
     description: "渡濑结月 x 高尾奏音",
     tag: "offline",
+    related: [{"type":"discography","title":"Completeness","href":"discography/index.html#discography=rCxzxlWKR4j","image":"images/完满通常.webp"}],
     media: [
       { type: "image", src: "../images/completeness手渡会4.webp" },
       { type: "image", src: "../images/offline-20250706-01.webp" },
@@ -1998,6 +2062,7 @@ var timelineData = [
     category: "organization",
     description: "渡濑结月 x 米泽茜",
     tag: "offline",
+    related: [{"type":"discography","title":"Completeness","href":"discography/index.html#discography=rCxzxlWKR4j","image":"images/完满通常.webp"}],
     media: [
       { type: "image", src: "../images/completeness手渡会5.webp" },
       { type: "image", src: "../images/offline-20250720-01.webp" },
@@ -2015,6 +2080,7 @@ var timelineData = [
     category: "personal",
     description: "佐佐木李子：接受了『Animate Times』的采访，这次是のん×りこ两个人一起🩵💛\n聊到了AveMujica 的过去与未来，以及面对5th LIVE NovaHistoria 的决心等等。。\n请大家一定要读读看哦！\n报道里的照片每一张都好棒。。稀饭のん🍒（のんすち🍒）\n\n高尾奏音：和りこ两个人一起接受了『Animate Times』的采访⚙️🌙\n关于我对AveMujica 的感情，以及对昨天的5th LIVE『NovaHistoria』的种种心情，我都用此刻自己的话语，坦率地表达了出来🕊️🩵🎹\n请大家一定要看看……！",
     tag: "business_mjc",
+    related: [{"type":"interview","title":"2025年7月 Animate 佐佐木李子 x 高尾奏音访谈","href":"interview/index.html#8OooM0J1zZR","image":"images/250728弄李访谈-01.webp","translated":true}],
     media: [
       { type: "image", src: "../images/20250728.webp" },
       { type: "link", url: "https://x.com/sasakirico/status/1949810918298198235", title: "佐佐木李子 X链接" },
@@ -2030,6 +2096,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音：5th LIVE『#NovaHistoria』收到的祝花②💐🕊️🌙\n真的非常感谢大家〜☺️💛🩵\n和りこ一起📸\n\n佐佐木李子：#AveMujica 5th LIVE #NovaHistoria\n双人祝花🩵💛\n我也最喜欢两个人一起兴高采烈地拍照的这段时光了。。！\n这些让人想永远欣赏下去的珍贵祝花和插画！！谢谢大家！\n\n佐佐木李子：#AveMujica 5th LIVE #NovaHistoria\n双人祝花💛💙和💛🩵\n设计得真棒〜！！\n大家的心意也都随着鲜花，全部传达给我们了哦！\n我们会把收到的爱倾注进音乐和歌声之中，再竭尽全力地回报给大家！\n谢谢各位！！",
     tag: "business_mjc",
+    related: [{"type":"live","title":"Ave Mujica 5th LIVE「Nova Historia」DAY1","href":"live/index.html#live=Yo2h7VNdBuH","image":"images/5th kv.webp"},{"type":"live","title":"Ave Mujica 5th LIVE「Nova Historia」DAY2","href":"live/index.html#live=HK5tJ9ottPW","image":"images/5th kv.webp"}],
     media: [
       { type: "image", src: "../images/20250728-2.webp" },
       { type: "image", src: "../images/20250728-3.webp" },
@@ -2050,6 +2117,7 @@ var timelineData = [
     category: "organization",
     description: "「DIVINE」",
     tag: "single",
+    related: [{"type":"song","title":"DIVINE","href":"songs/index.html#song=Yg4Gnpj6mW3","image":"images/DIVINE.webp"}],
     media: [
       { type: "image", src: "../images/DIVINE.webp", caption: "DIVINE Cover" }
     ]
@@ -2061,6 +2129,7 @@ var timelineData = [
     category: "organization",
     description: "佐佐木李子 x 米泽茜",
     tag: "offline",
+    related: [{"type":"discography","title":"Completeness","href":"discography/index.html#discography=rCxzxlWKR4j","image":"images/完满通常.webp"}],
     media: [
       { type: "image", src: "../images/completeness手渡会6.webp" },
       { type: "image", src: "../images/offline-20250809-03.webp" },
@@ -2091,6 +2160,7 @@ var timelineData = [
     category: "organization",
     description: "首次出演SUMMER SONIC（日本最大的面向国际的音乐节）",
     tag: "fes",
+    related: [{"type":"live","title":"SUMMER SONIC 2025 TOKYO","href":"live/index.html#live=HHUDwtdo0o9","image":"images/ss2025 kv.webp"}],
     media: [
       { type: "image", src: "../images/ss2025 kv.webp" },
       { type: "image", src: "../images/summersonic2025合照.webp" },
@@ -2116,6 +2186,7 @@ var timelineData = [
     category: "organization",
     description: "第二次出演ASL",
     tag: "fes",
+    related: [{"type":"live","title":"Animelo Summer Live 2025 “ThanXX!”","href":"live/index.html#live=BIA7gtRausC","image":"images/asl2025 kv.webp"}],
     media: [
       { type: "image", src: "../images/asl2025合照.webp" },
       { type: "link", url: "https://www.acfun.cn/v/ac48796328", title: "在线观看" }
@@ -2146,6 +2217,7 @@ var timelineData = [
     category: "organization",
     description: "「in your blue eyes」【明日方舟 × BanG Dream! Ave Mujica】SideStory「无忧梦呓」的EP",
     tag: "single",
+    related: [{"type":"song","title":"碧い瞳の中に","href":"songs/index.html#song=NBxd6EllAIr","image":"images/蓝眼睛ournotes cover.webp"}],
     media: [
       { type: "image", src: "../images/碧瞳.webp", caption: "碧瞳 Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV13Ma2zjEMA", title: "碧瞳 MV" }
@@ -2205,6 +2277,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "fes",
+    related: [{"type":"live","title":"rockin'on presents ROCK IN JAPAN FESTIVAL 2025","href":"live/index.html#live=PpX59bZxUv1","image":"images/rockinjapan2025 kv.webp"}],
     media: [
       { type: "image", src: "../images/rij2025合照.webp" },
       { type: "link", url: "https://www.bilibili.com/video/BV1CZUfBtEWF", title: "在线观看(仅颜&kk）" }
@@ -2217,6 +2290,7 @@ var timelineData = [
     category: "organization",
     description: "「'S/' The Way」",
     tag: "single",
+    related: [{"type":"song","title":"'S/' The Way","href":"songs/index.html#song=APtsp8s9Doz","image":"images/3rd single.webp"}],
     media: [
       { type: "image", src: "../images/galleryless/卡片战斗先导者ep11ed.webp" },
       { type: "link", url: "https://www.bilibili.com/video/BV17xnLzVEvq/", title: "动画版ED" }
@@ -2229,6 +2303,7 @@ var timelineData = [
     category: "organization",
     description: "官方设定集，附赠广播剧「Finem Lauda」赞颂终焉",
     tag: "book",
+    related: [{"type":"interview","title":"「BanG Dream! Ave Mujica」官方指南 Fatiscriptum　柿本广大 × 高尾奏音对谈与制作人员访谈","href":"interview/index.html#saUnq1gLG8h","image":"images/AveMujica设定集访谈-cover.webp","translated":false}],
     media: [
       { type: "image", src: "../images/公式书cover.webp" },
       { type: "link", url: "https://www.bilibili.com/video/BV1GVn2zXEF4", title: "在线观看" }
@@ -2328,6 +2403,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音：AveMujica 6th LIVE🎹\n「Ulterius Procedere」的正式彩排结束了……🌙⚙️💠\n距离演出终于只剩不到两周了呢🔥\n敬请期待……。",
     tag: "business_mjc",
+    related: [{"type":"live","title":"Ave Mujica 6th LIVE 「Ulterius Procedere」 东京公演","href":"live/index.html#live=nCXrA7Gboon","image":"images/6th kv.webp"},{"type":"live","title":"Ave Mujica 6th LIVE 「Ulterius Procedere」 大阪公演","href":"live/index.html#live=7JzNza1WvDh","image":"images/6th kv.webp"}],
     media: [
       { type: "image", src: "../images/20251201-1.webp" },
       { type: "image", src: "../images/20251201-2.webp" },
@@ -2357,6 +2433,7 @@ var timelineData = [
     category: "organization",
     description: "「‘S/’ The Way / Sophie」",
     tag: "album",
+    related: [{"type":"discography","title":"‘S/’ The Way / Sophie","href":"discography/index.html#discography=mabB9X4l6R3","image":"images/slash通常&限定.webp"}],
     media: [
       { type: "image", src: "../images/slash通常&限定.webp", caption: "3rd Single Cover 通常&限定" },
       { type: "image", src: "../images/slash特装.webp", caption: "3rd Single Cover 特装" },
@@ -2370,6 +2447,7 @@ var timelineData = [
     category: "organization",
     description: "「继续前进」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 6th LIVE 「Ulterius Procedere」 东京公演","href":"live/index.html#live=nCXrA7Gboon","image":"images/6th kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/6th live logo.webp", caption: "6th Live Logo" },
       { type: "image", src: "../images/6th kv.webp", caption: "6th Live 主视图" },
@@ -2426,6 +2504,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "fes",
+    related: [{"type":"live","title":"ABEMA 日本アニメトレンド大賞 2025","href":"live/index.html#live=eA2fQEa9K5J","image":"images/abemaanison大赏2025 kv.webp"}],
     media: [
       { type: "image", src: "../images/abema大赏2025合照.webp" },
       { type: "image", src: "../images/abemaanison大赏2025 kv.webp" },
@@ -2502,6 +2581,7 @@ var timelineData = [
     category: "organization",
     description: "Ave Mujica作为该游戏的五支初始乐队之一登场",
     tag: "game",
+    related: [{"type":"program","title":"BanG Dream! 発表パート『カードファイト!! ヴァンガード 15th Anniversary ブシロード新春大発表会2026』","href":"programs/index.html#program=program-20260112-b6f4e904","image":"images/programs/program-20260112-b6f4e904-D2AD1ifxlDA.webp"}],
     media: [
       { type: "image", src: "../images/logo/新春大发表会2026logo.webp" }
     ]
@@ -2513,6 +2593,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音：⚙️Mujica🌙\n\n佐佐木李子：#ブシロード新春 #バンドリ 舞台\n谢谢大家！！\nAve Mujica的新作电影，还有游戏『BanG Dream! Our Notes』等等……\n2026年也要一起度过更多闪闪发光、心动不已✨的美好时光哦！\nのん的钢琴演奏也实在太棒了……🎹",
     tag: "business_mjc",
+    related: [{"type":"program","title":"BanG Dream! 発表パート『カードファイト!! ヴァンガード 15th Anniversary ブシロード新春大発表会2026』","href":"programs/index.html#program=program-20260112-b6f4e904","image":"images/programs/program-20260112-b6f4e904-D2AD1ifxlDA.webp"}],
     media: [
       { type: "image", src: "../images/20260112-1.webp" },
       { type: "image", src: "../images/20260112-2.webp" },
@@ -2530,6 +2611,7 @@ var timelineData = [
     category: "organization",
     description: "「继续前进」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 6th LIVE 「Ulterius Procedere」 大阪公演","href":"live/index.html#live=7JzNza1WvDh","image":"images/6th kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/6th live logo.webp", caption: "6th Live Logo" },
       { type: "image", src: "../images/6th kv.webp", caption: "6th Live 主视图" }
@@ -2697,6 +2779,7 @@ var timelineData = [
     category: "organization",
     description: "BanG Dream! 十周年Live「以BanG Dream!之名」",
     tag: "bandori_fes",
+    related: [{"type":"live","title":"BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」","href":"live/index.html#live=aVUA8584b3D","image":"images/邦邦10周年 kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/十周年livelogo.webp", caption: "十周年Live Logo" },
       { type: "image", src: "../images/邦邦10周年 kv.webp", caption: "十周年Live 主视图" },
@@ -2710,6 +2793,7 @@ var timelineData = [
     category: "organization",
     description: "「“瞬间 / 记忆”」",
     tag: "bandori_fes",
+    related: [{"type":"live","title":"MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」","href":"live/index.html#live=gCQKj5kbxk3","image":"images/横k鸡狗2 kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/横k鸡狗2logo彩.webp", caption: "横K Two Men Live Logo" },
       { type: "image", src: "../images/横k鸡狗2 kv.webp", caption: "横K Two Men Live 主视图" },
@@ -2754,6 +2838,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "fes",
+    related: [{"type":"live","title":"MEGA VEGAS 2026","href":"live/index.html#live=CzfNqgGp7u2","image":"images/megavegas2026 kv.webp"}],
     media: [
       { type: "image", src: "../images/galleryless/megavegas2026宣布.webp" }
     ]
@@ -2781,6 +2866,7 @@ var timelineData = [
     category: "organization",
     description: "Sony Music 主导的大型都市型音乐节",
     tag: "fes",
+    related: [{"type":"live","title":"CENTRAL MUSIC & ENTERTAINMENT FESTIVAL 2026","href":"live/index.html#live=5ABzW9qB3dO","image":"images/central26 kv.webp"}],
     media: [
       { type: "image", src: "../images/galleryless/central2026宣布.webp" },
       { type: "link", url: "https://www.bilibili.com/video/BV18RdHBnELz", title: "在线观看" }
@@ -2804,6 +2890,7 @@ var timelineData = [
     category: "organization",
     description: "「“瞬间 / 记忆”」与Poppin' Party & Roselia 一同出演的BanG Dream! Special LIVE in TAIPEI",
     tag: "bandori_fes",
+    related: [{"type":"live","title":"BanG Dream! Special LIVE in TAIPEI DAY1 : MyGO!!!!!×Ave Mujica「\"moment / memory\"」","href":"live/index.html#live=1FV5SUvHggy","image":"images/台北鸡狗2 kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/台北鸡狗2logo彩.webp", caption: "台北 Two Men Live Logo" },
       { type: "image", src: "../images/台北鸡狗2 kv.webp", caption: "台北 Two Men Live 主视图" }
@@ -2816,6 +2903,7 @@ var timelineData = [
     category: "personal",
     description: "佐佐木李子：🩵\n高尾奏音：💛",
     tag: "business_mjc",
+    related: [{"type":"live","title":"BanG Dream! Special LIVE in TAIPEI DAY1 : MyGO!!!!!×Ave Mujica「\"moment / memory\"」","href":"live/index.html#live=1FV5SUvHggy","image":"images/台北鸡狗2 kv.webp"}],
     media: [
       { type: "image", src: "../images/20260412-1.webp" },
       { type: "image", src: "../images/20260412-2.webp" },
@@ -2831,6 +2919,7 @@ var timelineData = [
     category: "organization",
     description: "「出口」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」福冈公演","href":"live/index.html#live=SN8jSKTclRt","image":"images/exitus kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/exituslogo彩.webp", caption: "26年巡演 Logo" },
       { type: "image", src: "../images/exitus kv.webp", caption: "26年巡演 主视图" }
@@ -2858,6 +2947,7 @@ var timelineData = [
     category: "organization",
     description: "「出口」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」大阪公演","href":"live/index.html#live=je7GMFTN4JR","image":"images/exitus kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/exituslogo彩.webp" },
       { type: "image", src: "../images/exitus kv.webp" }
@@ -2870,6 +2960,7 @@ var timelineData = [
     category: "organization",
     description: "「出口」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」爱知公演","href":"live/index.html#live=BRY81XgYdRL","image":"images/exitus kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/exituslogo彩.webp" },
       { type: "image", src: "../images/exitus kv.webp" }
@@ -2882,6 +2973,7 @@ var timelineData = [
     category: "organization",
     description: "「出口」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」东京公演","href":"live/index.html#live=tTZFJQohWCn","image":"images/exitus kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/exituslogo彩.webp" },
       { type: "image", src: "../images/exitus kv.webp" }
@@ -2894,6 +2986,7 @@ var timelineData = [
     category: "organization",
     description: "「完全」 LP",
     tag: "album",
+    related: [{"type":"discography","title":"Completeness【完全生産限定盤／アナログ盤】","href":"discography/index.html#discography=LBrEMbo05P7","image":"images/完满通常.webp"}],
     media: [
       { type: "image", src: "../images/完满通常.webp", caption: "完全 LP" }
     ]
@@ -2921,6 +3014,7 @@ var timelineData = [
     category: "organization",
     description: "「Ave Música」",
     tag: "album",
+    related: [{"type":"discography","title":"Ave Música","href":"discography/index.html#discography=t7SjaWT9oLc","image":"images/精选通常.webp"}],
     media: [
       { type: "image", src: "../images/精选通常.webp", caption: "精选 Cover 通常" },
       { type: "image", src: "../images/精选限定.webp", caption: "精选 Cover 限定" },
@@ -2936,6 +3030,7 @@ var timelineData = [
     category: "personal",
     description: "Our Notes的第一次生放，邀请了各团主唱+α参与，生放当天正好为三角初华生日，弄李二人为三角初华进行了庆生\n\n佐佐木李子：趁今天还没结束，初华，再次祝你生日快乐……💛🩵",
     tag: "business_mjc",
+    related: [{"type":"program","title":"アワーノーツ 事前登録開始記念特番","href":"programs/index.html#program=program-20260626-a9f7384d","image":"images/programs/program-20260626-a9f7384d-oQhzSsp9Ppo.webp"}],
     media: [
       { type: "image", src: "../images/20260626-5.webp" },
       { type: "image", src: "../images/20260626-1.webp" },
@@ -2986,6 +3081,7 @@ var timelineData = [
     category: "organization",
     description: "日本电视台主办的大型拼盘音乐节",
     tag: "fes",
+    related: [{"type":"live","title":"BEAT AX -SUMMER EDITION 2026-","href":"live/index.html#live=Lrb1xakoKhU","image":"images/beatax2026 kv.webp"}],
     media: [
       { type: "image", src: "../images/beatax2026 kv.webp" }
     ]
@@ -3049,6 +3145,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音：バンドリTVLIVE 感谢大家的收看🥰🌙\n没想到和りこ桑碰巧穿得像双胞胎一样，吓了一跳❤️👭❤️\n发型也特意弄成一样的了哦✨\n剧场版也敬请期待……⚙️",
     tag: "business_mjc",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #325","href":"programs/index.html#program=bdtv-0325","image":"images/programs/bdtv-0325-pCDTak8bLOs.webp"}],
     media: [
       { type: "image", src: "../images/20260730-1.webp" },
       { type: "image", src: "../images/20260730-2.webp" },
@@ -3103,6 +3200,7 @@ var timelineData = [
     category: "organization",
     description: "第二次出演SUMMER SONIC（日本最大的面向国际的音乐节）",
     tag: "fes",
+    related: [{"type":"live","title":"SUMMER SONIC 2026 OSAKA","href":"live/index.html#live=PaLBMLHmpMR","image":"images/ss2026 kv.webp"}],
     media: [
       { type: "image", src: "../images/ss2026 kv.webp" }
     ]
@@ -3114,6 +3212,7 @@ var timelineData = [
     category: "organization",
     description: "第二次出演SUMMER SONIC（日本最大的面向国际的音乐节）",
     tag: "fes",
+    related: [{"type":"live","title":"SUMMER SONIC 2026 TOKYO","href":"live/index.html#live=3nFOdwiBjfR","image":"images/ss2026 kv.webp"}],
     media: [
       { type: "image", src: "../images/ss2026 kv.webp" },
       { type: "link", url: "https://www.bilibili.com/video/BV17iYj6bE6G", title: "在线观看" }
@@ -3126,6 +3225,7 @@ var timelineData = [
     category: "organization",
     description: "Our Notes事前登录开始纪念特番宣布 将于开服后实装进入游戏",
     tag: "single",
+    related: [{"type":"song","title":"残酷な天使のテーゼ","href":"songs/index.html#song=PdDZryXc0Gq","image":"images/残纲.webp"}],
     media: [
       { type: "image", src: "../images/残纲.webp" },
       { type: "link", url: "https://www.bilibili.com/video/BV1X58m6AENA", title: "残纲 PV" }
@@ -3191,6 +3291,7 @@ var timelineData = [
     category: "organization",
     description: "「浪漫之歌」",
     tag: "single",
+    related: [{"type":"song","title":"A Song Of Romance","href":"songs/index.html#song=lM9g1g0VGCA","image":"images/神名限定cover.webp"}],
     media: [
       { type: "image", src: "../images/神名限定cover.webp", caption: "浪漫之歌 Cover" },
       { type: "link", url: "https://www.bilibili.com/video/BV1JAxF6aEbM/", title: "浪漫之歌 MV" }
@@ -3244,6 +3345,7 @@ var timelineData = [
     category: "organization",
     description: "BanG Dream! Our Notes Global Server独家开服活动",
     tag: "single",
+    related: [{"type":"song","title":"Abracadabra","href":"songs/index.html#song=3Cws4GxUP7k","image":"images/abracadabra cover.webp"}],
     media: [
       { type: "image", src: "../images/abracadabra cover.webp", caption: "单曲 Cover" },
       { type: "image", src: "../images/abracadabrakv.webp", caption: "开服活动主视图" },
@@ -3273,6 +3375,7 @@ var timelineData = [
     category: "organization",
     description: "Our Notes发布日决定特番宣布 将作为开服后5连翻唱活动歌曲实装",
     tag: "single",
+    related: [{"type":"song","title":"ファタール","href":"songs/index.html#song=AuHnc1IScNT","image":"images/fatal.webp"}],
     media: [
       { type: "image", src: "../images/fatal.webp" }
     ]
@@ -3385,6 +3488,7 @@ var timelineData = [
     category: "personal",
     description: "佐佐木李子：10月24日（周六）〜25日（周日）\n#AveMujica 7th LIVE @ 京王Arena\n「Virtus」\n由我们五个人，\n进一步升华。\n\n高尾奏音：#AveMujica 7th LIVE\n「Virtus」的排练结束啦🌙\n感觉会变得很火热……🔥🔥🔥🔥🔥",
     tag: "business_mjc",
+    related: [{"type":"live","title":"Ave Mujica 7th LIVE「Virtus」DAY1","href":"live/index.html#live=yPOxcgGp2NS","image":"images/7th kv.webp"},{"type":"live","title":"Ave Mujica 7th LIVE「Virtus」DAY2","href":"live/index.html#live=KVE10m2QHkq","image":"images/7th kv.webp"}],
     media: [
       { type: "image", src: "../images/20261012-1.webp" },
       { type: "image", src: "../images/20261012-2.webp" },
@@ -3401,6 +3505,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE 2026 #336","href":"programs/index.html#program=bdtv-0336","image":"images/programs/bdtv-0336-YUB5qGbmzHs.webp"}],
     media: [
       { type: "image", src: "../images/邦tv336-01.webp" },
       { type: "image", src: "../images/邦tv336-02.webp" },
@@ -3416,6 +3521,7 @@ var timelineData = [
     category: "organization",
     description: "「黎明初现」",
     tag: "anime",
+    related: [{"type":"interview","title":"电影「BanG Dream！Ave Mujica prima aurora」场刊 声优访谈部分","href":"interview/index.html#gUsOq9umi6w","image":"images/电影场刊-00.webp","translated":true}],
     media: [
       { type: "image", src: "../images/电影主视图.webp", caption: "电影主视图" },
       { type: "link", url: "https://www.bilibili.com/video/BV1xtYC6UEwN", title: "电影主PV" }
@@ -3440,6 +3546,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音：『#SCREENα vol.10』今天10月16日发售啦📕🌙⚙️\n在电影「BanG Dream! Ave Mujica prima aurora」特辑中，刊登了のんりこ两个人的采访🩵💛\n请大家一定要看看哦✨\n\n佐佐木李子：今天发售的『#SCREENα vol.10』！！\n和のん一起接受了采访，聊了很多！\n还有好多照片！尤其喜欢用红色丝带拍摄的那组照片。。🎀🤝\n封面插画也实在太有魅力了！！\n大家一定要入手哦！",
     tag: "business_mjc",
+    related: [{"type":"interview","title":"SCREENα vol.10 电影「BanG Dream! Ave Mujica prima aurora」特集 佐佐木李子 x 高尾奏音访谈","href":"interview/index.html#f5ckErYJPuS","image":"images/261016screenvol10弄李访谈-11.webp","translated":true}],
     media: [
       { type: "image", src: "../images/20261016-1.webp" },
       { type: "image", src: "../images/20261016-2.webp" },
@@ -3478,6 +3585,7 @@ var timelineData = [
     category: "organization",
     description: "「God's Blood」",
     tag: "album",
+    related: [{"type":"discography","title":"神の名を","href":"discography/index.html#discography=fqtrc3sKYYt","image":"images/神名通常.webp"}],
     media: [
       { type: "image", src: "../images/神名5000限.webp", caption: "5000限封面" },
       { type: "image", src: "../images/神名限定.webp", caption: "限定版封面" },
@@ -3492,6 +3600,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE 2026 #337","href":"programs/index.html#program=bdtv-0337","image":"images/programs/bdtv-0337-zjkpWq_pa0s.webp"}],
     media: [
       { type: "image", src: "../images/邦tv337-01.webp" },
       { type: "image", src: "../images/邦tv337-02.webp" },
@@ -3508,6 +3617,7 @@ var timelineData = [
     category: "organization",
     description: "与 橘芽衣 & 凉泉樱花 & 林鼓子 & 菱川花菜 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"~BanG Dream! Our Notes~ だんらんTV！ 初回放送","href":"programs/index.html#program=program-20261026-695fc346","image":"images/programs/program-20261026-695fc346-y2jXT9dAvCo.webp"}],
     media: [
       { type: "image", src: "../images/节目20261026-01.webp" },
       { type: "link", url: "https://x.com/Watase_Yuzuki/status/2114720278655971658", title: "渡濑结月 X链接" }
@@ -3520,6 +3630,7 @@ var timelineData = [
     category: "personal",
     description: "佐佐木李子：收到的花篮④🌙💐\n忍不住兴奋起来了。。\n收到了满满的爱意🩵💛\n\n高尾奏音：🕊️#AveMujica 7th LIVE🕊️\n收到的祝花其①☝️✨\n送给Doloris＆Oblivionis的祝花们💐💛🩵\n非常感谢大家！！",
     tag: "business_mjc",
+    related: [{"type":"live","title":"Ave Mujica 7th LIVE「Virtus」DAY1","href":"live/index.html#live=yPOxcgGp2NS","image":"images/7th kv.webp"},{"type":"live","title":"Ave Mujica 7th LIVE「Virtus」DAY2","href":"live/index.html#live=KVE10m2QHkq","image":"images/7th kv.webp"}],
     media: [
       { type: "link", url: "https://x.com/sasakirico/status/2114688606191432020", title: "佐佐木李子 X链接" },
       { type: "link", url: "https://x.com/Kanon_Takao/status/2114689543018516912", title: "高尾奏音 X链接" },
@@ -3533,6 +3644,7 @@ var timelineData = [
     category: "organization",
     description: "Our Notes 2026年万圣挑战活动「A day〜#HalloweenSnap〜」课题曲实装",
     tag: "single",
+    related: [{"type":"song","title":"怪物","href":"songs/index.html#song=tDCtIPF4dR4","image":"images/怪物cover.webp"}],
     media: [
       { type: "image", src: "../images/怪物cover.webp" }
     ]
@@ -3544,6 +3656,7 @@ var timelineData = [
     category: "organization",
     description: "与 工藤晴香 & 樱川惠 & 東雲はる & 柊優花 （from 魔法少女的魔女裁判） 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE 2026 #338","href":"programs/index.html#program=bdtv-0338","image":"images/programs/bdtv-0338-Wy6Bf8EEjT8.webp"}],
     media: [
       { type: "image", src: "../images/邦tv338-01.webp" },
       { type: "image", src: "../images/邦tv338-02.webp" },
@@ -3632,6 +3745,7 @@ var timelineData = [
     category: "organization",
     description: "ANISAMA FUKUOKA 2027 出演者的发表会 结月代表Mujica参与宣传",
     tag: "program",
+    related: [{"type":"live","title":"ANISAMA FUKUOKA 2027","href":"live/index.html#live=tBQsvm5Glmg","image":""}],
     media: [
       { type: "image", src: "../images/asl福冈2027发布会.webp" }
     ]
@@ -3708,7 +3822,19 @@ var timelineData = [
       { type: "image", src: "../images/kanon-cafe-20261124-05.webp", caption: "节目官方合照" },
       { type: "link", url: "https://x.com/Kanon_Takao/status/2125220677607460942", title: "高尾奏音 X链接" },
       { type: "link", url: "https://x.com/sasakirico/status/2125219680914948444", title: "佐佐木李子 X链接" },
-      { type: "link", url: "https://x.com/kanon_cafe/status/2125234002336571715", title: "节目官方 X链接" }
+      { type: "link", url: "https://x.com/kanon_cafe/status/2125234002336571715", title: "节目官方 X链接" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1C9yrzpEBW", caption: "被弄爸爸阻挠的苦命鸳鸯" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV15o1jzMEnG", caption: "没有李子就弹不了琴的弄弄想要李子没有她也唱不了歌" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1ZS1tzrEwQ", caption: "对昨天是否见了面没有对好口供的偷感很重的二人" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1VB1Kz6EYM", caption: "（迷你）黄毛丝滑小连招击沉少女心" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1R411znEdm", caption: "老资历李噶高尾奏音展示知识储备" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1EX1Xz2EGL", caption: "这下只能重开了" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1NM1izCECA", caption: "初恋是良药（已百万）" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1nxk9zVEwT", caption: "夸人当如高尾奏音" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1ByCozDEAM", caption: "抓了两年空气后 弄弄终于当面让那位做出一起去瀑布的约定" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1TryNzdEne", caption: "女同事喝过的吸管当然要闻啊" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1K4UyzVE8n", caption: "蹦极真相解禁 0人感到意外" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1H6Suz6E46", caption: "A Song of Romance创作预定" }
     ]
   },
   {
@@ -3730,6 +3856,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "fes",
+    related: [{"type":"live","title":"EVANESCENCE 2026 JAPAN D3","href":"live/index.html#live=6kqxxhlyg3v","image":"images/evanescence kv.webp"}],
     media: [
       { type: "image", src: "../images/evanescence kv.webp" }
     ]
@@ -3772,6 +3899,7 @@ var timelineData = [
     category: "organization",
     description: "在福冈巨蛋举办的ANISAMA，3.13 & 3.14共两日，Mujica出演DAY2",
     tag: "fes",
+    related: [{"type":"live","title":"ANISAMA FUKUOKA 2027","href":"live/index.html#live=tBQsvm5Glmg","image":""}],
     media: [
       { type: "image", src: "../images/asl福冈2027宣传.webp" }
     ]
@@ -3866,6 +3994,7 @@ var timelineData = [
     category: "organization",
     description: "与 反田叶月 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #247","href":"programs/index.html#program=bdtv-0247","image":"images/programs/bdtv-0247-cYKZzTimJcg.webp"}],
     media: [
       { type: "image", src: "../images/邦tv247-01.webp" },
       { type: "image", src: "../images/邦tv247-02.webp" },
@@ -3891,6 +4020,7 @@ var timelineData = [
     category: "organization",
     description: "与 小泽亚李 & 工藤晴香 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #248","href":"programs/index.html#program=bdtv-0248","image":"images/programs/bdtv-0248-STn6YyBIctc.webp"}],
     media: [
       { type: "image", src: "../images/邦tv248-01.webp", caption: "预告宣传照（实为新春大发表会）" },
       { type: "image", src: "../images/邦tv248-02.webp", caption: "预告宣传照（实为新春大发表会）" },
@@ -3911,6 +4041,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #249","href":"programs/index.html#program=bdtv-0249","image":"images/programs/bdtv-0249-OLUqTKHTiHs.webp"}],
     media: [
       { type: "image", src: "../images/邦tv249-01.webp" },
       { type: "image", src: "../images/邦tv249-02.webp" },
@@ -3944,6 +4075,7 @@ var timelineData = [
     category: "personal",
     description: "全出演人员：爱美、西本里美、进藤天音、佐佐木李子、高尾奏音\n佐佐木李子：#バンドリ発表会 来自Mujica的かのん×りこ为大家带来！\n谢谢大家🍁\nPoppin'Party和Morfonica的Live也非常精彩……今后也很期待！\n然后，#AveMujica 的新消息更是接二连三地猛烈袭来！！\n各位共犯者，跟得上吗？\n没关系，没什么好害怕的。。\n让我们一同前行吧。🌙\n高尾奏音：作为丰川祥子／Oblivionis的扮演者出演了 #バンドリ発表会 🌙🩵\n很开心能和大家一起聊聊Live的幕后故事🕊\n也请一定要看看直播回放……🎹\nTV动画「BanG Dream! #AveMujica」的新情报也公开啦🔥\n这是一部连我在演绎角色的过程中，都深深被打动的作品。\n敬请期待播出⚙️\n#バンドリ",
     tag: "business_mjc",
+    related: [{"type":"program","title":"バンドリ！発表会 For 2025","href":"programs/index.html#program=program-20241017-9a990838","image":"images/programs/program-20241017-9a990838-rME42y3ZpT0.webp"}],
     media: [
       { type: "image", src: "../images/20241017-1.webp" },
       { type: "image", src: "../images/20241017-2.webp" },
@@ -3963,6 +4095,7 @@ var timelineData = [
     category: "personal",
     description: "高尾奏音：#バンドリTVLIVE 感谢大家的收看🕊🩵🌙\n很开心能一起回顾 #AveMujicaフリーライブ 的演出🎹\n然后……#アニメムジカ 第6集……⚙️\n大家觉得怎么样呢……？？？\n睦……祥子……爽世……呜呜呜……\n下周，请大家绝对不要移开视线。\n绝对不要。\n#バンドリ #AveMujica\n佐佐木李子：大家一起组成了TGW Group哦🕊️\n就像总是带给大家治愈与活力的爱音一样，凛酱也总能让人感到平静与安心。。♡\n还有一如既往暴走的Mujica二人组あかのん，也谢谢你们啦！！\n#バンドリTV #アニメムジカ #AveMujica #MyGO",
     tag: "business_mjc",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #250","href":"programs/index.html#program=bdtv-0250","image":"images/programs/bdtv-0250-j3mGlDfQCRA.webp"}],
     media: [
       { type: "image", src: "../images/20250206-1.webp" },
       { type: "image", src: "../images/20250206-2.webp" },
@@ -3983,6 +4116,7 @@ var timelineData = [
     category: "organization",
     description: "与 丰田萌绘 & 西尾夕香 & 西本里美 & 樱川惠 & 小日向美香 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #251","href":"programs/index.html#program=bdtv-0251","image":"images/programs/bdtv-0251-9OMHW7B4i-s.webp"}],
     media: [
       { type: "image", src: "../images/邦tv251-01.webp" },
       { type: "image", src: "../images/邦tv251-02.webp" },
@@ -4001,6 +4135,7 @@ var timelineData = [
     category: "organization",
     description: "与 羊宫妃那 & 小日向美香 & 林鼓子 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #252","href":"programs/index.html#program=bdtv-0252","image":"images/programs/bdtv-0252-mRoOpY-YMV4.webp"}],
     media: [
       { type: "image", src: "../images/邦tv252-01.webp" },
       { type: "image", src: "../images/邦tv252-02.webp" },
@@ -4023,6 +4158,7 @@ var timelineData = [
     category: "organization",
     description: "与 青木阳菜 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #253","href":"programs/index.html#program=bdtv-0253","image":"images/programs/bdtv-0253-d9vibdrdt_8.webp"}],
     media: [
       { type: "image", src: "../images/邦tv253-01.webp" },
       { type: "image", src: "../images/邦tv253-02.webp" },
@@ -4042,6 +4178,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #254","href":"programs/index.html#program=bdtv-0254","image":"images/programs/bdtv-0254-dwkRFDqDxMA.webp"}],
     media: [
       { type: "image", src: "../images/邦tv254-01.webp" },
       { type: "image", src: "../images/邦tv254-02.webp" },
@@ -4059,6 +4196,7 @@ var timelineData = [
     category: "organization",
     description: "与 青木阳菜 & 小日向美香 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #256","href":"programs/index.html#program=bdtv-0256","image":"images/programs/bdtv-0256-bfo2iaAx83E.webp"}],
     media: [
       { type: "image", src: "../images/邦tv256-01.webp" },
       { type: "image", src: "../images/邦tv256-02.webp" },
@@ -4077,6 +4215,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #257","href":"programs/index.html#program=bdtv-0257","image":"images/programs/bdtv-0257-N5uRpjMAEqk.webp"}],
     media: [
       { type: "image", src: "../images/邦tv257-01.webp" },
       { type: "image", src: "../images/邦tv257-02.webp" },
@@ -4100,6 +4239,7 @@ var timelineData = [
     category: "organization",
     description: "与 爱美 & 青木阳菜 & 小日向美香 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #259","href":"programs/index.html#program=bdtv-0259","image":"images/programs/bdtv-0259-RvrH8zqE9XA.webp"}],
     media: [
       { type: "image", src: "../images/邦tv259-01.webp" },
       { type: "image", src: "../images/邦tv259-02.webp" },
@@ -4119,6 +4259,7 @@ var timelineData = [
     category: "organization",
     description: "与 进藤天音 & Ayasa 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #261","href":"programs/index.html#program=bdtv-0261","image":"images/programs/bdtv-0261-9Vr0Uhbh_lE.webp"}],
     media: [
       { type: "image", src: "../images/邦tv261-01.webp" },
       { type: "image", src: "../images/邦tv261-02.webp" },
@@ -4136,6 +4277,7 @@ var timelineData = [
     category: "organization",
     description: "与 大冢纱英 & 西本里美 & 林鼓子 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #263","href":"programs/index.html#program=bdtv-0263","image":"images/programs/bdtv-0263-Vw30gdiCQt4.webp"}],
     media: [
       { type: "image", src: "../images/邦tv263-01.webp" },
       { type: "image", src: "../images/邦tv263-02.webp" },
@@ -4154,6 +4296,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #274","href":"programs/index.html#program=bdtv-0274","image":"images/programs/bdtv-0274-NrGBiTE-1Ag.webp"}],
     media: [
       { type: "image", src: "../images/邦tv274-01.webp" },
       { type: "image", src: "../images/邦tv274-02.webp" },
@@ -4181,6 +4324,7 @@ var timelineData = [
     category: "organization",
     description: "与 青木阳菜 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #275","href":"programs/index.html#program=bdtv-0275","image":"images/programs/bdtv-0275-gFbMv5b9gMk.webp"}],
     media: [
       { type: "image", src: "../images/邦tv275-01.webp" },
       { type: "image", src: "../images/邦tv275-02.webp" },
@@ -4199,6 +4343,7 @@ var timelineData = [
     category: "organization",
     description: "与 爱美 & 相羽爱奈 & mika & Raychell & 青木阳菜 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！夏の発表会2025","href":"programs/index.html#program=program-20250814-cbcdb3e1","image":"images/programs/program-20250814-cbcdb3e1-cQikX5GJGFY.webp"}],
     media: [
       { type: "image", src: "../images/节目20250814-01.webp" },
       { type: "image", src: "../images/节目20250814-02.webp" },
@@ -4216,6 +4361,7 @@ var timelineData = [
     category: "organization",
     description: "与 青木阳菜 & 峰月律 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #277","href":"programs/index.html#program=bdtv-0277","image":"images/programs/bdtv-0277-LAbt3Z_J9Eo.webp"}],
     media: [
       { type: "image", src: "../images/邦tv277-01.webp" },
       { type: "image", src: "../images/邦tv277-02.webp" },
@@ -4230,6 +4376,7 @@ var timelineData = [
     category: "organization",
     description: "与 三泽纱千香 & 立石凛 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #285","href":"programs/index.html#program=bdtv-0285","image":"images/programs/bdtv-0285-DntAQOFDX_w.webp"}],
     media: [
       { type: "image", src: "../images/邦tv285-01.webp" },
       { type: "image", src: "../images/邦tv285-02.webp" },
@@ -4244,6 +4391,7 @@ var timelineData = [
     category: "organization",
     description: "与 吉田有里 & 仲町阿拉蕾 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #287","href":"programs/index.html#program=bdtv-0287","image":"images/programs/bdtv-0287-XYoy1ZqNdMM.webp"}],
     media: [
       { type: "image", src: "../images/邦tv287-01.webp" },
       { type: "image", src: "../images/邦tv287-02.webp" },
@@ -4259,6 +4407,7 @@ var timelineData = [
     category: "organization",
     description: "与 Raychell & 纺木吏佐 & 青木阳菜 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #292","href":"programs/index.html#program=bdtv-0292","image":"images/programs/bdtv-0292-aIGG72xVcM0.webp"}],
     media: [
       { type: "image", src: "../images/邦tv292-01.webp" },
       { type: "image", src: "../images/邦tv292-02.webp" },
@@ -4274,6 +4423,7 @@ var timelineData = [
     category: "organization",
     description: "与 仓知玲凤 & 立石凛 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #293","href":"programs/index.html#program=bdtv-0293","image":"images/programs/bdtv-0293-6dNmh8aAaXM.webp"}],
     media: [
       { type: "image", src: "../images/邦tv293-01.webp" },
       { type: "image", src: "../images/邦tv293-02.webp" },
@@ -4288,6 +4438,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #298","href":"programs/index.html#program=bdtv-0298","image":"images/programs/bdtv-0298-9KviJUQu6To.webp"}],
     media: [
       { type: "image", src: "../images/邦tv298-01.webp" },
       { type: "image", src: "../images/邦tv298-02.webp" },
@@ -4305,6 +4456,7 @@ var timelineData = [
     category: "organization",
     description: "与 大桥彩香 & mika & 纺木吏佐 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #303","href":"programs/index.html#program=bdtv-0303","image":"images/programs/bdtv-0303-GcpMVU3d84M.webp"}],
     media: [
       { type: "image", src: "../images/邦tv303-01.webp" },
       { type: "image", src: "../images/邦tv303-02.webp" },
@@ -4320,6 +4472,7 @@ var timelineData = [
     category: "organization",
     description: "与 西尾夕香 & 青木阳菜 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #304","href":"programs/index.html#program=bdtv-0304","image":"images/programs/bdtv-0304-N7oCSdGlCwc.webp"}],
     media: [
       { type: "image", src: "../images/邦tv304-01.webp" },
       { type: "image", src: "../images/邦tv304-02.webp", caption: "官推现场合照" },
@@ -4333,6 +4486,7 @@ var timelineData = [
     category: "organization",
     description: "与 大桥彩香 & mika & 立石凛 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #305","href":"programs/index.html#program=bdtv-0305","image":"images/programs/bdtv-0305-q_48L9fcyzA.webp"}],
     media: [
       { type: "image", src: "../images/邦tv305-01.webp" },
       { type: "image", src: "../images/邦tv305-02.webp" },
@@ -4347,6 +4501,7 @@ var timelineData = [
     category: "organization",
     description: "与 丰田萌绘 & 仲町阿拉蕾 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #308","href":"programs/index.html#program=bdtv-0308","image":"images/programs/bdtv-0308-7ZilCEINkvk.webp"}],
     media: [
       { type: "image", src: "../images/邦tv308-01.webp" },
       { type: "image", src: "../images/邦tv308-02.webp", caption: "官推现场合照" },
@@ -4360,6 +4515,7 @@ var timelineData = [
     category: "organization",
     description: "与 相羽爱奈 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #309","href":"programs/index.html#program=bdtv-0309","image":"images/programs/bdtv-0309-52QoHc_kLjk.webp"}],
     media: [
       { type: "image", src: "../images/邦tv309-01.webp" },
       { type: "image", src: "../images/邦tv309-02.webp" },
@@ -4377,6 +4533,7 @@ var timelineData = [
     category: "organization",
     description: "与 Raychell & 纺木吏佐 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #318","href":"programs/index.html#program=bdtv-0318","image":"images/programs/bdtv-0318-azKiK8UM7DQ.webp"}],
     media: [
       { type: "image", src: "../images/邦tv318-01.webp" },
       { type: "image", src: "../images/邦tv318-02.webp" },
@@ -4394,6 +4551,7 @@ var timelineData = [
     category: "organization",
     description: "与 中上育实 & 宫永野乃花 & 千石由乃 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #320","href":"programs/index.html#program=bdtv-0320","image":"images/programs/bdtv-0320-lmhumAPJLr8.webp"}],
     media: [
       { type: "image", src: "../images/邦tv320-01.webp" },
       { type: "image", src: "../images/邦tv320-02.webp" },
@@ -4411,6 +4569,7 @@ var timelineData = [
     category: "organization",
     description: "与 直田姬奈 & mika & Ayasa & 林鼓子 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE #333","href":"programs/index.html#program=bdtv-0333","image":"images/programs/bdtv-0333-CvajtQ_yXf0.webp"}],
     media: [
       { type: "image", src: "../images/邦tv333-01.webp" },
       { type: "image", src: "../images/邦tv333-02.webp" },
@@ -4425,6 +4584,7 @@ var timelineData = [
     category: "organization",
     description: "与 羊宫妃那 & 宫永野乃花 & 结川麻希 & 菱川花菜 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"「バンドリ！アワーノーツ」リリース日決定特番","href":"programs/index.html#program=program-20260913-88249212","image":"images/programs/program-20260913-88249212-RVxASRpEMQU.webp"}],
     media: [
       { type: "image", src: "../images/节目20260913-01.webp" },
       { type: "image", src: "../images/节目20260913-02.webp" },
@@ -4441,6 +4601,7 @@ var timelineData = [
     category: "organization",
     description: "与 羊宫妃那 & 仲町阿拉蕾 & 药师寺李有 & 橘芽衣 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"「バンドリ！アワーノーツ」リリース直前グローバル特番","href":"programs/index.html#program=program-20260921-a91e9d9a","image":"images/programs/program-20260921-a91e9d9a-GP8Wuv1PAS0.webp"}],
     media: [
       { type: "image", src: "../images/节目20260921-01.webp" },
       { type: "link", url: "https://x.com/sasakirico/status/2102228738910154796", title: "佐佐木李子 X链接" }
@@ -4453,6 +4614,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "album",
+    related: [{"type":"discography","title":"Vertigo","href":"discography/index.html#discography=aZ6RTwAfLRz","image":"images/vertigocover.webp"}],
     media: []
   },
   {
@@ -4462,6 +4624,7 @@ var timelineData = [
     category: "organization",
     description: "「纯粹的灵魂」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 4th single リリース記念ライブ「Anima Incorrupta」","href":"live/index.html#live=lUkSmDeJcrU","image":""}],
     media: []
   },
   {
@@ -4521,6 +4684,7 @@ var timelineData = [
     category: "organization",
     description: "电影『BanG Dream! Ave Mujica prima aurora』卷首特集：佐佐木李子×高尾奏音对谈、制作人员访谈及角色关系图；封面为 Doloris 新绘插图。",
     tag: "book",
+    related: [{"type":"interview","title":"SCREENα vol.10 电影「BanG Dream! Ave Mujica prima aurora」特集 佐佐木李子 x 高尾奏音访谈","href":"interview/index.html#f5ckErYJPuS","image":"images/261016screenvol10弄李访谈-11.webp","translated":true}],
     media: [
       { type: "image", src: "../images/1016SCREENαvol.10.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/2111044307469926488", title: "出处：BanG Dream! 官推" }
@@ -4533,6 +4697,7 @@ var timelineData = [
     category: "organization",
     description: "电影『BanG Dream! Ave Mujica prima aurora』特集：冈田梦以×米泽茜对谈，以及佐佐木李子、渡濑结月、高尾奏音和柿本广大导演访谈；附若叶睦新绘大海报。",
     tag: "book",
+    related: [{"type":"interview","title":"Megami 2026年12月号 电影「BanG Dream! Ave Mujica prima aurora」特集","href":"interview/index.html#YVI5sCAKAiJ","image":"images/megami26年12月刊cover.webp","translated":true}],
     media: [
       { type: "image", src: "../images/1030メガミマガジン12月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/2116138050602578199", title: "出处：BanG Dream! 官推" }
@@ -4557,6 +4722,7 @@ var timelineData = [
     category: "organization",
     description: "电影『BanG Dream! Ave Mujica prima aurora』特集：高尾奏音×渡濑结月对谈，以及佐佐木李子、冈田梦以、米泽茜访谈，介绍电影看点与乐曲；封底为 Oblivionis 新绘插图，附同图海报及 BanG Dream! 系列插图照片卡。",
     tag: "book",
+    related: [{"type":"interview","title":"Animedia 2026年12月号 电影「BanG Dream! Ave Mujica prima aurora」特集","href":"interview/index.html#RVUjb3gBhhx","image":"images/galleryless/animedia202612月刊cover.webp","translated":true}],
     media: [
       { type: "image", src: "../images/1110アニメディア12月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/2120064069940219954", title: "出处：BanG Dream! 官推" }
@@ -4641,6 +4807,7 @@ var timelineData = [
     category: "organization",
     description: "封面及卷首特集聚焦源自 Ave Mujica 的歌声数据库「夢ノ結唱 AVER」：AVER 新绘插图与佐佐木李子共同登上封面，收录李子、相关制作人、Synthesizer V 开发者及 Diggy-MO’ 的访谈。",
     tag: "book",
+    related: [{"type":"interview","title":"Sound & Recording Magazine 2026年2月号「夢ノ結唱 AVER」特集","href":"interview/index.html#NyLKFVW5J3x","image":"images/1225サウンド＆レコーディング・マガジン2月号.webp","translated":true}],
     media: [
       { type: "image", src: "../images/1225サウンド＆レコーディング・マガジン2月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/2004109808086274127", title: "出处：BanG Dream! 官推" }
@@ -4725,6 +4892,7 @@ var timelineData = [
     category: "organization",
     description: "TV 动画「BanG Dream! Ave Mujica」特集，收录佐佐木李子访谈，回顾迎来结局的动画。",
     tag: "book",
+    related: [{"type":"interview","title":"Animage 2025 年 5 月号『BanG Dream! Ave Mujica』佐佐木李子访谈","href":"interview/index.html#2FZYuy0M8SZ","image":"images/202505Animage访谈-cover.webp","translated":false}],
     media: [
       { type: "image", src: "../images/0410アニメージュ5月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1910255299971457482", title: "出处：BanG Dream! 官推" }
@@ -4737,6 +4905,7 @@ var timelineData = [
     category: "organization",
     description: "TV 动画「BanG Dream! Ave Mujica」完结特集，收录出演声优访谈、柿本广大导演的分集解说及新绘插页海报。",
     tag: "book",
+    related: [{"type":"interview","title":"Animedia 2025年5月号「至臻假面舞会背后的赎罪与告白，随后——」访谈花絮","href":"interview/index.html#XXK9G8ZtCAS","image":"images/202505Animedia访谈-cover.webp","translated":false}],
     media: [
       { type: "image", src: "../images/0410アニメディア5月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1910173390712811555", title: "出处：BanG Dream! 官推" }
@@ -4761,6 +4930,7 @@ var timelineData = [
     category: "organization",
     description: "TV 动画「BanG Dream! Ave Mujica」特集，收录佐佐木李子、冈田梦以、米泽茜的访谈。",
     tag: "book",
+    related: [{"type":"interview","title":"Animage 2025年4月号「大幕再度升起」冈田梦以、米泽茜、佐佐木李子访谈","href":"interview/index.html#1IJVJGuLV6l","image":"images/galleryless/202504Animage访谈-01.webp","translated":false}],
     media: [
       { type: "image", src: "../images/0310アニメージュ4月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1899009858642579854", title: "出处：BanG Dream! 官推" }
@@ -4773,6 +4943,7 @@ var timelineData = [
     category: "organization",
     description: "TV 动画「BanG Dream! Ave Mujica」封面及卷首特集，收录出演声优、柿本广大导演与 Diggy-MO’ 的访谈，附三次元制作的新绘海报。",
     tag: "book",
+    related: [{"type":"interview","title":"Animedia 2025年4月号 『BanG Dream! Ave Mujica』卷首大特集","href":"interview/index.html#GD4zoTUXJoV","image":"images/0310アニメディア4月号.webp","translated":false}],
     media: [
       { type: "image", src: "../images/0310アニメディア4月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1898992215462187287", title: "出处：BanG Dream! 官推" }
@@ -4785,6 +4956,7 @@ var timelineData = [
     category: "organization",
     description: "TV 动画「BanG Dream! Ave Mujica」封面及卷首特集，收录柿本广大导演访谈，以及渡濑结月、高尾奏音、小日向美香的座谈；封面为若叶睦与长崎素世的新绘插图。",
     tag: "book",
+    related: [{"type":"interview","title":"Megami 2025年4月号『BanG Dream! Ave Mujica』特集　渡濑结月 × 高尾奏音 × 小日向美香座谈会","href":"interview/index.html#9TlREJoMwD0","image":"images/0228メガミマガジン4月号.webp","translated":false}],
     media: [
       { type: "image", src: "../images/0228メガミマガジン4月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1897195383610302471", title: "出处：BanG Dream! 官推" }
@@ -4797,6 +4969,7 @@ var timelineData = [
     category: "organization",
     description: "收录 TV 动画「BanG Dream! Ave Mujica」看点介绍及高尾奏音访谈。",
     tag: "book",
+    related: [{"type":"interview","title":"Newtype 2025 年 3 月号「BanG Dream! Ave Mujica」特集　高尾奏音谈丰川祥子的心愿","href":"interview/index.html#XWC9TpoB8FH","image":"images/202503Newtype访谈-cover.webp","translated":false}],
     media: [
       { type: "image", src: "../images/0210ニュータイプ3月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1888853083624788106", title: "出处：BanG Dream! 官推" }
@@ -4809,6 +4982,7 @@ var timelineData = [
     category: "organization",
     description: "TV 动画「BanG Dream! Ave Mujica」特集，收录冈田梦以与林鼓子的对谈，以及新绘插页海报。",
     tag: "book",
+    related: [{"type":"interview","title":"Animedia 2025年3月号 冈田梦以 × 林鼓子访谈","href":"interview/index.html#z5RoHHmRCQl","image":"images/202503Animedia访谈-cover.webp","translated":false}],
     media: [
       { type: "image", src: "../images/0210アニメディア3月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1888830255340937399", title: "出处：BanG Dream! 官推" }
@@ -4833,6 +5007,7 @@ var timelineData = [
     category: "organization",
     description: "Ave Mujica 五位成员登上封面及卷首特集，收录关于 TV 动画「BanG Dream! Ave Mujica」与乐队活动的访谈，以及全新拍摄的写真。",
     tag: "book",
+    related: [{"type":"interview","title":"Voice Febri Vol.1 杂志全员访谈","href":"interview/index.html#wlMKzDwspiJ","image":"images/voicefebrivol116.webp","translated":true}],
     media: [
       { type: "image", src: "../images/0131VOICEFebrivol.1.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1885231152895844603", title: "出处：BanG Dream! 官推" }
@@ -4857,6 +5032,7 @@ var timelineData = [
     category: "organization",
     description: "TV 动画「BanG Dream! Ave Mujica」封底及卷末特集：高尾奏音写真与访谈、柿本广大导演的剧情解说；封底为丰川祥子新绘插图，附同图插页海报。",
     tag: "book",
+    related: [{"type":"interview","title":"“我当时很想告诉祥子，其实身边的人还可以帮你更多呀” TVガイド A Stars vol.06 高尾奏音访谈","href":"interview/index.html#jMMYWoo7SyP","image":"images/galleryless/astarsvol6cover.webp","translated":true}],
     media: [
       { type: "image", src: "../images/0123TVガイドAStarsvol.06.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1882360161928654979", title: "出处：BanG Dream! 官推" }
@@ -4869,6 +5045,7 @@ var timelineData = [
     category: "organization",
     description: "TV 动画「BanG Dream! Ave Mujica」特集，收录渡濑结月访谈及 Mortis 的新绘插页海报。",
     tag: "book",
+    related: [{"type":"interview","title":"Animedia 2025年2月号「也让我看看你苦涩的那一面！」渡濑结月访谈","href":"interview/index.html#7cN07OMmRb5","image":"images/202502Animedia访谈-cover.webp","translated":true}],
     media: [
       { type: "image", src: "../images/0109アニメディア2月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1877233843696292129", title: "出处：BanG Dream! 官推" }
@@ -4881,6 +5058,7 @@ var timelineData = [
     category: "organization",
     description: "TV 动画「BanG Dream! Ave Mujica」特集，收录高尾奏音与渡濑结月访谈，以及 Oblivionis 与 Mortis 的新绘插图。",
     tag: "book",
+    related: [{"type":"interview","title":"Animage 2025年2月号「两人的归属之处」高尾奏音 × 渡濑结月访谈","href":"interview/index.html#IkCzVTtVY2g","image":"images/galleryless/0109アニメージュ2月号cover.webp","translated":true}],
     media: [
       { type: "image", src: "../images/0109アニメージュ2月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1877196094888681863", title: "出处：BanG Dream! 官推" }
@@ -5002,6 +5180,7 @@ var timelineData = [
     category: "organization",
     description: "Ave Mujica 登上双封面及卷末特集，收录五位成员的写真与访谈，在首场 Live 前分享对乐队和成员的想法；附 Ave Mujica 封面插图 B2 海报。",
     tag: "book",
+    related: [{"type":"interview","title":"月刊ブシロード2024年2月号 杂志全员访谈","href":"interview/index.html#MX8CI0pi7ii","image":"images/galleryless/月刊bushiroad202402访谈cover.webp","translated":true}],
     media: [
       { type: "image", src: "../images/0106月刊ブシロード2月号.webp" },
       { type: "link", url: "https://x.com/bang_dream_info/status/1738034807140155531", title: "出处：BanG Dream! 官推" }
@@ -5027,6 +5206,7 @@ var timelineData = [
     category: "organization",
     description: "ベストアーティスト是日本电视台自2001年起每年播出的大型年末音乐特别节目，也是日本年末最具代表性的音乐节目之一。",
     tag: "fes",
+    related: [{"type":"live","title":"ベストアーティスト 2026","href":"live/index.html#live=KmtnHKRAOZm","image":"images/bestartist2026kv.webp"}],
     media: [
       { type: "image", src: "../images/bestartist2026宣传.webp" },
       { type: "image", src: "../images/bestartist2026kv.webp" }
@@ -5062,7 +5242,13 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "offline",
-    media: []
+    media: [
+      { type: "image", src: "../images/agf-korea-20261206-watase-01.webp", caption: "渡濑结月在 AGF 2026 会场" },
+      { type: "image", src: "../images/agf-korea-20261206-watase-02.webp", caption: "渡濑结月在「BanG Dream! Our Notes」展位" },
+      { type: "image", src: "../images/agf-korea-20261206-watase-03.webp", caption: "特别舞台结束后与现场观众合影" },
+      { type: "link", url: "https://x.com/Watase_Yuzuki/status/2129477258893197502", title: "渡濑结月 X链接" },
+      { type: "link", url: "https://x.com/AGF_Korea/status/2129470559843160166", title: "AGF KOREA 官方 X链接" }
+    ]
   },
   {
     hash_id: "pl8Lhs0z9Of",
@@ -5124,6 +5310,7 @@ var timelineData = [
     category: "organization",
     description: "与 凉泉樱花 & 菱川花菜 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！TV LIVE 2026 #344","href":"programs/index.html#program=bdtv-0344","image":"images/programs/bdtv-0344-aiQrEDQJQy4.webp"}],
     media: [
       { type: "image", src: "../images/邦tv344-01.webp" },
       { type: "image", src: "../images/邦tv344-02.webp", caption: "官推现场合照" },
@@ -5137,6 +5324,7 @@ var timelineData = [
     category: "organization",
     description: "收录2025年4月26日·27日在Kアリーナ横浜举办的MyGO!!!!!×Ave Mujica 合同Live「わかれ道の、その先へ」的映像",
     tag: "album",
+    related: [{"type":"discography","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」Blu-ray","href":"discography/index.html#discography=UTJ9BOGCLxX","image":"images/横k鸡狗1bd完全版.webp"},{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」DAY1 : Petrichor","href":"live/index.html#live=yNNdfPu4f4B","image":"images/鸡狗1横k kv.webp"},{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」DAY2 : Geosmin","href":"live/index.html#live=ZY6XWwgiPC7","image":"images/鸡狗1横k kv.webp"}],
     media: [
       { type: "image", src: "../images/横k鸡狗1bd完全版.webp", caption: "封面" }
     ]
@@ -5148,6 +5336,7 @@ var timelineData = [
     category: "organization",
     description: "收录2025年10月11日·12日在梅赛德斯-奔驰文化中心 （Mercedes-Benz Arena）举办的MyGO!!!!!×Ave Mujica 合同Live「分歧路口，前途漫漫」上海追加公演的映像",
     tag: "album",
+    related: [{"type":"discography","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」上海追加公演 Blu-ray","href":"discography/index.html#discography=C7w9syxQJQN","image":"images/梅奔鸡狗1bdbox.webp"},{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」上海追加公演 DAY1 : Petrichor","href":"live/index.html#live=jfgTjcYZTf4","image":"images/鸡狗1上海 kv.webp"},{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」上海追加公演 DAY2 : Geosmin","href":"live/index.html#live=u7cOTddR25p","image":"images/鸡狗1上海 kv.webp"}],
     media: [
       { type: "image", src: "../images/梅奔鸡狗1bdbox.webp", caption: "封面" }
     ]
@@ -5159,6 +5348,7 @@ var timelineData = [
     category: "organization",
     description: "收录2026年3月1日在Kアリーナ横浜举办的MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」的映像",
     tag: "album",
+    related: [{"type":"discography","title":"MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」","href":"discography/index.html#discography=ytwmh2wAI72","image":"images/横k鸡狗2bd通常.webp"},{"type":"live","title":"MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」","href":"live/index.html#live=gCQKj5kbxk3","image":"images/横k鸡狗2 kv.webp"}],
     media: [
       { type: "image", src: "../images/横k鸡狗2bd通常.webp", caption: "封面" }
     ]
@@ -5170,6 +5360,7 @@ var timelineData = [
     category: "organization",
     description: "收录了2026年2月28日在Kアリーナ横浜举办的『BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」』的映像",
     tag: "album",
+    related: [{"type":"discography","title":"BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」Blu-ray","href":"discography/index.html#discography=kfVEilzghhw","image":"images/十周年bdcover.webp"},{"type":"live","title":"BanG Dream! 10th Anniversary LIVE「In the name of BanG Dream!」","href":"live/index.html#live=aVUA8584b3D","image":"images/邦邦10周年 kv.webp"}],
     media: [
       { type: "image", src: "../images/十周年bdcover.webp", caption: "封面" }
     ]
@@ -5181,6 +5372,7 @@ var timelineData = [
     category: "organization",
     description: "收录了电影『BanG Dream! Ave Mujica prima aurora』，除本篇外，还收录了Ave Mujica观影礼仪讲座、特别舞台问候声优谈话节目（Blu-ray ver.）",
     tag: "album",
+    related: [{"type":"discography","title":"映画「BanG Dream! Ave Mujica prima aurora」Blu-ray","href":"discography/index.html#discography=rkDz36O6etV","image":"images/电影bdcover.webp"}],
     media: [
       { type: "image", src: "../images/电影bdcover.webp", caption: "封面" }
     ]
@@ -5192,6 +5384,7 @@ var timelineData = [
     category: "organization",
     description: "收录了2026年4月11日在台北・大佳河濱公園举办的BanG Dream! Special LIVE in TAIPEI DAY1 : MyGO!!!!!×Ave Mujica「“moment / memory”」的映像",
     tag: "album",
+    related: [{"type":"discography","title":"MyGO!!!!!×Ave Mujica ツーマンライブ「“moment / memory”」台北追加公演 Blu-ray","href":"discography/index.html#discography=e14CA4T8Qdb","image":"images/台鸡狗2cover.webp"},{"type":"live","title":"BanG Dream! Special LIVE in TAIPEI DAY1 : MyGO!!!!!×Ave Mujica「\"moment / memory\"」","href":"live/index.html#live=1FV5SUvHggy","image":"images/台北鸡狗2 kv.webp"}],
     media: [
       { type: "image", src: "../images/台鸡狗2cover.webp", caption: "封面" }
     ]
@@ -5203,6 +5396,7 @@ var timelineData = [
     category: "organization",
     description: "收录了2026年8月8日·9日在台北・國立體育大學綜合體育館（林口體育館）举办的Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演的映像",
     tag: "album",
+    related: [{"type":"discography","title":"Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 Blu-ray","href":"discography/index.html#discography=3Xlwdf1MEM6","image":"images/台北鸡巡bdcover.webp"},{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 DAY1","href":"live/index.html#live=ZpjdS8wLLvC","image":"images/exitus kv.webp"},{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 DAY2","href":"live/index.html#live=rBpIqAXDMLv","image":"images/exitus kv.webp"}],
     media: [
       { type: "image", src: "../images/台北鸡巡bdcover.webp", caption: "封面" }
     ]
@@ -5394,7 +5588,9 @@ var timelineData = [
       { type: "image", src: "../images/kanon-cafe-20261213-01.webp", caption: "节目官方合照" },
       { type: "image", src: "../images/kanon-cafe-20261213-02.webp", caption: "节目官方合照" },
       { type: "link", url: "https://x.com/kanon_cafe/status/2131403730990125159", title: "节目官方 X链接①" },
-      { type: "link", url: "https://x.com/kanon_cafe/status/2132128115388461313", title: "节目官方 X链接②" }
+      { type: "link", url: "https://x.com/kanon_cafe/status/2132128115388461313", title: "节目官方 X链接②" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV197UxziEyJ", caption: "根本没有这样的卡拉OK" },
+      { type: "video", src: "https://player.bilibili.com/player.html?bvid=BV1odSFzBE3S", caption: "根本没有拉链在前面的裙子" }
     ]
   },
   {
@@ -5404,6 +5600,7 @@ var timelineData = [
     category: "organization",
     description: "与 橘芽衣 & 远野光 & 立石凛 & 峰月律 & 药师寺李有 & 凉泉樱花 共同出演",
     tag: "program",
+    related: [{"type":"program","title":"~BanG Dream! Our Notes~ だんらんTV！ 第2回","href":"programs/index.html#program=program-20261226-6a5bb701","image":"images/programs/program-20261226-6a5bb701-6TjIh-Ldc58.webp"}],
     media: [
       { type: "image", src: "../images/节目20261226-01.webp" },
       { type: "image", src: "../images/节目20261226-02.webp" },
@@ -5432,6 +5629,7 @@ var timelineData = [
     category: "organization",
     description: "出演者：立石凛、青木阳菜、小日向美香、佐佐木李子、渡濑结月、高尾奏音",
     tag: "program",
+    related: [{"type":"program","title":"TVアニメ「BanG Dream! MyGO!!!!! // Ave Mujica」新春特番","href":"programs/index.html#program=program-20270108-62b8e76c","image":""}],
     media: []
   },
   {
@@ -5441,6 +5639,7 @@ var timelineData = [
     category: "personal",
     description: "",
     tag: "business_mjc",
+    related: [{"type":"program","title":"バンドリ！TV LIVE 2027 #347","href":"programs/index.html#program=bdtv-0347","image":"images/programs/bdtv-0347-SY5MojWDFYk.webp"}],
     media: []
   },
   {
@@ -5462,6 +5661,7 @@ var timelineData = [
     media: [
       { type: "image", src: "../images/1225メガミマガジン2027年2月号.webp", caption: "2027年2月号封面" },
       { type: "image", src: "../images/1225メガミマガジン2027年2月号双人海报.webp", caption: "三角初华与丰川祥子双人海报（局部）" },
+      { type: "image", src: "../images/1225メガミマガジン2027年2月号双人海报全图.webp", caption: "三角初华与丰川祥子双人海报（全图扫图）" },
       { type: "link", url: "https://animeanime.jp/article/2026/12/23/105892.html", title: "出处：メガミマガジン编辑部" }
     ]
   },
@@ -5472,6 +5672,7 @@ var timelineData = [
     category: "organization",
     description: "Ave Mujica 翻唱 MyGO!!!!! 的「潜在表明」。作为新春挑战 Live 课题曲，12 月 29 日 15:00（日本时间）在「BanG Dream! Our Notes」上线。同期 MyGO!!!!! 翻唱「黒のバースデイ」。",
     tag: "single",
+    related: [{"type":"song","title":"潜在表明","href":"songs/index.html#song=MoNdVNSFcF7","image":"images/潜在表明cover.webp"}],
     media: [
       { type: "image", src: "../images/潜在表明-乐曲公告.webp", caption: "「潜在表明（Ave Mujica ver.）」制作名单" },
       { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-20", title: "出处：BanG Dream! Our Notes" }
@@ -5482,14 +5683,14 @@ var timelineData = [
     date: "2026/12/29",
     title: "BanG Dream! Our Notes「Miracle Star Fes」",
     category: "organization",
-    description: "首次 Miracle Star Fes 于 2026 年 12 月 29 日 14:00 至 2027 年 1 月 2 日 13:59（北京时间）开放。SSR 成员出现概率为平时的两倍。\n本期限定 SSR 成员为 Oblivionis（丰川祥子）和高松灯，限定 SSR 留影为 Amoris（祐天寺若麦）和椎名立希。",
+    description: "首次「Miracle Star Fes 27 Winter 招募」于 2026 年 12 月 29 日 14:00 开启，至 2027 年 1 月 2 日 13:59 结束（北京时间）。期间 SSR 成员的出现概率为平时的两倍。",
     tag: "game",
     media: [
       { type: "image", src: "../images/Miracle Star Fes-01.webp", caption: "首次 Miracle Star Fes 招募时间及规则" },
-      { type: "image", src: "../images/Miracle Star Fes-02.webp", caption: "限定招募成员 SSR Oblivionis" },
-      { type: "image", src: "../images/Miracle Star Fes-03.webp", caption: "限定招募留影 SSR Amoris" },
-      { type: "image", src: "../images/Miracle Star Fes-04.webp", caption: "限定招募成员 SSR 高松灯" },
-      { type: "image", src: "../images/Miracle Star Fes-05.webp", caption: "限定招募留影 SSR 椎名立希" },
+      { type: "image", src: "../images/Miracle Star Fes-02.webp", caption: "限定招募成员 SSR Oblivionis「纵使背离，依旧向前」" },
+      { type: "image", src: "../images/Miracle Star Fes-03-full.webp", caption: "限定招募留影 SSR Amoris「浸染炽热的面容」" },
+      { type: "image", src: "../images/Miracle Star Fes-04.webp", caption: "限定招募成员 SSR 高松灯「纵使迷惘，依旧向前」" },
+      { type: "image", src: "../images/Miracle Star Fes-05-full.webp", caption: "限定招募留影 SSR 椎名立希「此刻，拼尽全力」" },
       { type: "link", url: "https://bang-dream-on.bushimo.jp/news/post-20", title: "出处：BanG Dream! Our Notes" },
       { type: "link", url: "https://www.bilibili.com/opus/1286139984896589833", title: "国际服新年版本活动日历" }
     ]
@@ -5501,6 +5702,7 @@ var timelineData = [
     category: "organization",
     description: "Ave Mujica 翻唱弌誠的「モエチャッカファイア」。1 月 2 日 0:00 开始数字配信，15:00 在「BanG Dream! Our Notes」新春翻唱活动中上线（均为日本时间）。",
     tag: "single",
+    related: [{"type":"song","title":"モエチャッカファイア","href":"songs/index.html#song=ED0UBFs74rP","image":"images/モエチャッカファイアcover.webp"}],
     media: [
       { type: "image", src: "../images/モエチャッカファイアcover.webp", caption: "数字单曲封面" },
       { type: "link", url: "https://bushiroad-music.com/musics/moechakkafire/", title: "出处：ブシロードミュージック" },
@@ -5515,6 +5717,7 @@ var timelineData = [
     category: "organization",
     description: "主持：佐佐木李子（三角初华役）\n首期嘉宾：药师寺李有（汐见萤役）\n\n1 月 8 日 20:00～20:30 在 TOKYO FM 播出，1 月 9 日 13:00 起在響 -HiBiKi Radio Station- 配信（日本时间）。",
     tag: "program",
+    related: [{"type":"program","title":"バンドリ！アワーノーツオンエアー！ 第1回","href":"programs/index.html#program=ournotes-onair-0001","image":"images/programs/ournotes-onair-0001-guest.webp"}],
     media: [
       { type: "image", src: "../images/programs/ournotes-onair-0001-guest.webp", caption: "首期宣传图｜主持：佐佐木李子　嘉宾：药师寺李有" },
       { type: "image", src: "../images/programs/ournotes-onair-0001.webp", caption: "节目主视觉" },
@@ -5768,15 +5971,23 @@ var timelineData = [
     date: "2026/12/25",
     title: "佐佐木李子 观看 高尾奏音首次出演的音乐剧「灰姑娘」",
     category: "personal",
-    description: "佐佐木李子：圣诞节那天，我去看了音乐剧『灰姑娘』🏰✨\n那段时光好温柔、好温暖，闪闪发光的。。无论是表演、歌声还是舞蹈都特别棒，一下子就被带进了童话世界！\nのん演的灰姑娘，又可爱又漂亮，让我完全移不开眼。。!!👑\n成了一段难忘的回忆！\n回复|高尾奏音：真的太谢谢你啦～（ ;  ; ）！✨\n译注：原文为「ありがぴほんとに〜（ ;  ; ）！✨」。\n「ありがぴ」是「ありがとう」（谢谢）的可爱变体，语气亲昵，带点撒娇的感觉。",
+    description: "佐佐木李子：圣诞节那天，我去看了音乐剧『灰姑娘』🏰✨\n那段时光好温柔、好温暖，闪闪发光的。。无论是表演、歌声还是舞蹈都特别棒，一下子就被带进了童话世界！\nのん演的灰姑娘，又可爱又漂亮，让我完全移不开眼。。!!👑\n成了一段难忘的回忆！\n回复|高尾奏音：真的太谢谢你啦～（ ;  ; ）！✨\n译注：原文为「ありがぴほんとに〜（ ;  ; ）！✨」。\n「ありがぴ」是「ありがとう」（谢谢）的可爱变体，语气亲昵，带点撒娇的感觉。\n回复|佐佐木李子：你就是灰姑娘本人呀。。👸🏻✨我从头到尾都看得眼泪汪汪的。\n还想再看のん演音乐剧!!",
     tag: "private",
     media: [
       { type: "image", src: "../images/20261225-cinderella-01.webp" },
       { type: "image", src: "../images/20261225-cinderella-02.webp", caption: "高尾奏音的妆造展示&结月、梦以也去观看了" },
-      { type: "link", url: "https://x.com/sasakirico/status/2137747291633238407", title: "佐佐木李子 X链接" },
-      { type: "link", url: "https://x.com/Kanon_Takao/status/2137766682752176410", title: "高尾奏音 X回复" },
+      { type: "link", url: "https://x.com/sasakirico/status/2137840124688019810", title: "佐佐木李子 X回复" },
       { type: "link", url: "https://x.com/Kanon_Takao/status/2137736378431746444", title: "高尾奏音 X链接（合照）" }
     ]
+  },
+  {
+    hash_id: "UiZOm12Ydeg",
+    date: "2027/1/2",
+    title: "佐佐木李子 出演 「望月理恵のエンタメ☆カフェ」『BanG Dream! MyGO!!!!! // Ave Mujica』新春スペシャル！",
+    category: "organization",
+    description: "与 小日向美香 共同出演",
+    tag: "program",
+    media: []
   },
   {
     hash_id: "Fw4d2gH0TMY",
@@ -5785,6 +5996,7 @@ var timelineData = [
     category: "organization",
     description: "首次海外演唱会 官方精选切片「Ave Mujica」",
     tag: "fes",
+    related: [{"type":"live","title":"BILIBILI MACRO LINK 2024 DAY1","href":"live/index.html#live=KFsoVe6eUZD","image":"images/bml2024 kv.webp"},{"type":"live","title":"BILIBILI MACRO LINK 2024 DAY2","href":"live/index.html#live=UV4LeIl0gsu","image":"images/bml2024 kv.webp"}],
     media: [
       { type: "image", src: "../images/bml2024.webp", caption: "BML 2024" },
       { type: "link", url: "https://www.bilibili.com/video/BV1P142187fx", title: "Ave Mujica 在线观看" }
@@ -5797,6 +6009,7 @@ var timelineData = [
     category: "organization",
     description: "横K举办的MyGO!!!!! x Ave Mujica 第一次合同Live Sumimi暖场 CRYCHIC限定复活",
     tag: "bandori_fes",
+    related: [{"type":"interview","title":"「わかれ道の、その先へ」 CONCEPT PHOTOBOOK访谈 Ave Mujica部分","href":"interview/index.html#hloIGz0UBX8","image":"images/横k鸡狗1场刊02.webp","translated":true},{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」DAY1 : Petrichor","href":"live/index.html#live=yNNdfPu4f4B","image":"images/鸡狗1横k kv.webp"},{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」DAY2 : Geosmin","href":"live/index.html#live=ZY6XWwgiPC7","image":"images/鸡狗1横k kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/横k鸡狗1logo.webp", caption: "横K合同Live Logo" },
       { type: "image", src: "../images/鸡狗1横k kv.webp", caption: "横K合同Live 主视图" },
@@ -5811,6 +6024,7 @@ var timelineData = [
     category: "organization",
     description: "第二次参加BML 官方精选切片「KiLLKiSS」",
     tag: "fes",
+    related: [{"type":"live","title":"BILIBILI MACRO LINK 2025 DAY2","href":"live/index.html#live=u8D164bh4Qj","image":"images/bml2025 kv.webp"},{"type":"live","title":"BILIBILI MACRO LINK 2025 DAY3","href":"live/index.html#live=degh8ZwDaQA","image":"images/bml2025 kv.webp"}],
     media: [
       { type: "image", src: "../images/bml2025宣传图.webp" },
       { type: "link", url: "https://www.bilibili.com/video/BV1Ac8yzxERF", title: "在线观看（仅kk）" }
@@ -5823,6 +6037,7 @@ var timelineData = [
     category: "organization",
     description: "「新的历史」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 5th LIVE「Nova Historia」DAY1","href":"live/index.html#live=Yo2h7VNdBuH","image":"images/5th kv.webp"},{"type":"live","title":"Ave Mujica 5th LIVE「Nova Historia」DAY2","href":"live/index.html#live=HK5tJ9ottPW","image":"images/5th kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/5thlogo原图.webp", caption: "5th Live Logo" },
       { type: "image", src: "../images/5th kv.webp", caption: "5th Live 主视图" },
@@ -5837,6 +6052,7 @@ var timelineData = [
     category: "organization",
     description: "于上海 梅赛德斯-奔驰文化中心 （Mercedes-Benz Arena）举办的演出",
     tag: "bandori_fes",
+    related: [{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」上海追加公演 DAY1 : Petrichor","href":"live/index.html#live=jfgTjcYZTf4","image":"images/鸡狗1上海 kv.webp"},{"type":"live","title":"MyGO!!!!!×Ave Mujica 合同ライブ「わかれ道の、その先へ」上海追加公演 DAY2 : Geosmin","href":"live/index.html#live=u7cOTddR25p","image":"images/鸡狗1上海 kv.webp"}],
     media: [
       { type: "image", src: "../images/鸡狗1上海 kv.webp" },
       { type: "link", url: "https://www.acfun.cn/v/ac48832641", title: "D1 在线观看" },
@@ -5850,6 +6066,7 @@ var timelineData = [
     category: "organization",
     description: "「出口」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY1","href":"live/index.html#live=jW70ATvaZuV","image":"images/exitus kv.webp"},{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」-FINAL- DAY2","href":"live/index.html#live=NTQrfXPOAaM","image":"images/exitus kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/exituslogo彩.webp" },
       { type: "image", src: "../images/exitus kv.webp" },
@@ -5864,6 +6081,7 @@ var timelineData = [
     category: "organization",
     description: "「出口」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 DAY1","href":"live/index.html#live=ZpjdS8wLLvC","image":"images/exitus kv.webp"},{"type":"live","title":"Ave Mujica LIVE TOUR 2026「Exitus」台北追加公演 DAY2","href":"live/index.html#live=rBpIqAXDMLv","image":"images/exitus kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/exituslogo彩.webp" },
       { type: "image", src: "../images/exitus kv.webp" }
@@ -5876,6 +6094,7 @@ var timelineData = [
     category: "organization",
     description: "「美德」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 7th LIVE「Virtus」DAY1","href":"live/index.html#live=yPOxcgGp2NS","image":"images/7th kv.webp"},{"type":"live","title":"Ave Mujica 7th LIVE「Virtus」DAY2","href":"live/index.html#live=KVE10m2QHkq","image":"images/7th kv.webp"}],
     media: [
       { type: "image", src: "../images/logo/7thlivelogo.webp", caption: "7th Live Logo" },
       { type: "image", src: "../images/7th kv.webp", caption: "7th Live 主视图" }
@@ -5888,6 +6107,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "fes",
+    related: [{"type":"live","title":"EVANESCENCE 2026 JAPAN D1","href":"live/index.html#live=9uutag7Ptje","image":"images/evanescence kv.webp"},{"type":"live","title":"EVANESCENCE 2026 JAPAN D2","href":"live/index.html#live=mlKFshNCece","image":"images/evanescence kv.webp"}],
     media: [
       { type: "image", src: "../images/evanescence kv.webp" }
     ]
@@ -5899,6 +6119,7 @@ var timelineData = [
     category: "organization",
     description: "「命运的分岔点」",
     tag: "oml",
+    related: [{"type":"live","title":"Ave Mujica 8th LIVE「Discrimen Fati」DAY1","href":"live/index.html#live=PHSCfEkioSZ","image":""},{"type":"live","title":"Ave Mujica 8th LIVE「Discrimen Fati」DAY2","href":"live/index.html#live=7okE5Vp26of","image":""}],
     media: []
   },
   {
@@ -5908,6 +6129,7 @@ var timelineData = [
     category: "organization",
     description: "",
     tag: "bandori_fes",
+    related: [{"type":"live","title":"ブシロード20周年記念ライブ DAY1","href":"live/index.html#live=Qq9PagSPw7H","image":"images/logo/武士道20周年d1.webp"},{"type":"live","title":"ブシロード20周年記念ライブ DAY2","href":"live/index.html#live=BxbnoThKtox","image":"images/logo/武士道20周年d2.webp"}],
     media: []
   },
   {

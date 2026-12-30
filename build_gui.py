@@ -531,6 +531,10 @@ def run_update(selected_modules, do_webp, log_func):
 
         try:
             sheets = wb.sheetnames
+            # Detail IDs, cover images and translation flags also feed the timeline.
+            archives = {"songs", "lives", "discography_releases", "programs", "interview"}
+            if "timeline" in sheets and "timeline" not in selected_modules and archives.intersection(selected_modules):
+                selected_modules = [*selected_modules, "timeline"]
             for mod_id in selected_modules:
                 label = MODULE_NAMES.get(mod_id, mod_id)
 

@@ -415,10 +415,7 @@ def new_timeline_sources(wb):
             yield dict(row, ref=date.split(" ~ ")[0] + " | " + title)
 
 
-def resolve_something_new(wb, raw):
-    """从工作簿解析最新收录，详情链接与全站索引共用同一编号。"""
-    truthy = ("1", "true", "yes", "y", "是", "有")
-    active = {row.get("content_type", "").lower() for row in raw if row.get("show", "").lower() in truthy}
+def detail_indexes(wb, active):
     source_rows = {
         "song": (lambda: read_sheet(wb, "songs"), "song_name"),
         "live": (lambda: read_sheet(wb, "lives"), "live_name"),
@@ -447,6 +444,66 @@ def resolve_something_new(wb, raw):
         indexes[content_type] = index
         duplicates[content_type] = duplicate_keys
 
+    return indexes, duplicates
+
+
+def detail_target(content_type, content_ref, source):
+    if content_type == "song":
+        title = source.get("song_name_jp", "").strip() or content_ref
+        meta = [source.get("album", "").strip(), source.get("album_year", "").strip()]
+        image = source.get("cover", "")
+        item_id = hash_id(content_ref, source.get("song_name_jp", ""), normalize_date(source.get("release_date", "")))
+    elif content_type == "live":
+        title = content_ref
+        meta = [normalize_date(source.get("live_date", "")), source.get("live_venue", "").strip()]
+        image = source.get("kv", "").strip() or source.get("poster", "")
+        item_id = hash_id(content_ref, *meta)
+    elif content_type == "discography":
+        title = source.get("title_jp", "").strip() or source.get("title", "").strip() or content_ref
+        meta = [source.get("type", "").strip(), normalize_date(source.get("release_date", ""))]
+        image = source.get("cover", "")
+        item_id = hash_id(source.get("title", ""), source.get("title_jp", ""), meta[1])
+    elif content_type == "timeline":
+        title = source["title"]
+        meta = ["弄李" if source["category"] == "personal" else "乐队", source["date"]]
+        image = source["image"]
+        item_id = source["id"]
+    elif content_type == "program":
+        title = source.get("title") or " ".join(filter(None, (source["program"], source.get("episode"))))
+        meta = [source["program"], source.get("episode", ""), normalize_date(source.get("date", ""))]
+        image = source.get("cover", "")
+        item_id = content_ref
+    elif content_type == "gallery":
+        title = source.get("title") or os.path.basename(content_ref)
+        meta = [normalize_date(source.get("date", ""))]
+        image = content_ref
+        item_id = hash_id(content_ref)
+    else:
+        title = content_ref
+        meta = [source.get("interviewee", "").strip(), normalize_date(source.get("date", ""))]
+        image = source.get("poster", "")
+        item_id = hash_id(title, source.get("interviewee", ""), source.get("date", ""))
+
+    directory = {"song": "songs", "program": "programs"}.get(content_type, content_type)
+    anchor = "" if content_type == "interview" else content_type + "="
+    href = f"{directory}/index.html#{anchor}{quote(item_id, safe='')}"
+
+    return {
+        "type": content_type,
+        "ref": content_ref,
+        "key": f"{content_type}:{item_id}",
+        "title": title,
+        "subtitle": " · ".join(part for part in meta if part),
+        "image": root_asset_path(image),
+        "href": href,
+    }
+
+
+def resolve_something_new(wb, raw):
+    """从工作簿解析最新收录，详情链接与全站索引共用同一编号。"""
+    truthy = ("1", "true", "yes", "y", "是", "有")
+    active = {row.get("content_type", "").lower() for row in raw if row.get("show", "").lower() in truthy}
+    indexes, duplicates = detail_indexes(wb, active)
     items = []
     seen_entries = set()
     for row_number, row in enumerate(raw, start=2):
@@ -456,7 +513,7 @@ def resolve_something_new(wb, raw):
         content_ref = row.get("content_ref", "").strip()
         update_date = normalize_date(row.get("update_date", "").strip())
 
-        if content_type not in source_rows:
+        if content_type not in indexes:
             print(f"  ⚠ something_new 第 {row_number} 行: 无效的 content_type '{content_type}'")
             continue
         if not content_ref:
@@ -473,62 +530,13 @@ def resolve_something_new(wb, raw):
         if not source:
             print(f"  ⚠ something_new 第 {row_number} 行: 找不到 {content_type} '{content_ref}'")
             continue
-        if content_type == "song":
-            title = source.get("song_name_jp", "").strip() or content_ref
-            meta = [source.get("album", "").strip(), source.get("album_year", "").strip()]
-            image = source.get("cover", "")
-            item_id = hash_id(content_ref, source.get("song_name_jp", ""), normalize_date(source.get("release_date", "")))
-        elif content_type == "live":
-            title = content_ref
-            meta = [normalize_date(source.get("live_date", "")), source.get("live_venue", "").strip()]
-            image = source.get("kv", "").strip() or source.get("poster", "")
-            item_id = hash_id(content_ref, *meta)
-        elif content_type == "discography":
-            title = source.get("title_jp", "").strip() or source.get("title", "").strip() or content_ref
-            meta = [source.get("type", "").strip(), normalize_date(source.get("release_date", ""))]
-            image = source.get("cover", "")
-            item_id = hash_id(source.get("title", ""), source.get("title_jp", ""), meta[1])
-        elif content_type == "timeline":
-            title = source["title"]
-            meta = ["弄李" if source["category"] == "personal" else "乐队", source["date"]]
-            image = source["image"]
-            item_id = source["id"]
-        elif content_type == "program":
-            title = source.get("title") or " ".join(filter(None, (source["program"], source.get("episode"))))
-            meta = [source["program"], source.get("episode", ""), normalize_date(source.get("date", ""))]
-            image = source.get("cover", "")
-            item_id = content_ref
-        elif content_type == "gallery":
-            title = source.get("title") or os.path.basename(content_ref)
-            meta = [normalize_date(source.get("date", ""))]
-            image = content_ref
-            item_id = hash_id(content_ref)
-        else:
-            title = content_ref
-            meta = [source.get("interviewee", "").strip(), normalize_date(source.get("date", ""))]
-            image = source.get("poster", "")
-            item_id = hash_id(title, source.get("interviewee", ""), source.get("date", ""))
-
-        entry_key = (content_type, item_id, something_new_date_key(update_date))
+        item = detail_target(content_type, content_ref, source)
+        entry_key = (item["key"], something_new_date_key(update_date))
         if entry_key in seen_entries:
             print(f"  ⚠ something_new 第 {row_number} 行: 重复条目 '{content_ref}'")
             continue
         seen_entries.add(entry_key)
-        directory = {"song": "songs", "program": "programs"}.get(content_type, content_type)
-        anchor = "" if content_type == "interview" else content_type + "="
-        href = f"{directory}/index.html#{anchor}{quote(item_id, safe='')}"
-
-        items.append({
-            "type": content_type,
-            "ref": content_ref,
-            "key": f"{content_type}:{item_id}",
-            "update_note": row.get("update_note", ""),
-            "update_date": update_date,
-            "title": title,
-            "subtitle": " · ".join(part for part in meta if part),
-            "image": root_asset_path(image),
-            "href": href,
-        })
+        items.append(dict(item, update_note=row.get("update_note", ""), update_date=update_date))
 
     items.sort(key=lambda item: something_new_date_key(item["update_date"]), reverse=True)
     return items
@@ -1071,6 +1079,8 @@ def collect_timeline_events(wb):
             media = {"type": "video", "src": get_col(row, "media_src")}
             if get_col(row, "media_caption"):
                 media["caption"] = get_col(row, "media_caption")
+        elif mt == "internal":
+            media = {"type": "internal", "kind": get_col(row, "media_src"), "ref": get_col(row, "media_title")}
         elif mt == "link":
             media = {"type": "link", "url": get_col(row, "media_url")}
             if get_col(row, "media_title"):
@@ -1103,6 +1113,8 @@ def collect_timeline_events(wb):
                 media = {"type": "video", "src": r["media_src"]}
                 if r["media_caption"]:
                     media["caption"] = r["media_caption"]
+            elif mt == "internal":
+                media = {"type": "internal", "kind": r["media_src"], "ref": r["media_title"]}
             elif mt == "link":
                 media = {"type": "link", "url": r["media_url"]}
                 if r["media_title"]:
@@ -1138,10 +1150,13 @@ def generate_timeline(wb, media_root=None):
     lines.append("// 时间轴数据")
     lines.append("// 由 generate_all.py 自动生成，请勿手动修改")
     lines.append("")
+    from timeline_links import ArchiveLinks
+    archives = ArchiveLinks(wb)
     lines.append("var timelineData = [")
     for i, (key, event_id) in enumerate(timeline_entries(events)):
         date, title, category, desc, tag = key
-        media_list = events[key]
+        media_list = [m for m in events[key] if m["type"] != "internal"]
+        related = archives.resolve(key, events[key])
         lines.append("  {")
         lines.append(f'    hash_id: "{event_id}",')
         lines.append(f'    date: "{js_str(date)}",')
@@ -1149,6 +1164,8 @@ def generate_timeline(wb, media_root=None):
         lines.append(f'    category: "{js_str(category)}",')
         lines.append(f'    description: "{js_str(desc)}",')
         lines.append(f'    tag: "{js_str(tag)}",')
+        if related:
+            lines.append("    related: " + json.dumps(related, ensure_ascii=False, separators=(",", ":")) + ",")
         if media_list:
             lines.append("    media: [")
             for j, m in enumerate(media_list):

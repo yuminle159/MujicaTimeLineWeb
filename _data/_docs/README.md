@@ -63,9 +63,9 @@
 
 ### 首页最新收录（Something New）
 
-在 `_data/data.xlsx` 的 `something_new` 表依次填 `content_type`、`content_ref`、`update_date`、`show` 和 `update_note`。支持歌曲、演出、访谈、唱片、时间线、节目和画廊。说明写清本次具体改动。完成全部更新后把旧批次 show 置 0，本批置 1，保留历史行。仅重新生成时不切换展示。
+在 `_data/data.xlsx` 的 `something_new` 表依次填 `content_type`、`content_ref`、`update_date`、`show` 和 `update_note`。支持歌曲、演出、访谈、唱片、时间线、节目和画廊。说明写清本次具体改动。每次更新后将 update_date 为今天的所有行 show 置 1，其他日期置 0，保留历史行。同一天多次更新累计展示。仅重新生成时不切换展示。
 
-各类型的引用、同名时间线的区分方法和批次操作见[数据更新规则详解](数据更新规则详解.md)的 `something_new` 一节。
+各类型的引用、同名时间线的区分方法和按日展示规则见[数据更新规则详解](数据更新规则详解.md)的 `something_new` 一节。
 
 ---
 
