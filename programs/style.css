@@ -56,7 +56,6 @@ input::placeholder{color:#aaa0ac}
 .cover-link:hover img{transform:scale(1.025)}
 .cover-fallback{height:100%;display:grid;place-content:center;text-align:center;color:#a88c9c;font:20px "Cinzel",serif}
 .cover-fallback small{font:10px "Space Grotesk",sans-serif;margin-top:8px;letter-spacing:.2em}
-.episode-label{position:absolute;bottom:10px;left:12px;background:#171219e8;padding:3px 8px;border-radius:3px;color:#fff;font:12px "Space Grotesk",sans-serif}
 .card-body{padding:18px;display:flex;flex-direction:column;flex:1}
 .program-date{font:11px/1.6 "Space Grotesk",sans-serif;color:#c7b2bf;letter-spacing:.02em}
 .program-date span{color:#958995;margin-left:8px}

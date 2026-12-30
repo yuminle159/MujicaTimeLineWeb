@@ -375,7 +375,17 @@ body[data-book="programs"] .programs-page{padding-top:0}
 .programs-page .cover-link:hover img{filter:saturate(1)}
 .programs-page .cover-fallback{font:clamp(25px,2.2vw,38px)/1.12 var(--italic)}
 .programs-page .cover-fallback small{font:10px/1.35 var(--ui);margin-top:6px;color:var(--gold)}
-.programs-page .episode-label,.programs-page .broadcast-badge{
+.programs-page .cover-meta{
+ position:absolute;inset:auto 0 0;pointer-events:none;
+ display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+ padding:30px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.68) 65%,rgba(0,0,0,.88));
+ font:400 13px/1.45 var(--ui);letter-spacing:.04em;color:var(--paper);
+}
+.programs-page .cover-meta span{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+.programs-page .cover-meta span:last-child{
+ flex-shrink:0;max-width:75%;text-align:right;font-family:var(--figures);font-variant-numeric:tabular-nums;
+}
+.programs-page .broadcast-badge{
  background:#0e1012e8;color:var(--paper);font:12px/1.45 var(--ui);letter-spacing:.04em;border-radius:0;box-shadow:none;padding:4px 9px;
 }
 .programs-page .broadcast-badge{gap:0;color:#f1d29f}

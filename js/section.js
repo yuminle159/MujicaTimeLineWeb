@@ -84,7 +84,8 @@
    }
    for(const el of many('.sort-btn'))sort.push([el.id?'#'+CSS.escape(el.id):'.sort-btn',el.textContent.trim()])
    const date=bookPage==='timeline'&&!get('#timelineCalendar').hidden?get('.is-selected .timeline-day-number')?.getAttribute('aria-label').split('，')[0]:''
-   return {fields,active,sort,date,hash:initialHash,y:scrollY,paging:Number(get('.pagination-btn.active')?.textContent)||0,limit:Math.max(0,Math.ceil(many('.program-card').length/20)-1)}
+   const hash=bookPage==='timeline'?location.hash.slice(1):initialHash
+   return {fields,active,sort,date,hash,y:scrollY,paging:Number(get('.pagination-btn.active')?.textContent)||0,limit:Math.max(0,Math.ceil(many('.program-card').length/20)-1)}
  }
  for(const el of document.querySelectorAll('.search-icon')){el.innerHTML=window.getSymbol('search',18)}
  window.addEventListener('error',e=>{

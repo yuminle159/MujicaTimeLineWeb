@@ -180,7 +180,7 @@ function newMusic(){
  return `<section class="vissue"><div class="wrap">
  ${print5()}
  <div class="vbody">
- ${mark5(go('music','最新音乐'),go('single',enc(feature.label)+' · 唱片档案'))}
+ <div class="label5">${go('music','最新音乐')}<i></i>${go('single','<span>'+enc(feature.label)+' · </span>唱片档案')}</div>
  <h1><a href="#vertigo"><i>${enc(feature.title[0])}</i>${enc(feature.title.slice(1))}</a></h1>
  <div class="vmeta"><p>${enc(feature.usage[0])}<em>${enc(feature.usage[1])}</em>${enc(feature.usage[2])}</p><div>作词 / 作曲 / 编曲<span>${enc(feature.credit)}</span></div></div>
  <div class="vdates">${go('vertigo','曲目首发　'+feature.debut)}${go('single','唱片发行　'+feature.issue)}</div>

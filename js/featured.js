@@ -8,7 +8,7 @@ window.WI_FEATURE = {
   issue: '2027.01.27',
   label: '4th Single',
   cover: 'assets/site/vertigo.webp',
-  usage: ['TV 动画','《BanG Dream! MyGO!!!!! // Ave Mujica》','片头曲'],
+  usage: ['TV 动画','「BanG Dream! MyGO!!!!! // Ave Mujica」','片头曲'],
   credit: "Diggy-MO'",
   news: [
  ['2026','12.17','动画主预告','Main PV','95Xa2W6uq8E'],
