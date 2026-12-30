@@ -50,9 +50,9 @@ window.SOMETHING_NEW = [
     "key": "timeline:UiZOm12Ydeg",
     "title": "佐佐木李子 出演 「望月理恵のエンタメ☆カフェ」『BanG Dream! MyGO!!!!! // Ave Mujica』新春スペシャル！",
     "subtitle": "乐队 · 2027/1/2",
-    "image": "",
+    "image": "images/entame-cafe-20270102-01.webp",
     "href": "timeline/index.html#timeline=UiZOm12Ydeg",
-    "update_note": "新增新春广播预告。佐佐木李子与小日向美香将于 1 月 2 日 20:00（日本时间）在ラジオ日本出演。",
+    "update_note": "新增 1 月 2 日 20:00（日本时间）新春广播预告，补充节目内容、三张合照及对应的来源链接。",
     "update_date": "2026/12/30"
   },
   {

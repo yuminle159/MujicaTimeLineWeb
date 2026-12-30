@@ -5985,9 +5985,16 @@ var timelineData = [
     date: "2027/1/2",
     title: "佐佐木李子 出演 「望月理恵のエンタメ☆カフェ」『BanG Dream! MyGO!!!!! // Ave Mujica』新春スペシャル！",
     category: "organization",
-    description: "与 小日向美香 共同出演",
+    description: "与小日向美香共同出演。\n在这期 1 小时的新春特番中，两人将分享对新作剧情的感想，聊聊各自演绎三角初华和长崎素世的体会，以及配音、排练和演出时的幕后故事。",
     tag: "program",
-    media: []
+    media: [
+      { type: "image", src: "../images/entame-cafe-20270102-01.webp" },
+      { type: "image", src: "../images/entame-cafe-20270102-02.webp" },
+      { type: "image", src: "../images/entame-cafe-20270102-03.webp" },
+      { type: "link", url: "https://news.radiko.jp/article/station/JORF/142752/", title: "radiko news 节目介绍" },
+      { type: "link", url: "https://x.com/sasakirico/status/2138197960060293260", title: "佐佐木李子 X 原帖" },
+      { type: "link", url: "https://x.com/kohinatamika/status/2138269754209210597", title: "小日向美香 X 原帖" }
+    ]
   },
   {
     hash_id: "Fw4d2gH0TMY",
