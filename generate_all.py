@@ -1133,6 +1133,9 @@ def timeline_entries(events):
         key = date, title, category, tag
         counts[key] = counts.get(key, 0) + 1
         item_id = hash_id(*key) if counts[key] == 1 else hash_id(*key, counts[key])
+        # 补全单曲名后沿用已发布的分享链接。
+        if counts[key] == 1 and key == ("2027/1/27", "Ave Mujica 4th Single 「Vertigo」 发售", "organization", "album"):
+            item_id = "AT0bzmmBmnu"
         yield event, item_id
 
 

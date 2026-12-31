@@ -6,6 +6,14 @@
         subs.forEach(s => catMap[cat].add(s));
       });
     });
+    // 按各时期首次公演的日期排列。合并时期取首场，如 asl2025 从马尼拉场算起。
+    const periodOrder = [
+      /* 2023 */ '0th', 'farbe',
+      /* 2024 */ '1st', 'mega2024', '2nd', 'bml2024', 'asl2024', '3rd', 'animax2024', '4th',
+      /* 2025 */ 'lisani2025', 'kk freelive', 'MyMuji1', 'JJ2025', 'asl2025', 'bml2025',
+                 '5th', 'SS2025', 'RIJ2025', '6th',
+      /* 2026 */ '邦10', 'MyMuji2', 'mega2026', 'central26', 'exitus', 'beatax2026', 'SS2026', '7th', 'BA2026'
+    ];
     const dimensionOrder = ['类型', 'LIVE', '人物', '关联人物', '作品', '节目', '来源'];
     const categories = Object.keys(catMap).sort((a, b) => {
       const rank = value => dimensionOrder.includes(value) ? dimensionOrder.indexOf(value) : 99;
@@ -41,7 +49,10 @@
       catBtn.addEventListener('click', () => filterBy(cat, catBtn));
       group.appendChild(catBtn);
 
-      const subs = Array.from(catMap[cat]).sort();
+      const subs = cat === '时期'
+        ? periodOrder.filter(tag => catMap[cat].has(tag))
+            .concat([...catMap[cat]].filter(tag => !periodOrder.includes(tag)).sort())
+        : [...catMap[cat]].sort();
       subs.forEach(sub => {
         const subBtn = document.createElement('button');
         subBtn.className = 'sub-tag pill';

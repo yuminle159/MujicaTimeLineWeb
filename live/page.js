@@ -504,7 +504,7 @@
 
   // ===== 打开 / 关闭 =====
   function showLiveVenue(live) {
-    LiveDrawer.close();
+    // 保留演出详情，避免关闭根弹层触发 history.back()，连同图鉴一起退出。
     document.querySelector('#statsTabs [data-view="venues"]').click();
     if (statsScope !== "all" && statsScope !== statsScopeOf(live)) {
       document.querySelector('#statsScopes [data-scope="all"]').click();

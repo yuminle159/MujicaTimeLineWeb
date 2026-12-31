@@ -4608,9 +4608,9 @@ var timelineData = [
     ]
   },
   {
-    hash_id: "AT0bzmmBmnu",
+    hash_id: "0B0Vd75Vq3D",
     date: "2027/1/27",
-    title: "Ave Mujica 4th Single 发售",
+    title: "Ave Mujica 4th Single 「Vertigo」 发售",
     category: "organization",
     description: "",
     tag: "album",
