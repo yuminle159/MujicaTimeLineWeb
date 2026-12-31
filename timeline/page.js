@@ -146,7 +146,7 @@
     bandori_fes: { label: "邦邦拼盘", code: "BanG Dream!", icon: "live", tone: "live" },
     fes: { label: "出演音乐节", code: "FES", icon: "live", tone: "live" },
     single: { label: "单曲发布", code: "SINGLE", icon: "music", tone: "music" },
-    album: { label: "实体唱片", code: "RECORD", icon: "record", tone: "music" },
+    album: { label: "实体碟片", code: "RECORD", icon: "record", tone: "music" },
     anime: { label: "动画相关", code: "ANIME", icon: "film", tone: "anime" },
     game: { label: "游戏相关", code: "GAME", icon: "game", tone: "anime" },
     book: { label: "出版物", code: "BOOK", icon: "book", tone: "book" },
